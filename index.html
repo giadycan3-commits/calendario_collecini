@@ -196,7 +196,8 @@ PROGETTI.forEach((project, index) => {
   doors.appendChild(button);
 });
 
-const link = (project.url || "").trim();
+function openProject(project) {
+  const link = (project.url || "").trim();
   if (link) {
     window.open(link, "_blank", "noopener");
     return;
