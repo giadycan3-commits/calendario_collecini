@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Fabbrica dei Regali - Classe 3ª</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #4a148c;
+    color: white;
+    padding: 15px;
+    margin: 0;
+  }
+  .box {
+    background: white;
+    color: #333;
+    border-radius: 20px;
+    padding: 22px;
+    max-width: 500px;
+    margin: 10px auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  h1 { color: #4a148c; font-size: 24px; margin: 5px 0; }
+  .sottotitolo { margin: 4px 0 14px; font-size: 16px; opacity: 0.95; }
+  .regalo { font-size: 44px; margin-bottom: 6px; }
+  .barra-wrap {
+    background: #ede7f6;
+    border-radius: 999px;
+    height: 14px;
+    overflow: hidden;
+    margin: 10px auto 16px;
+    max-width: 360px;
+  }
+  .barra {
+    background: #2e7d32;
+    height: 100%;
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+  #domanda {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 16px 0;
+    color: #4a148c;
+    line-height: 1.4;
+  }
+  input {
+    font-size: 24px;
+    width: 150px;
+    text-align: center;
+    padding: 10px;
+    border: 2px solid #4a148c;
+    border-radius: 10px;
+  }
+  button {
+    background: #4a148c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 17px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 6px 4px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  button:hover:not(:disabled) { background: #6a1b9a; transform: scale(1.03); }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  button.secondario { background: #f3e5f5; color: #4a148c; border: 2px solid #4a148c; }
+  button.secondario:hover:not(:disabled) { background: #e1bee7; }
+  #aiuto {
+    font-size: 16px;
+    color: #6a1b9a;
+    background: #f3e5f5;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin: 10px auto 0;
+    max-width: 400px;
+    display: none;
+  }
+  #msg {
+    font-size: 19px;
+    min-height: 32px;
+    margin-top: 12px;
+    font-weight: bold;
+  }
+  .ok { color: #2e7d32; }
+  .no { color: #c62828; }
+  .info-riga { margin: 6px 0; font-size: 17px; }
+</style>
+</head>
+<body>
+
+<h1>🏭 LA FABBRICA DEI REGALI 🏭</h1>
+<p class="sottotitolo">Sfida con numeri oltre il 1.000 - Classe 3ª</p>
+
+<div class="box">
+  <div class="regalo">🧸 🎁 🪀</div>
+  <div class="barra-wrap"><div class="barra" id="barra"></div></div>
+
+  <div id="domanda">Premi <strong>INIZIA</strong> per aiutare gli elfi!</div>
+
+  <div id="area-gioco" style="display:none;">
+    <input id="ris" type="number" step="1" placeholder="?" autocomplete="off">
+    <br>
+    <button id="btn-controlla" onclick="controlla()">Controlla ✅</button>
+    <button id="btn-aiuto" class="secondario" onclick="mostraAiuto()">Aiuto 💡</button>
+  </div>
+
+  <button id="btn-inizia" onclick="inizia()">INIZIA! 🎄</button>
+
+  <div id="aiuto"></div>
+  <div id="msg"></div>
+
+  <p class="info-riga">🎁 Regali pronti: <span id="punti">0</span> / 5</p>
+  <p class="info-riga" id="liv">Livello: 1</p>
+</div>
+
+<script>
+const domande = [
+  {
+    q: "Nella fabbrica ci sono 1.250 orsacchiotti.<br>Ne arrivano altri 340.<br>Quanti sono in tutto?",
+    r: 1590,
+    aiuto: "È un'addizione: somma prima le migliaia (1.000), poi le centinaia (200 + 300) e infine le decine (50 + 40)."
+  },
+  {
+    q: "Babbo Natale ha 2.300 regali.<br>Ne consegna 450.<br>Quanti ne restano?",
+    r: 1850,
+    aiuto: "È una sottrazione: da 2.300 togli prima 300 (arrivi a 2.000), poi togli ancora 150."
+  },
+  {
+    q: "Gli elfi fanno 1.480 palline.<br>Poi ne fanno altre 520.<br>Quante palline in tutto?",
+    r: 2000,
+    aiuto: "Controlla quanto fa 480 + 520: formano un centinaio o un migliaio completo?"
+  },
+  {
+    q: "Nel magazzino ci sono 3.150 pacchi.<br>Ne partono 1.200.<br>Quanti pacchi restano?",
+    r: 1950,
+    aiuto: "È una sottrazione: togli 1.000 (resta 2.150) e poi togli altri 200."
+  },
+  {
+    q: "Ci sono 1.750 letterine.<br>Ne arrivano altre 1.250.<br>Quante letterine in tutto?",
+    r: 3000,
+    aiuto: "Somma le migliaia (1.000 + 1.000) e poi unisci 750 + 250."
+  }
+];
+
+let i = 0;
+let punti = 0;
+let inTransizione = false;
+
+function aggiornaBarra() {
+  const perc = (punti / domande.length) * 100;
+  document.getElementById("barra").style.width = perc + "%";
+}
+
+function inizia() {
+  i = 0;
+  punti = 0;
+  inTransizione = false;
+  document.getElementById("punti").textContent = "0";
+  document.getElementById("liv").textContent = "Livello: 1";
+  document.getElementById("btn-inizia").style.display = "none";
+  document.getElementById("area-gioco").style.display = "block";
+  aggiornaBarra();
+  mostra();
+}
+
+function mostra() {
+  const d = domande[i];
+  document.getElementById("domanda").innerHTML = d.q;
+  document.getElementById("liv").textContent = "Livello: " + (i + 1) + " di " + domande.length;
+  const input = document.getElementById("ris");
+  input.value = "";
+  input.disabled = false;
+  document.getElementById("btn-controlla").disabled = false;
+  document.getElementById("btn-aiuto").disabled = false;
+  document.getElementById("aiuto").style.display = "none";
+  document.getElementById("aiuto").textContent = d.aiuto;
+  document.getElementById("msg").textContent = "";
+  document.getElementById("msg").className = "";
+  input.focus();
+}
+
+function mostraAiuto() {
+  const boxAiuto = document.getElementById("aiuto");
+  boxAiuto.style.display = "block";
+}
+
+function controlla() {
+  if (inTransizione) return;
+
+  const raw = document.getElementById("ris").value.trim();
+  const msg = document.getElementById("msg");
+
+  if (raw === "") {
+    msg.textContent = "Scrivi la risposta!";
+    msg.className = "no";
+    return;
+  }
+
+  const valore = Number(raw);
+  if (valore === domande[i].r) {
+    punti++;
+    i++;
+    document.getElementById("punti").textContent = punti;
+    aggiornaBarra();
+
+    if (i >= domande.length) {
+      document.getElementById("area-gioco").style.display = "none";
+      document.getElementById("aiuto").style.display = "none";
+      document.getElementById("domanda").innerHTML = "🏆 FABBRICA COMPLETATA! 🏆";
+      document.getElementById("liv").textContent = "Livello: COMPLETATO!";
+      msg.textContent = "SEI UN CAPO ELFO! Buon Natale! 🎅🎄";
+      msg.className = "ok";
+      const btnInizia = document.getElementById("btn-inizia");
+      btnInizia.textContent = "Gioca ancora 🔄";
+      btnInizia.style.display = "inline-block";
+    } else {
+      inTransizione = true;
+      document.getElementById("ris").disabled = true;
+      document.getElementById("btn-controlla").disabled = true;
+      document.getElementById("btn-aiuto").disabled = true;
+      msg.textContent = "🎉 ESATTO! Gli elfi sono felici!";
+      msg.className = "ok";
+
+      setTimeout(() => {
+        inTransizione = false;
+        mostra();
+      }, 1100);
+    }
+  } else {
+    msg.textContent = "😅 Riprova! Conta bene migliaia, centinaia e decine.";
+    msg.className = "no";
+  }
+}
+
+document.getElementById("ris").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    controlla();
+  }
+});
+</script>
+
+</body>
+</html>
