@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il Bosco Magico dei Materiali - Scienze Classe 3ª</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #1b5e20;
+    color: white;
+    padding: 15px;
+    margin: 0;
+  }
+  .box {
+    background: white;
+    color: #333;
+    border-radius: 20px;
+    padding: 22px;
+    max-width: 500px;
+    margin: 10px auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  h1 { color: #1b5e20; font-size: 24px; margin: 5px 0; }
+  .sottotitolo { margin: 4px 0 14px; font-size: 16px; opacity: 0.95; }
+  #oggetto { font-size: 72px; margin: 8px 0; }
+  #nome { font-size: 28px; font-weight: bold; color: #1b5e20; margin: 8px 0; }
+  #avanzamento { font-size: 14px; color: #666; margin-bottom: 10px; }
+  button {
+    border: none;
+    padding: 13px 20px;
+    font-size: 17px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 6px;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.15s, opacity 0.2s, background 0.2s;
+  }
+  button:hover:not(:disabled) { transform: scale(1.04); }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btnNat { background: #2e7d32; }
+  .btnNat:hover:not(:disabled) { background: #256628; }
+  .btnArt { background: #ef6c00; }
+  .btnArt:hover:not(:disabled) { background: #d85d00; }
+  .btnVai { background: #1b5e20; }
+  .btnVai:hover:not(:disabled) { background: #144918; }
+  #msg {
+    font-size: 18px;
+    min-height: 32px;
+    margin-top: 12px;
+    font-weight: bold;
+  }
+  #spiegazione {
+    font-size: 15px;
+    color: #444;
+    background: #f1f8e9;
+    border-left: 4px solid #2e7d32;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 10px;
+    text-align: left;
+    display: none;
+  }
+  .ok { color: #2e7d32; }
+  .no { color: #c62828; }
+  .punti-box { font-size: 18px; margin-top: 14px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>🌿 IL BOSCO MAGICO DEI MATERIALI 🌿</h1>
+<p class="sottotitolo">Naturale o Artificiale? - Scienze, Classe 3ª</p>
+
+<div class="box">
+  <div id="oggetto">🌲</div>
+  <div id="nome">Premi INIZIA!</div>
+  <div id="avanzamento"></div>
+
+  <div id="scelta" style="display:none;">
+    <button class="btnNat" id="btn-nat" onclick="controlla('N')">🌿 NATURALE</button>
+    <button class="btnArt" id="btn-art" onclick="controlla('A')">🏭 ARTIFICIALE</button>
+  </div>
+
+  <button class="btnVai" id="btn-vai" onclick="inizia()">INIZIA! 🎄</button>
+
+  <div id="msg"></div>
+  <div id="spiegazione"></div>
+
+  <p class="punti-box">⭐ Punti: <span id="punti">0</span> / <span id="totale">8</span></p>
+</div>
+
+<script>
+const materialiBase = [
+  { e: "🪵", n: "LEGNO", t: "N", info: "Si ricava dai tronchi degli alberi: è un materiale naturale." },
+  { e: "🥛", n: "VETRO", t: "A", info: "È artificiale: viene prodotto dall'uomo fondendo sabbia e altre sostanze ad alte temperature." },
+  { e: "🧶", n: "LANA", t: "N", info: "È naturale: proviene dal vello di animali come le pecore." },
+  { e: "🧴", n: "PLASTICA", t: "A", info: "È artificiale: è creata dall'uomo attraverso processi industriali." },
+  { e: "🪨", n: "PIETRA", t: "N", info: "È naturale: si trova in natura sulle montagne, nei fiumi e nel suolo." },
+  { e: "🧲", n: "METALLO", t: "A", info: "È artificiale (o ricavato e lavorato dall'uomo a partire da minerali estratti)." },
+  { e: "🍂", n: "FOGLIA", t: "N", info: "È naturale: fa parte delle piante ed è presente in natura." },
+  { e: "🧵", n: "NYLON", t: "A", info: "È artificiale: è una fibra sintetica prodotta dall'uomo." }
+];
+
+let mazzo = [];
+let i = 0;
+let punti = 0;
+let bloccato = false;
+
+function mescola(array) {
+  const copia = array.slice();
+  for (let idx = copia.length - 1; idx > 0; idx--) {
+    const j = Math.floor(Math.random() * (idx + 1));
+    [copia[idx], copia[j]] = [copia[j], copia[idx]];
+  }
+  return copia;
+}
+
+function setSceltaAbilitata(stato) {
+  document.getElementById("btn-nat").disabled = !stato;
+  document.getElementById("btn-art").disabled = !stato;
+}
+
+function inizia() {
+  mazzo = mescola(materialiBase);
+  i = 0;
+  punti = 0;
+  bloccato = false;
+  document.getElementById("punti").textContent = "0";
+  document.getElementById("totale").textContent = String(mazzo.length);
+  document.getElementById("btn-vai").style.display = "none";
+  document.getElementById("scelta").style.display = "block";
+  mostra();
+}
+
+function mostra() {
+  const item = mazzo[i];
+  document.getElementById("oggetto").textContent = item.e;
+  document.getElementById("nome").textContent = item.n;
+  document.getElementById("avanzamento").textContent = "Materiale " + (i + 1) + " di " + mazzo.length;
+  document.getElementById("msg").textContent = "È naturale o artificiale?";
+  document.getElementById("msg").className = "";
+  document.getElementById("spiegazione").style.display = "none";
+  document.getElementById("spiegazione").textContent = "";
+  setSceltaAbilitata(true);
+}
+
+function controlla(scelta) {
+  if (bloccato) return;
+  bloccato = true;
+  setSceltaAbilitata(false);
+
+  const item = mazzo[i];
+  const msg = document.getElementById("msg");
+  const spieg = document.getElementById("spiegazione");
+
+  if (scelta === item.t) {
+    punti++;
+    document.getElementById("punti").textContent = punti;
+    msg.textContent = "🎉 ESATTO! Bravissimo!";
+    msg.className = "ok";
+  } else {
+    const tipoCorretto = item.t === "N" ? "NATURALE 🌿" : "ARTIFICIALE 🏭";
+    msg.textContent = "😅 Non è giusto! Questo è " + tipoCorretto;
+    msg.className = "no";
+  }
+
+  spieg.textContent = "🔬 " + item.info;
+  spieg.style.display = "block";
+
+  setTimeout(() => {
+    i++;
+    if (i >= mazzo.length) {
+      document.getElementById("nome").textContent = "🏆 FINITO!";
+      document.getElementById("oggetto").textContent = "🎄";
+      document.getElementById("avanzamento").textContent = "";
+      document.getElementById("scelta").style.display = "none";
+      document.getElementById("spiegazione").style.display = "none";
+      msg.textContent = "Sei un vero scienziato del bosco! Hai fatto " + punti + " / " + mazzo.length + " 🌿";
+      msg.className = "ok";
+
+      const btnVai = document.getElementById("btn-vai");
+      btnVai.textContent = "Gioca ancora 🔄";
+      btnVai.style.display = "inline-block";
+      bloccato = false;
+    } else {
+      bloccato = false;
+      mostra();
+    }
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
