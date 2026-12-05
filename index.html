@@ -101,12 +101,26 @@
     .doors { border-radius: 0; }
     .door { border-radius: 5px; }
   }
+   @media (max-width: 600px) {
+    body { padding: 8px; }
+    .doors { border-radius: 0; }
+    .door { border-radius: 5px; }
+  }
+  .music {
+    margin-top: 10px; padding: 8px 14px;
+    border: 1px solid rgba(255,255,255,.55); border-radius: 8px;
+    color: #fff; background: transparent; cursor: pointer;
+    font-size: 14px;
+  }
+  .music:hover { background: rgba(255,255,255,.12); }
 </style>
 </head>
 <body>
   <header class="intro">
     <h1>🎄 Calendario dell'Avvento 🎄</h1>
-    <p>Seleziona una casella per scoprire la sorpresa del giorno.</p>
+        <p>Seleziona una casella per scoprire la sorpresa del giorno.</p>
+    <button id="musicToggle" class="music" type="button" aria-pressed="false">🔇 Musica: off</button>
+    <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
   </header>
 
   <main class="calendar" aria-label="Calendario dell'Avvento con 24 caselle">
@@ -182,7 +196,12 @@ PROGETTI.forEach((project, index) => {
   doors.appendChild(button);
 });
 
-function openProject(project) {
+const link = (project.url || "").trim();
+  if (link) {
+    window.open(link, "_blank", "noopener");
+    return;
+  }
+
   dialogTitle.textContent = project.titolo || `${project.giorno} dicembre`;
   dialogContent.replaceChildren();
 
@@ -221,6 +240,24 @@ function openProject(project) {
   dialog.showModal();
 }
 
+ const music = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+music.volume = 0.4;
+
+function setMusicButton(playing) {
+  musicToggle.textContent = playing ? "🔊 Musica: on" : "🔇 Musica: off";
+  musicToggle.setAttribute("aria-pressed", String(playing));
+}
+
+musicToggle.addEventListener("click", () => {
+  if (music.paused) {
+    music.play().catch(err => console.warn("Audio non riprodotto:", err));
+  } else {
+    music.pause();
+  }
+});
+music.addEventListener("play", () => setMusicButton(true));
+music.addEventListener("pause", () => setMusicButton(false));
 document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
