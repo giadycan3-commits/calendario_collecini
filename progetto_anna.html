@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario dell'Avvento - Tabelline</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: #0f3d2e; color: white; padding: 15px; }
+  .box { background: white; color: #333; border-radius: 20px; padding: 20px; max-width: 450px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  h1 { color: #c62828; font-size: 24px; margin: 5px; }
+  .pacco { font-size: 55px; cursor: pointer; background: #ffebee; border: 3px dashed #c62828; border-radius: 15px; padding: 10px; margin: 8px; display: inline-block; transition: transform 0.2s; user-select: none; }
+  .pacco:hover { transform: scale(1.1); }
+  .aperto { background: #fff8e1; border-color: #ff8f00; cursor: default; }
+  #domanda { font-size: 26px; font-weight: bold; margin: 15px; color: #0f3d2e; }
+  input { font-size: 22px; width: 90px; text-align: center; padding: 8px; border: 2px solid #c62828; border-radius: 10px; }
+  button { background: #c62828; color: white; border: none; padding: 12px 20px; font-size: 18px; border-radius: 12px; cursor: pointer; margin-top: 10px; }
+  button:hover { background: #b71c1c; }
+  #msg { font-size: 20px; min-height: 30px; margin-top: 10px; font-weight: bold; }
+  .stelle { font-size: 22px; color: #ff8f00; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h1>🎄 CALENDARIO DELL'AVVENTO 🎄</h1>
+<p>Sfida di Natale - Classe 3ª</p>
+
+<div class="box">
+  <div id="pacchi">
+    <span class="pacco" id="p0" onclick="apri(0)">🎁</span>
+    <span class="pacco" id="p1" onclick="apri(1)">🎁</span>
+    <span class="pacco" id="p2" onclick="apri(2)">🎁</span><br>
+    <span class="pacco" id="p3" onclick="apri(3)">🎁</span>
+    <span class="pacco" id="p4" onclick="apri(4)">🎁</span>
+    <span class="pacco" id="p5" onclick="apri(5)">🎁</span>
+  </div>
+  
+  <div id="domanda">👆 Tocca un pacco per aprire la sfida!</div>
+  <input id="ris" type="number" placeholder="?" style="display:none">
+  <br>
+  <button id="btn" onclick="controlla()" style="display:none">Controlla 🎅</button>
+  <div id="msg"></div>
+  <div class="stelle">⭐ Stelle: <span id="punti">0</span> / 6</div>
+</div>
+
+<p>🎅 Se prendi 6 stelle vinci il titolo di Elfo delle Tabelline!</p>
+
+<script>
+let domande = [
+  {q: "Quanto fa 3 x 4 ?", r: 12},
+  {q: "Quanto fa 5 x 2 ?", r: 10},
+  {q: "Quanto fa 6 x 3 ?", r: 18},
+  {q: "Quanto fa 4 x 5 ?", r: 20},
+  {q: "Quanto fa 7 x 2 ?", r: 14},
+  {q: "Quanto fa 8 x 3 ?", r: 24}
+];
+
+let attuale = -1, punti = 0, fatti = [];
+
+function apri(i) {
+  if (fatti.includes(i)) {
+    document.getElementById("msg").innerHTML = "Questo pacco lo hai già aperto!";
+    return;
+  }
+  attuale = i;
+  document.getElementById("domanda").innerHTML = domande[i].q;
+  document.getElementById("ris").style.display = "inline";
+  document.getElementById("btn").style.display = "inline";
+  document.getElementById("ris").value = "";
+  document.getElementById("ris").focus();
+  document.getElementById("msg").innerHTML = "";
+}
+
+function controlla() {
+  let v = document.getElementById("ris").value;
+  if (v === "") {
+    document.getElementById("msg").innerHTML = "Scrivi la risposta!";
+    return;
+  }
+  if (Number(v) === domande[attuale].r) {
+    punti++;
+    fatti.push(attuale);
+    document.getElementById("p" + attuale).innerHTML = "⭐";
+    document.getElementById("p" + attuale).classList.add("aperto");
+    document.getElementById("punti").innerHTML = punti;
+    document.getElementById("msg").innerHTML = "🎉 BRAVO! Hai vinto una stella!";
+    document.getElementById("domanda").innerHTML = "Scegli un altro pacco!";
+    document.getElementById("ris").style.display = "none";
+    document.getElementById("btn").style.display = "none";
+    
+    if (punti === 6) {
+      document.getElementById("domanda").innerHTML = "🎄 Sfida completata! 🎄";
+      document.getElementById("msg").innerHTML = "🏆 SEI UN ELFO DELLE TABELLINE! BUON NATALE! 🎄";
+    }
+  } else {
+    document.getElementById("msg").innerHTML = "😅 Riprova, puoi farcela!";
+  }
+}
+</script>
+
+</body>
+</html>
