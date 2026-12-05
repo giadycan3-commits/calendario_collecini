@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Xmas Math Invaders '70 - Terza Media</title>
+    <!-- Font Arcade Retrò -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Tone.js per effetti sonori sintetizzati stile anni 70 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-green: #39ff14;
+            --neon-yellow: #ffff00;
+            --neon-red: #ff3131;
+            --bg-dark: #070510;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Press Start 2P', monospace;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Effetto monitor CRT anni '70 */
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 0.04),
+                rgba(0, 255, 0, 0.02),
+                rgba(0, 0, 255, 0.04)
+            );
+            background-size: 100% 3px, 6px 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #game-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 100%;
+            max-height: 750px;
+            display: flex;
+            flex-direction: column;
+            border: 3px solid var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan), inset 0 0 20px rgba(0, 255, 255, 0.2);
+            background: radial-gradient(circle at center, #110b29 0%, #05030a 100%);
+        }
+
+        /* HUD Superiore */
+        #hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 2px solid var(--neon-pink);
+            font-size: clamp(0.6rem, 2vw, 0.85rem);
+            text-shadow: 0 0 8px currentColor;
+            z-index: 10;
+        }
+
+        .hud-score { color: var(--neon-green); }
+        .hud-level { color: var(--neon-yellow); text-align: center; }
+        .hud-lives { color: var(--neon-red); }
+
+        /* Barra della Domanda Matematica */
+        #question-banner {
+            background: rgba(15, 5, 30, 0.95);
+            border-bottom: 2px solid var(--neon-green);
+            padding: 12px 10px;
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(57, 255, 20, 0.2);
+        }
+
+        #topic-tag {
+            font-size: 0.6rem;
+            color: var(--neon-pink);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #question-text {
+            font-size: clamp(0.75rem, 2.5vw, 1.1rem);
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-cyan);
+            line-height: 1.4;
+        }
+
+        /* Area Canvas */
+        #canvas-wrapper {
+            position: relative;
+            flex-grow: 1;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Controlli Touch per Mobile / Tablet */
+        #touch-controls {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 2px solid var(--neon-cyan);
+            z-index: 20;
+        }
+
+        @media (max-width: 768px) {
+            #touch-controls {
+                display: flex;
+            }
+            #game-container {
+                border: none;
+                max-height: 100vh;
+            }
+        }
+
+        .ctrl-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .arcade-btn {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1rem;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px var(--neon-cyan);
+            cursor: pointer;
+            active: transform: scale(0.95);
+        }
+
+        .arcade-btn.fire {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            box-shadow: 0 0 12px var(--neon-pink);
+            padding: 15px 25px;
+        }
+
+        /* Schermate Sovrapposte (Start, Quadro, Game Over, Vittoria) */
+        .screen-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 5, 16, 0.92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            z-index: 50;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1 {
+            font-size: clamp(1.2rem, 4vw, 2.2rem);
+            color: var(--neon-green);
+            text-shadow: 0 0 15px var(--neon-green), 0 0 30px var(--neon-pink);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        h2 {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--neon-yellow);
+            text-shadow: 0 0 12px var(--neon-yellow);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: clamp(0.65rem, 2vw, 0.85rem);
+            color: #e0e0e0;
+            line-height: 1.8;
+            max-width: 650px;
+            margin-bottom: 20px;
+        }
+
+        .neon-cta {
+            background: transparent;
+            color: var(--neon-yellow);
+            border: 3px solid var(--neon-yellow);
+            padding: 15px 25px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.75rem, 2.2vw, 1rem);
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--neon-yellow), inset 0 0 10px rgba(255, 255, 0, 0.3);
+            transition: all 0.2s;
+            margin: 8px;
+            border-radius: 6px;
+        }
+
+        .neon-cta:hover {
+            background: var(--neon-yellow);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-yellow);
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 680px;
+            margin-bottom: 25px;
+        }
+
+        .topic-card {
+            border: 2px solid var(--neon-cyan);
+            padding: 10px;
+            font-size: 0.65rem;
+            color: var(--neon-cyan);
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .topic-card:hover {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* Messaggio feedback fluttuante */
+        #feedback-toast {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+            padding: 10px 20px;
+            border-radius: 5px;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0;
+            transition: opacity 0.3s;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="crt-overlay"></div>
+
+<div id="game-container">
+    <!-- HUD -->
+    <div id="hud">
+        <div class="hud-score">PUNTI: <span id="score-val">0000</span></div>
+        <div class="hud-level">QUADRO <span id="level-val">1</span>/5</div>
+        <div class="hud-lives">VITE: <span id="lives-val">🎄🎄🎄</span></div>
+    </div>
+
+    <!-- Banner Domanda -->
+    <div id="question-banner">
+        <div id="topic-tag">ARGOMENTO: NUMERI RELATIVI</div>
+        <div id="question-text">Caricamento missione natalizia...</div>
+    </div>
+
+    <!-- Area Gioco -->
+    <div id="canvas-wrapper">
+        <canvas id="gameCanvas"></canvas>
+        <div id="feedback-toast"></div>
+    </div>
+
+    <!-- Controlli Touch -->
+    <div id="touch-controls">
+        <div class="ctrl-group">
+            <button class="arcade-btn" id="btn-left">◀</button>
+            <button class="arcade-btn" id="btn-right">▶</button>
+        </div>
+        <button class="arcade-btn fire" id="btn-fire">FUOCO 🔥</button>
+    </div>
+
+    <!-- Schermata Iniziale -->
+    <div id="start-screen" class="screen-overlay">
+        <h1>🎄 XMAS MATH INVADERS '70 🛸</h1>
+        <p>
+            Allarme al Polo Nord! Gli alieni matematici vogliono rovinare il Natale della Terza Media!<br><br>
+            Pilota la <strong>Slitta Laser</strong> (<span style="color:var(--neon-cyan)">◀ ▶</span> o A/D) e spara (<span style="color:var(--neon-pink)">SPAZIO</span>) sull'alieno che porta la <strong>RISPOSTA ESATTA</strong>!
+        </p>
+        
+        <p style="color: var(--neon-green); margin-bottom: 10px;">SCEGLI DA QUALE QUADRO INIZIARE:</p>
+        <div class="topic-grid">
+            <div class="topic-card" onclick="startGame(0)">Q1: NUMERI RELATIVI ❄️</div>
+            <div class="topic-card" onclick="startGame(1)">Q2: MONOMI E POLINOMI 🎁</div>
+            <div class="topic-card" onclick="startGame(2)">Q3: EQUAZIONI 1° GRADO 🔔</div>
+            <div class="topic-card" onclick="startGame(3)">Q4: CERCHIO E SOLDI 3D 🌟</div>
+            <div class="topic-card" onclick="startGame(4)">Q5: PIANO CARTESIANO & PROB. 🎅</div>
+        </div>
+
+        <button class="neon-cta" onclick="startGame(0)">INIZIA DAL QUADRO 1</button>
+    </div>
+
+    <!-- Schermata Cambio Quadro -->
+    <div id="level-screen" class="screen-overlay hidden">
+        <h2 id="level-title">QUADRO 2: MONOMI E POLINOMI</h2>
+        <p id="level-desc">Preparati! Gli alieni algebrici stanno scendendo!</p>
+        <button class="neon-cta" id="btn-next-level">PROSSIMO QUADRO ▶</button>
+    </div>
+
+    <!-- Schermata Game Over / Vittoria -->
+    <div id="end-screen" class="screen-overlay hidden">
+        <h1 id="end-title">GAME OVER</h1>
+        <p id="end-desc">I Grinch spaziali hanno vinto stavolta...</p>
+        <p style="color: var(--neon-yellow); font-size: 1.1rem;">PUNTEGGIO FINALE: <span id="final-score">0</span></p>
+        <button class="neon-cta" onclick="resetToMenu()">TORNA AL MENU</button>
+    </div>
+</div>
+
+<script>
+/**
+ * MOTORE AUDIO SYNTH ANNI '70 CON TONE.JS
+ */
+class RetroAudio {
+    constructor() {
+        this.initialized = false;
+        this.synth = null;
+        this.noise = null;
+    }
+
+    async init() {
+        if (this.initialized) return;
+        await Tone.start();
+        this.synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "square" },
+            envelope: { attack: 0.01, decay: 0.1, sustain: 0.1, release: 0.1 }
+        }).toDestination();
+        this.synth.volume.value = -10;
+        this.initialized = true;
+    }
+
+    playLaser() {
+        if (!this.initialized) return;
+        const now = Tone.now();
+        this.synth.triggerAttackRelease("C6", "32n", now);
+        this.synth.triggerAttackRelease("G5", "32n", now + 0.03);
+    }
+
+    playCorrect() {
+        if (!this.initialized) return;
+        const now = Tone.now();
+        // Melodia natalizia rapida (Jingle Bells snippet)
+        this.synth.triggerAttackRelease("E5", "16n", now);
+        this.synth.triggerAttackRelease("E5", "16n", now + 0.1);
+        this.synth.triggerAttackRelease("E5", "8n", now + 0.2);
+        this.synth.triggerAttackRelease("G5", "8n", now + 0.35);
+    }
+
+    playWrong() {
+        if (!this.initialized) return;
+        const now = Tone.now();
+        this.synth.triggerAttackRelease("G2", "8n", now);
+        this.synth.triggerAttackRelease("C2", "4n", now + 0.12);
+    }
+
+    playLevelUp() {
+        if (!this.initialized) return;
+        const notes = ["C4", "E4", "G4", "C5", "E5", "G5"];
+        const now = Tone.now();
+        notes.forEach((note, i) => {
+            this.synth.triggerAttackRelease(note, "16n", now + i * 0.08);
+        });
+    }
+}
+
+const audio = new RetroAudio();
+
+/**
+ * DATABASE DOMANDE TERZA MEDIA (5 QUADRI TEMATICI)
+ */
+const LEVELS = [
+    {
+        id: 1,
+        title: "QUADRO 1: NUMERI RELATIVI",
+        topic: "NUMERI RELATIVI (Z e Q)",
+        desc: "Calcola somme, prodotti e potenze con i numeri positivi e negativi sotto zero come al Polo Nord!",
+        speed: 0.35,
+        questions: [
+            { q: "(-7) + (+12) - (-3) = ?", correct: "+8", options: ["+8", "-16", "+2", "-8"] },
+            { q: "(-4) · (-5) · (-2) = ?", correct: "-40", options: ["-40", "+40", "-11", "+20"] },
+            { q: "Quanto vale (-3)² ?", correct: "+9", options: ["+9", "-9", "-6", "+6"] },
+            { q: "Quanto vale -3² (senza parentesi)?", correct: "-9", options: ["-9", "+9", "-6", "+3"] },
+            { q: "(-24) : (+6) + (-2) = ?", correct: "-6", options: ["-6", "+2", "-2", "+6"] }
+        ]
+    },
+    {
+        id: 2,
+        title: "QUADRO 2: CALCOLO LETTERALE",
+        topic: "MONOMI E POLINOMI",
+        desc: "Riduci i termini simili ed esegui i prodotti notevoli per sconfiggere gli UFO algebrici!",
+        speed: 0.42,
+        questions: [
+            { q: "3a²b - 7a²b + 2a²b = ?", correct: "-2a²b", options: ["-2a²b", "+2a²b", "-2a⁴b²", "-6a²b"] },
+            { q: "(-3x²y) · (+4xy³) = ?", correct: "-12x³y⁴", options: ["-12x³y⁴", "+12x²y³", "-12x²y³", "+x³y⁴"] },
+            { q: "Sviluppa: (x + 3)(x - 3)", correct: "x² - 9", options: ["x² - 9", "x² + 9", "x² - 6x + 9", "2x - 6"] },
+            { q: "Sviluppa: (2a + 1)²", correct: "4a² + 4a + 1", options: ["4a² + 4a + 1", "4a² + 1", "2a² + 2a + 1", "4a² + 2a + 1"] },
+            { q: "(-15x⁴) : (-3x²) = ?", correct: "+5x²", options: ["+5x²", "-5x²", "+5x⁶", "-12x²"] }
+        ]
+    },
+    {
+        id: 3,
+        title: "QUADRO 3: EQUAZIONI DI 1° GRADO",
+        topic: "EQUAZIONI LINEARI",
+        desc: "Trova il valore dell'incognita X nascosta nei pacchi regalo!",
+        speed: 0.48,
+        questions: [
+            { q: "3x - 5 = x + 7  ➔  x = ?", correct: "6", options: ["6", "1", "3", "-6"] },
+            { q: "2(x - 3) = 4  ➔  x = ?", correct: "5", options: ["5", "3.5", "2", "1"] },
+            { q: "5x + 10 = 0  ➔  x = ?", correct: "-2", options: ["-2", "+2", "-5", "0"] },
+            { q: "4x - 1 = 6x + 5  ➔  x = ?", correct: "-3", options: ["-3", "+3", "-2", "+2"] },
+            { q: "x/2 + 3 = 7  ➔  x = ?", correct: "8", options: ["8", "2", "5", "10"] }
+        ]
+    },
+    {
+        id: 4,
+        title: "QUADRO 4: GEOMETRIA CERCHIO E 3D",
+        topic: "CERCHIO, CILINDRO E CONO",
+        desc: "Calcola circonferenze, aree e volumi delle decorazioni natalizie!",
+        speed: 0.54,
+        questions: [
+            { q: "Palla di Natale con r = 5 cm. Circonferenza = ?", correct: "10π cm", options: ["10π cm", "25π cm", "5π cm", "20π cm"] },
+            { q: "Cerchio con Area = 36π cm². Quanto vale il raggio?", correct: "6 cm", options: ["6 cm", "18 cm", "12 cm", "9 cm"] },
+            { q: "Volume cilindro con r = 3 cm e h = 5 cm?", correct: "45π cm³", options: ["45π cm³", "15π cm³", "30π cm³", "75π cm³"] },
+            { q: "Un cono ha stessa base e altezza di un cilindro di V=60π. V_cono?", correct: "20π", options: ["20π", "30π", "180π", "60π"] },
+            { q: "Peso Specifico (Ps) = 2,5 g/cm³, V = 10 cm³. Peso = ?", correct: "25 g", options: ["25 g", "4 g", "0,25 g", "12,5 g"] }
+        ]
+    },
+    {
+        id: 5,
+        title: "QUADRO 5: PIANO CARTESIANO & PROB.",
+        topic: "GEOMETRIA ANALITICA E PROBABILITÀ",
+        desc: "L'attacco finale! Coordinate, rette e probabilità di trovare il regalo giusto!",
+        speed: 0.62,
+        questions: [
+            { q: "Distanza tra A(1; 2) e B(4; 6) sul piano?", correct: "5", options: ["5", "7", "25", "3"] },
+            { q: "Punto medio tra M(-2; 4) e N(6; 2)?", correct: "(2; 3)", options: ["(2; 3)", "(4; 6)", "(8; -2)", "(3; 2)"] },
+            { q: "La retta y = 3x passa per l'origine?", correct: "Sì, sempre", options: ["Sì, sempre", "No, mai", "Solo se x=1", "È parallela a x"] },
+            { q: "In un sacco: 3 palline rosse e 7 oro. P(Rossa)?", correct: "30%", options: ["30%", "3/7", "70%", "1/3"] },
+            { q: "Lanciando un dado a 6 facce, P(numero pari)?", correct: "1/2", options: ["1/2", "1/3", "1/6", "2/3"] }
+        ]
+    }
+];
+
+/**
+ * VARIABILI E STATO DEL GIOCO
+ */
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let gameState = 'MENU'; // MENU, PLAYING, LEVEL_TRANSITION, GAMEOVER, VICTORY
+let currentLevelIdx = 0;
+let currentQuestionIdx = 0;
+let score = 0;
+let lives = 3;
+let animationId;
+
+// Entità di gioco
+const player = {
+    x: 0,
+    y: 0,
+    width: 54,
+    height: 36,
+    speed: 7,
+    color: '#00ffff'
+};
+
+let bullets = [];
+let enemies = [];
+let particles = [];
+let stars = [];
+let enemyDirection = 1;
+
+// Input state
+const keys = {
+    ArrowLeft: false,
+    ArrowRight: false,
+    a: false,
+    d: false
+};
+
+let lastShotTime = 0;
+const SHOT_COOLDOWN = 350; // ms
+
+/**
+ * INIZIALIZZAZIONE CANVAS E STELLE SFONDO
+ */
+function resizeCanvas() {
+    const wrapper = document.getElementById('canvas-wrapper');
+    canvas.width = wrapper.clientWidth;
+    canvas.height = wrapper.clientHeight;
+    player.y = canvas.height - 55;
+    if (player.x === 0) player.x = canvas.width / 2 - player.width / 2;
+    player.x = Math.max(10, Math.min(canvas.width - player.width - 10, player.x));
+}
+
+function initStars() {
+    stars = [];
+    for (let i = 0; i < 65; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2.5 + 1,
+            speed: Math.random() * 1.2 + 0.3,
+            color: ['#ffffff', '#00ffff', '#ff00ff', '#39ff14'][Math.floor(Math.random() * 4)]
+        });
+    }
+}
+
+window.addEventListener('resize', () => {
+    resizeCanvas();
+});
+
+/**
+ * GESTIONE INPUT TASTIERA E TOUCH
+ */
+window.addEventListener('keydown', (e) => {
+    if (e.key in keys) keys[e.key] = true;
+    if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w') {
+        e.preventDefault();
+        if (gameState === 'PLAYING') shootBullet();
+    }
+});
+
+window.addEventListener('keyup', (e) => {
+    if (e.key in keys) keys[e.key] = false;
+});
+
+// Touch Controls
+const btnLeft = document.getElementById('btn-left');
+const btnRight = document.getElementById('btn-right');
+const btnFire = document.getElementById('btn-fire');
+
+btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); keys.ArrowLeft = true; });
+btnLeft.addEventListener('touchend', (e) => { e.preventDefault(); keys.ArrowLeft = false; });
+btnLeft.addEventListener('mousedown', () => keys.ArrowLeft = true);
+btnLeft.addEventListener('mouseup', () => keys.ArrowLeft = false);
+
+btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); keys.ArrowRight = true; });
+btnRight.addEventListener('touchend', (e) => { e.preventDefault(); keys.ArrowRight = false; });
+btnRight.addEventListener('mousedown', () => keys.ArrowRight = true);
+btnRight.addEventListener('mouseup', () => keys.ArrowRight = false);
+
+btnFire.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (gameState === 'PLAYING') shootBullet();
+});
+btnFire.addEventListener('mousedown', () => {
+    if (gameState === 'PLAYING') shootBullet();
+});
+
+/**
+ * FLUSSO DEL GIOCO
+ */
+async function startGame(levelIndex = 0) {
+    await audio.init();
+    currentLevelIdx = levelIndex;
+    currentQuestionIdx = 0;
+    score = 0;
+    lives = 3;
+    updateHUD();
+
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('end-screen').classList.add('hidden');
+    
+    showLevelIntro();
+}
+
+function showLevelIntro() {
+    gameState = 'LEVEL_TRANSITION';
+    const lvl = LEVELS[currentLevelIdx];
+    document.getElementById('level-title').innerText = lvl.title;
+    document.getElementById('level-desc').innerText = lvl.desc;
+    document.getElementById('level-screen').classList.remove('hidden');
+    audio.playLevelUp();
+}
+
+document.getElementById('btn-next-level').addEventListener('click', () => {
+    document.getElementById('level-screen').classList.add('hidden');
+    startQuestionWave();
+});
+
+function startQuestionWave() {
+    gameState = 'PLAYING';
+    bullets = [];
+    const lvl = LEVELS[currentLevelIdx];
+    const qObj = lvl.questions[currentQuestionIdx];
+
+    // Aggiorna UI Domanda
+    document.getElementById('level-val').innerText = `${currentLevelIdx + 1}/${LEVELS.length}`;
+    document.getElementById('topic-tag').innerText = `QUADRO ${currentLevelIdx + 1}: ${lvl.topic}`;
+    document.getElementById('question-text').innerText = qObj.q;
+
+    // Mescola le 4 opzioni
+    const shuffledOptions = [...qObj.options].sort(() => Math.random() - 0.5);
+
+    // Crea i 4 alieni natalizi
+    enemies = [];
+    const totalEnemies = 4;
+    const margin = Math.max(20, canvas.width * 0.08);
+    const usableWidth = canvas.width - margin * 2;
+    const spacing = usableWidth / totalEnemies;
+    const enemyWidth = Math.min(130, spacing * 0.82);
+    const enemyHeight = 56;
+
+    const neonColors = ['#ff00ff', '#39ff14', '#ffff00', '#00ffff'];
+
+    shuffledOptions.forEach((optText, i) => {
+        enemies.push({
+            x: margin + i * spacing + (spacing - enemyWidth) / 2,
+            y: 35,
+            width: enemyWidth,
+            height: enemyHeight,
+            text: optText,
+            isCorrect: optText === qObj.correct,
+            color: neonColors[i % neonColors.length],
+            animOffset: i * 1.5
+        });
+    });
+
+    enemyDirection = 1;
+}
+
+function shootBullet() {
+    const now = Date.now();
+    if (now - lastShotTime < SHOT_COOLDOWN) return;
+    lastShotTime = now;
+
+    bullets.push({
+        x: player.x + player.width / 2 - 3,
+        y: player.y - 10,
+        width: 6,
+        height: 16,
+        speed: 10,
+        color: '#ff3131'
+    });
+    audio.playLaser();
+}
+
+function showFeedback(text, color) {
+    const toast = document.getElementById('feedback-toast');
+    toast.innerText = text;
+    toast.style.color = color;
+    toast.style.border = `2px solid ${color}`;
+    toast.style.backgroundColor = 'rgba(0,0,0,0.85)';
+    toast.style.boxShadow = `0 0 15px ${color}`;
+    toast.style.opacity = '1';
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+    }, 1100);
+}
+
+function createExplosion(x, y, color) {
+    for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24;
+        const speed = Math.random() * 4 + 1.5;
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1.0,
+            color: color,
+            size: Math.random() * 4 + 2
+        });
+    }
+}
+
+function updateHUD() {
+    document.getElementById('score-val').innerText = score.toString().padStart(4, '0');
+    document.getElementById('lives-val').innerText = lives > 0 ? '🎄'.repeat(lives) : '💀';
+}
+
+function resetToMenu() {
+    gameState = 'MENU';
+    document.getElementById('end-screen').classList.add('hidden');
+    document.getElementById('level-screen').classList.add('hidden');
+    document.getElementById('start-screen').classList.remove('hidden');
+}
+
+function triggerEndGame(isVictory) {
+    gameState = isVictory ? 'VICTORY' : 'GAMEOVER';
+    const titleEl = document.getElementById('end-title');
+    const descEl = document.getElementById('end-desc');
+    
+    if (isVictory) {
+        titleEl.innerText = "🎅 NATALE SALVATO! 🎉";
+        titleEl.style.color = "var(--neon-green)";
+        descEl.innerText = "Incredibile! Hai superato tutti i quadri matematici della Terza Media con stile arcade anni '70!";
+        audio.playLevelUp();
+    } else {
+        titleEl.innerText = "👾 GAME OVER 👾";
+        titleEl.style.color = "var(--neon-red)";
+        descEl.innerText = "Gli alieni matematici hanno raggiunto la slitta! Ripassa le formule e riprova!";
+        audio.playWrong();
+    }
+
+    document.getElementById('final-score').innerText = score;
+    document.getElementById('end-screen').classList.remove('hidden');
+}
+
+/**
+ * LOGICA DI AGGIORNAMENTO FRAME
+ */
+function update() {
+    // Sfondo stelle/neve fluo sempre attivo
+    stars.forEach(s => {
+        s.y += s.speed;
+        if (s.y > canvas.height) {
+            s.y = 0;
+            s.x = Math.random() * canvas.width;
+        }
+    });
+
+    // Particelle esplosioni
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.03;
+        if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    if (gameState !== 'PLAYING') return;
+
+    // Movimento Slitta Giocatore
+    if (keys.ArrowLeft || keys.a) {
+        player.x -= player.speed;
+    }
+    if (keys.ArrowRight || keys.d) {
+        player.x += player.speed;
+    }
+    player.x = Math.max(10, Math.min(canvas.width - player.width - 10, player.x));
+
+    // Movimento Proiettili
+    for (let i = bullets.length - 1; i >= 0; i--) {
+        const b = bullets[i];
+        b.y -= b.speed;
+        if (b.y + b.height < 0) {
+            bullets.splice(i, 1);
+        }
+    }
+
+    // Movimento Alieni
+    const lvlSpeed = LEVELS[currentLevelIdx].speed;
+    let hitWall = false;
+
+    enemies.forEach(enemy => {
+        enemy.x += enemyDirection * (lvlSpeed * 2.2);
+        enemy.y += lvlSpeed * 0.45; // Discesa lenta
+
+        if (enemy.x <= 10 || enemy.x + enemy.width >= canvas.width - 10) {
+            hitWall = true;
+        }
+    });
+
+    if (hitWall) {
+        enemyDirection *= -1;
+        enemies.forEach(enemy => {
+            enemy.y += 14;
+        });
+    }
+
+    // Controllo collisione proiettili -> alieni
+    for (let bIdx = bullets.length - 1; bIdx >= 0; bIdx--) {
+        const b = bullets[bIdx];
+        let bulletHit = false;
+
+        for (let eIdx = enemies.length - 1; eIdx >= 0; eIdx--) {
+            const e = enemies[eIdx];
+
+            if (
+                b.x < e.x + e.width &&
+                b.x + b.width > e.x &&
+                b.y < e.y + e.height &&
+                b.y + b.height > e.y
+            ) {
+                bulletHit = true;
+                createExplosion(e.x + e.width / 2, e.y + e.height / 2, e.color);
+
+                if (e.isCorrect) {
+                    // RISPOSTA ESATTA!
+                    audio.playCorrect();
+                    score += 100 + (currentLevelIdx * 25);
+                    updateHUD();
+                    showFeedback("ESATTO! +PUNTI 🎁", "#39ff14");
+                    advanceQuestion();
+                    return;
+                } else {
+                    // RISPOSTA SBAGLIATA!
+                    audio.playWrong();
+                    enemies.splice(eIdx, 1);
+                    lives--;
+                    updateHUD();
+                    showFeedback("ERRATO! -1 VITA 💥", "#ff3131");
+                    if (lives <= 0) {
+                        triggerEndGame(false);
+                        return;
+                    }
+                }
+                break;
+            }
+        }
+
+        if (bulletHit) {
+            bullets.splice(bIdx, 1);
+        }
+    }
+
+    // Controllo se gli alieni toccano il fondo (la slitta)
+    for (let e of enemies) {
+        if (e.y + e.height >= player.y) {
+            audio.playWrong();
+            lives--;
+            updateHUD();
+            showFeedback("TROPPO LENTO! INVASIONE!", "#ff3131");
+            if (lives <= 0) {
+                triggerEndGame(false);
+            } else {
+                startQuestionWave(); // Riavvia la stessa domanda
+            }
+            return;
+        }
+    }
+}
+
+function advanceQuestion() {
+    currentQuestionIdx++;
+    const lvl = LEVELS[currentLevelIdx];
+
+    if (currentQuestionIdx >= lvl.questions.length) {
+        // Quadro completato!
+        currentLevelIdx++;
+        currentQuestionIdx = 0;
+
+        if (currentLevelIdx >= LEVELS.length) {
+            triggerEndGame(true);
+        } else {
+            showLevelIntro();
+        }
+    } else {
+        startQuestionWave();
+    }
+}
+
+/**
+ * RENDERING GRAFICA VECTOR / PIXEL NEON ANNI '70
+ */
+function drawPlayerSlitta() {
+    const x = player.x;
+    const y = player.y;
+    const w = player.width;
+    const h = player.height;
+
+    ctx.save();
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = '#00ffff';
+
+    // Pattini della slitta fluo ciano
+    ctx.strokeStyle = '#00ffff';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x, y + h);
+    ctx.lineTo(x + w, y + h);
+    ctx.quadraticCurveTo(x + w + 8, y + h - 8, x + w + 2, y + h - 12);
+    ctx.stroke();
+
+    // Corpo slitta neon magenta
+    ctx.fillStyle = '#ff00ff';
+    ctx.shadowColor = '#ff00ff';
+    ctx.beginPath();
+    ctx.moveTo(x + 6, y + h - 5);
+    ctx.lineTo(x + w - 6, y + h - 5);
+    ctx.lineTo(x + w - 2, y + 14);
+    ctx.lineTo(x + 14, y + 14);
+    ctx.lineTo(x + 6, y + 8);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cannone laser natalizio (punta verde fluo)
+    ctx.fillStyle = '#39ff14';
+    ctx.shadowColor = '#39ff14';
+    ctx.fillRect(x + w / 2 - 4, y + 2, 8, 12);
+
+    ctx.restore();
+}
+
+function drawAlienInvader(enemy, time) {
+    const { x, y, width, height, text, color, animOffset } = enemy;
+    const pulse = Math.sin(time * 0.006 + animOffset) * 3;
+
+    ctx.save();
+    ctx.shadowBlur = 14;
+    ctx.shadowColor = color;
+    ctx.strokeStyle = color;
+    ctx.fillStyle = 'rgba(10, 5, 25, 0.9)';
+    ctx.lineWidth = 2.5;
+
+    // Antenne natalizie / UFO Space Invaders
+    ctx.beginPath();
+    ctx.moveTo(x + width * 0.3, y);
+    ctx.lineTo(x + width * 0.2, y - 8 + pulse);
+    ctx.moveTo(x + width * 0.7, y);
+    ctx.lineTo(x + width * 0.8, y - 8 - pulse);
+    ctx.stroke();
+
+    // Scafo alieno stile Space Invaders
+    ctx.beginPath();
+    ctx.roundRect(x, y, width, height, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cappellino di Babbo Natale pixelato sull'angolo dell'alieno
+    ctx.fillStyle = '#ff3131';
+    ctx.beginPath();
+    ctx.moveTo(x + 6, y);
+    ctx.lineTo(x + 22, y);
+    ctx.lineTo(x + 12, y - 11);
+    ctx.closePath();
+    ctx.fill();
+    // Pompon bianco
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x + 10, y - 14, 4, 4);
+
+    // Testo della risposta matematica ben leggibile
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ffffff';
+    
+    // Adatta dimensione font alla lunghezza del testo
+    let fontSize = 13;
+    if (text.length > 8) fontSize = 10;
+    if (text.length > 11) fontSize = 8.5;
+
+    ctx.font = `${fontSize}px "Press Start 2P", monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + width / 2, y + height / 2 + 2);
+
+    ctx.restore();
+}
+
+function draw(time) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Disegna stelle / neve neon
+    stars.forEach(s => {
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = 0.7;
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+    });
+    ctx.globalAlpha = 1.0;
+
+    // Disegna Particelle Esplosioni
+    particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        ctx.restore();
+    });
+
+    if (gameState === 'PLAYING') {
+        // Proiettili laser
+        bullets.forEach(b => {
+            ctx.save();
+            ctx.fillStyle = b.color;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#ffff00';
+            ctx.fillRect(b.x, b.y, b.width, b.height);
+            ctx.restore();
+        });
+
+        // Alieni matematici
+        enemies.forEach(e => drawAlienInvader(e, time));
+
+        // Giocatore
+        drawPlayerSlitta();
+    }
+}
+
+function gameLoop(time) {
+    update();
+    draw(time);
+    animationId = requestAnimationFrame(gameLoop);
+}
+
+// Avvio al caricamento
+window.onload = () => {
+    resizeCanvas();
+    initStars();
+    requestAnimationFrame(gameLoop);
+};
+</script>
+
+</body>
+</html>
