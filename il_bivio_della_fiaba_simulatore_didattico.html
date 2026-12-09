@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Bivio della Fiaba: Il Segreto della Torre Sussurrante</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --moss-green: #5A6E48;
+            --moss-dark: #3E4D31;
+            --warm-bark: #7C583A;
+            --bark-dark: #4E3522;
+            --golden-light: #F2DFA4;
+            --parchment: #EAE2C8;
+            --parchment-light: #F6F1E3;
+            --magic-cyan: #2B8A9E;
+        }
+
+        body {
+            background-color: var(--parchment);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(242, 223, 164, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(90, 110, 72, 0.15) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            color: #2D241E;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.25s ease;
+        }
+
+        .story-serif {
+            font-family: 'Crimson Pro', Georgia, serif;
+        }
+
+        /* Modalità Alta Leggibilità (BES / DSA) */
+        body.dsa-mode {
+            font-family: 'Atkinson Hyperlegible', sans-serif !important;
+            letter-spacing: 0.04em;
+            word-spacing: 0.12em;
+        }
+        body.dsa-mode .story-serif,
+        body.dsa-mode p,
+        body.dsa-mode h1,
+        body.dsa-mode h2,
+        body.dsa-mode h3,
+        body.dsa-mode button {
+            font-family: 'Atkinson Hyperlegible', sans-serif !important;
+            line-height: 1.75 !important;
+        }
+
+        /* Cornice libro illustrato */
+        .book-card {
+            background-color: var(--parchment-light);
+            border: 3px solid var(--warm-bark);
+            box-shadow: 
+                0 12px 28px -6px rgba(78, 53, 34, 0.22),
+                inset 0 0 32px rgba(234, 226, 200, 0.85);
+            border-radius: 1.25rem;
+        }
+
+        .watercolor-frame {
+            border: 3px solid #8D6A4B;
+            box-shadow: inset 0 0 20px rgba(62, 77, 49, 0.25), 0 6px 14px rgba(0,0,0,0.1);
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .btn-storybook {
+            background: linear-gradient(180deg, #687F54 0%, #5A6E48 100%);
+            color: #FDFBF7;
+            border: 2px solid #3E4D31;
+            box-shadow: 0 4px 0 #3E4D31, 0 6px 12px rgba(0,0,0,0.15);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+        }
+        .btn-storybook:hover {
+            background: linear-gradient(180deg, #748D5E 0%, #637950 100%);
+            transform: translateY(-1px);
+        }
+        .btn-storybook:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #3E4D31;
+        }
+
+        .btn-choice {
+            background-color: #FAF6EB;
+            border: 2px solid var(--warm-bark);
+            box-shadow: 0 4px 0 var(--warm-bark);
+            transition: all 0.15s ease;
+        }
+        .btn-choice:hover {
+            background-color: #FFFDF7;
+            border-color: var(--moss-green);
+            box-shadow: 0 5px 0 var(--moss-dark);
+            transform: translateY(-2px);
+        }
+        .btn-choice:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--moss-dark);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes swayRays {
+            0%, 100% { transform: rotate(-1.5deg) scale(1); opacity: 0.35; }
+            50% { transform: rotate(1.5deg) scale(1.03); opacity: 0.52; }
+        }
+        @keyframes windBlow {
+            0% { transform: translateX(-25px) translateY(0px) rotate(0deg); opacity: 0; }
+            25% { opacity: 0.9; }
+            75% { opacity: 0.9; }
+            100% { transform: translateX(45px) translateY(-12px) rotate(25deg); opacity: 0; }
+        }
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) translateY(0px); }
+            35% { transform: scale(1.12, 0.94) translateY(-1.5px); }
+            70% { transform: scale(0.92, 1.08) translateY(-2.5px); }
+        }
+        @keyframes owlBlink {
+            0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+            46%, 94% { transform: scaleY(0.12); }
+        }
+        @keyframes sceneEnter {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes badgePop {
+            0% { transform: scale(0.6) rotate(-8deg); opacity: 0; }
+            70% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+        .animate-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+        .animate-spin-slow { animation: spinSlow 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+        .animate-spin-rev { animation: spinReverse 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+        .animate-rays { animation: swayRays 5.5s ease-in-out infinite; transform-origin: top center; }
+        .animate-wind { animation: windBlow 3.2s ease-in-out infinite; }
+        .animate-flame { animation: flameFlicker 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .animate-blink { animation: owlBlink 4.8s infinite; transform-box: fill-box; transform-origin: center; }
+        .animate-scene { animation: sceneEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-pop { animation: badgePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        /* Stili dedicati alla stampa dell'Attestato A4 Orizzontale */
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 8mm;
+            }
+            body * {
+                visibility: hidden !important;
+            }
+            #certificateModal,
+            #certificateModal * {
+                visibility: visible !important;
+            }
+            #certificateModal {
+                position: fixed !important;
+                inset: 0 !important;
+                background: white !important;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+            #certificatePrintArea {
+                box-shadow: none !important;
+                border-width: 6px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #EAE2C8; }
+        ::-webkit-scrollbar-thumb { background: #7C583A; border-radius: 4px; }
+    </style>
+</head>
+                    <!-- Controlli Didattici -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <!-- Contatore Finali Scoperti -->
+                <div id="endingsBadge" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#F2DFA4]/70 border border-[#7C583A]/40 text-[#4E3522] text-xs sm:text-sm font-bold flex items-center gap-1.5" title="Finali diversi scoperti finora">
+                    <span>🏆</span>
+                    <span>Finali: <span id="endingsCount">0</span>/4</span>
+                </div>
+
+                <!-- Pulsante Audio Effetti Sonori -->
+                <button id="toggleSoundBtn" onclick="toggleSound()" class="px-2.5 sm:px-3 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-semibold flex items-center gap-1 transition cursor-pointer bg-[#5A6E48] border-[#3E4D31] text-white" title="Attiva o disattiva gli effetti sonori">
+                    <span id="soundIcon">🔊</span>
+                    <span class="hidden lg:inline">Suoni</span>
+                </button>
+
+                <!-- Toggle Modalità Classe / Anticipazione -->
+                <button id="toggleAnticipationBtn" onclick="toggleAnticipationMode()" class="px-2.5 sm:px-3 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer bg-[#EAE2C8] border-[#7C583A] text-[#4E3522] hover:bg-[#F2DFA4]" title="Attiva una scheda di riflessione prima di ogni bivio">
+                    <span id="anticipationIcon">💭</span>
+                    <span class="hidden md:inline">Anticipazione:</span>
+                    <span id="anticipationStatus" class="font-bold">OFF</span>
+                </button>
+
+                <!-- Toggle Alta Leggibilità BES/DSA -->
+                <button id="toggleDsaBtn" onclick="toggleDsaMode()" class="px-2.5 sm:px-3 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer bg-[#EAE2C8] border-[#7C583A] text-[#4E3522] hover:bg-[#F2DFA4]" title="Aumenta spaziatura e usa font ad alta leggibilità">
+                    <span>👁️</span>
+                    <span class="hidden sm:inline">Alta Leggibilità</span>
+                    <span class="sm:hidden">DSA</span>
+                </button>
+
+                <!-- Pulsante Albero del Racconto -->
+                <button onclick="openTreeModal()" class="px-3 py-1.5 rounded-xl bg-[#7C583A] hover:bg-[#66462C] text-[#F6F1E3] text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow cursor-pointer border border-[#4E3522]">
+                    <span>🌳</span>
+                    <span class="hidden sm:inline">Albero</span>
+                </button>
+
+                <!-- Pulsante Test Finale (Sfida del Narratore) -->
+                <button id="openQuizHeaderBtn" onclick="openQuizModal()" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow cursor-pointer border border-amber-800 transition">
+                    <span>🎯</span>
+                    <span>Test Finale</span>
+                    <span id="quizScoreBadge" class="hidden px-1.5 py-0.2 rounded bg-white/25 text-[11px]">0/6</span>
+                </button>
+
+                <!-- Pulsante Attestato Finale -->
+                <button id="openCertHeaderBtn" onclick="openCertificateModal()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow cursor-pointer border border-blue-800 transition">
+                    <span>🎓</span>
+                    <span class="hidden sm:inline">Attestato</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BARRA DELLE 4 FASI NARRATIVE -->
+        <div class="bg-[#EAE2C8]/90 border-t border-[#7C583A]/30 px-3 sm:px-6 py-2">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-4 gap-1.5 sm:gap-3" id="phaseStepper">
+                    <!-- Popolato via JS -->
+                </div>
+                <div id="phaseDidacticBanner" class="mt-2 px-3 py-1.5 rounded-lg bg-[#F6F1E3] border border-[#5A6E48]/40 text-xs sm:text-sm text-[#3E4D31] flex items-center gap-2">
+                    <span class="font-bold uppercase tracking-wider text-[11px] px-2 py-0.5 rounded bg-[#5A6E48] text-white shrink-0">Struttura</span>
+                    <span id="phaseDidacticText">Situazione iniziale: conosciamo il protagonista, il luogo e il suo obiettivo.</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- AREA PRINCIPALE DEL RACCONTO -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 flex flex-col justify-between">
+        
+        <div id="storyContainer" class="book-card p-4 sm:p-8 transition-all duration-300">
+            <!-- Contenuto dinamico della scena corrente -->
+        </div>
+
+        <!-- BARRA DI NAVIGAZIONE INFERIORE -->
+        <footer class="mt-5 flex flex-wrap items-center justify-between gap-3 px-1">
+            <div class="flex items-center gap-2">
+                <button id="prevStepBtn" onclick="goBack()" class="hidden px-4 py-2.5 rounded-xl bg-[#F6F1E3] hover:bg-[#F2DFA4] text-[#4E3522] border-2 border-[#7C583A] font-semibold text-sm flex items-center gap-2 shadow-sm cursor-pointer">
+                    <span>⬅️</span>
+                    <span>Torna al bivio precedente</span>
+                </button>
+                <button onclick="resetStory()" class="px-4 py-2.5 rounded-xl bg-[#F6F1E3] hover:bg-[#E5D7B8] text-[#7C583A] border border-[#7C583A]/60 font-medium text-sm flex items-center gap-1.5 cursor-pointer">
+                    <span>🔄</span>
+                    <span>Ricomincia da capo</span>
+                </button>
+            </div>
+
+            <div class="text-xs text-[#7C583A] font-medium flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#5A6E48]"></span>
+                <span>Percorso attivo: <strong id="currentPathBreadcrumb" class="text-[#4E3522]">Inizio</strong></span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- MODALE ALBERO DEL RACCONTO (MAPPA INTERATTIVA) -->
+    <div id="treeModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+        <div class="bg-[#F6F1E3] border-4 border-[#7C583A] rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            
+            <!-- Header Modale -->
+            <div class="bg-[#EAE2C8] px-4 sm:px-6 py-3.5 border-b-2 border-[#7C583A] flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🌳</span>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-[#4E3522]">Albero del Racconto</h2>
+                        <p class="text-xs text-[#7C583A]">Clicca su un nodo già scoperto per rileggerlo o per tornare a quel bivio e cambiare scelta!</p>
+                    </div>
+                </div>
+                <button onclick="closeTreeModal()" class="px-3.5 py-2 rounded-xl bg-[#7C583A] hover:bg-[#4E3522] text-white font-bold text-sm cursor-pointer">
+                    ✕ Chiudi
+                </button>
+            </div>
+
+            <!-- Legenda -->
+            <div class="px-4 sm:px-6 py-2 bg-[#F6F1E3] border-b border-[#7C583A]/30 flex flex-wrap items-center gap-4 text-xs font-medium text-[#4E3522]">
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#5A6E48] inline-block"></span> Nodo attuale</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#F2DFA4] border border-[#7C583A] inline-block"></span> Nodo già esplorato (cliccabile)</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#E5DEC9] border border-dashed border-[#9C8B7A] inline-block"></span> Percorso ancora da scoprire</span>
+            </div>
+
+            <!-- Mappa Grafica Scrollabile -->
+            <div class="flex-1 overflow-auto p-4 sm:p-6 bg-[#FAF6EB]" id="treeDiagramContainer">
+                <!-- Generato dinamicamente via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CANVAS CORIANDOLI CELEBRATIVI -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[70]"></canvas>
+
+    <!-- MODALE TEST FINALE ("SFIDA DEL NARRATORE") -->
+    <div id="quizModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+        <div class="bg-[#FAF5E8] border-4 border-[#7C583A] rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-scene">
+            
+            <!-- Header Quiz -->
+            <div class="bg-gradient-to-r from-[#5A6E48] to-[#3E4D31] px-4 sm:px-6 py-4 border-b-2 border-[#3E4D31] flex items-center justify-between gap-3 text-white">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl sm:text-3xl bg-white/15 p-2 rounded-xl">🎯</span>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold leading-tight">Sfida del Narratore • Test Finale</h2>
+                        <p class="text-xs text-[#F2DFA4]">Metti alla prova la comprensione e la struttura della fiaba (6 domande)</p>
+                    </div>
+                </div>
+                <button onclick="closeQuizModal()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm cursor-pointer">
+                    ✕ Chiudi
+                </button>
+            </div>
+
+            <!-- Corpo Quiz Dinamico -->
+            <div class="flex-1 overflow-auto p-4 sm:p-6" id="quizBodyContainer">
+                <!-- Popolato via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE ATTESTATO COLORATO FINALE -->
+    <div id="certificateModal" class="fixed inset-0 z-[60] hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-auto">
+        <div class="max-w-4xl w-full flex flex-col gap-3 my-auto">
+            
+            <!-- Barra Strumenti Attestato (non stampata) -->
+            <div class="no-print bg-[#FAF5E8] border-2 border-[#7C583A] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                    <label for="studentNameInput" class="text-xs sm:text-sm font-bold text-[#4E3522] whitespace-nowrap">✏️ Nome Alunno / Classe:</label>
+                    <input id="studentNameInput" type="text" maxlength="42" placeholder="Es. Giulia Rossi oppure Classe 3ª B" oninput="updateCertificateName(this.value)" class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white border-2 border-[#7C583A]/60 text-sm font-bold text-[#2D241E] focus:outline-none focus:border-[#5A6E48]">
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="printCertificate()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow cursor-pointer border border-amber-800">
+                        <span>🖨️</span>
+                        <span>Stampa / Salva Attestato</span>
+                    </button>
+                    <button onclick="closeCertificateModal()" class="px-3.5 py-2 rounded-xl bg-[#7C583A] hover:bg-[#4E3522] text-white font-bold text-xs sm:text-sm cursor-pointer">
+                        ✕ Chiudi
+                    </button>
+                </div>
+            </div>
+
+            <!-- AREA STAMPABILE DELL'ATTESTATO -->
+            <div id="certificatePrintArea" class="relative bg-[#FAF5E8] border-[8px] border-double border-[#7C583A] rounded-3xl p-5 sm:p-9 shadow-2xl overflow-hidden text-center" style="background-image: radial-gradient(circle at 12% 15%, rgba(242, 223, 164, 0.7) 0%, transparent 42%), radial-gradient(circle at 88% 85%, rgba(90, 110, 72, 0.22) 0%, transparent 45%), radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.14) 0%, transparent 38%);">
+                
+                <!-- Fregi decorativi agli angoli -->
+                <div class="absolute top-3 left-3 w-12 h-12 border-t-4 border-l-4 border-[#5A6E48] rounded-tl-xl pointer-events-none"></div>
+                <div class="absolute top-3 right-3 w-12 h-12 border-t-4 border-r-4 border-[#5A6E48] rounded-tr-xl pointer-events-none"></div>
+                <div class="absolute bottom-3 left-3 w-12 h-12 border-b-4 border-l-4 border-[#5A6E48] rounded-bl-xl pointer-events-none"></div>
+                <div class="absolute bottom-3 right-3 w-12 h-12 border-b-4 border-r-4 border-[#5A6E48] rounded-br-xl pointer-events-none"></div>
+
+                <!-- Intestazione Diploma -->
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#5A6E48] text-[#F2DFA4] text-xs sm:text-sm font-bold tracking-widest uppercase mb-2 shadow-xs">
+                    <span>🌿</span>
+                    <span>Il Bivio della Fiaba • Il Segreto della Torre Sussurrante</span>
+                    <span>🌿</span>
+                </div>
+
+                <h2 class="story-serif text-3xl sm:text-5xl font-bold text-[#4E3522] tracking-tight mt-1">
+                    Diploma di Esploratore di Fiabe
+                </h2>
+                <p class="text-xs sm:text-sm text-[#7C583A] font-semibold mt-1">
+                    Conferito per aver esplorato i sentieri del Bosco di Smeraldo e svelato la struttura del racconto
+                </p>
+
+                <!-- Nome del Premiato -->
+                <div class="my-4 sm:my-5 max-w-xl mx-auto">
+                    <div class="text-xs uppercase tracking-widest text-[#7C583A] font-bold mb-1">Si certifica che</div>
+                    <div id="certDisplayName" class="story-serif text-2xl sm:text-4xl font-bold text-[#3E4D31] border-b-2 border-dashed border-[#7C583A] pb-1.5 px-4 min-h-[2.75rem]">
+                        Giovane Esploratore
+                    </div>
+                </div>
+
+                <!-- Riquadro Risultati e Coccarda -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto my-4 items-center">
+                    <!-- Box Finali -->
+                    <div class="p-3 rounded-2xl bg-white/80 border-2 border-[#5A6E48]/50 shadow-xs">
+                        <div class="text-2xl mb-0.5">🗺️</div>
+                        <div class="text-xs font-bold uppercase text-[#5A6E48]">Finali Scoperti</div>
+                        <div id="certEndingsStat" class="text-xl sm:text-2xl font-extrabold text-[#3E4D31]">0 / 4</div>
+                    </div>
+
+                    <!-- Coccarda Centrale Animata -->
+                    <div class="flex flex-col items-center justify-center animate-pop">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 p-1.5 shadow-lg border-2 border-amber-900 flex items-center justify-center">
+                            <div class="w-full h-full rounded-full bg-[#FAF5E8] border-2 border-dashed border-amber-600 flex flex-col items-center justify-center p-1">
+                                <span class="text-2xl sm:text-3xl">🦉</span>
+                                <span class="text-[9px] font-extrabold uppercase tracking-tighter text-amber-800 leading-none mt-0.5">Torre d'Oro</span>
+                            </div>
+                        </div>
+                        <div id="certRankTitle" class="mt-2 px-3 py-0.5 rounded-full bg-amber-100 border border-amber-500 text-amber-900 text-xs font-extrabold">
+                            Apprendista Cartografo
+                        </div>
+                    </div>
+
+                    <!-- Box Punteggio Test -->
+                    <div class="p-3 rounded-2xl bg-white/80 border-2 border-blue-500/40 shadow-xs">
+                        <div class="text-2xl mb-0.5">⭐</div>
+                        <div class="text-xs font-bold uppercase text-blue-700">Sfida del Narratore</div>
+                        <div id="certQuizStat" class="text-xl sm:text-2xl font-extrabold text-blue-900">Da completare</div>
+                    </div>
+                </div>
+
+                <!-- Competenze Raggiunte & Firma -->
+                <div class="mt-4 pt-3 border-t border-[#7C583A]/30 flex flex-wrap items-center justify-between gap-4 text-xs text-[#5C4938] px-2">
+                    <div class="text-left">
+                        <span class="font-bold text-[#3E4D31]">Competenze allenate:</span> Comprensione del testo • Anticipazione • Struttura narrativa (Inizio, Problema, Svolta, Conclusione)
+                    </div>
+                    <div class="flex items-center gap-4 ml-auto">
+                        <div class="text-right">
+                            <div id="certDate" class="font-bold text-[#4E3522]"></div>
+                            <div class="text-[11px] italic text-[#7C583A]">Il Saggio del Villaggio & Leo</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // DATI NARRATIVI E STRUTTURA DEL RACCONTO
+        // =========================================================================
+        const PHASES_INFO = [
+            {
+                id: 1,
+                name: "1. Inizio",
+                short: "Inizio",
+                didactic: "Situazione iniziale: conosciamo il protagonista (Leo), l'ambiente (Bosco di Smeraldo) e il suo scopo."
+            },
+            {
+                id: 2,
+                name: "2. Problema",
+                short: "Problema",
+                didactic: "Rottura dell'equilibrio: un imprevisto (il vento e il portone chiuso) crea un ostacolo da superare."
+            },
+            {
+                id: 3,
+                name: "3. Svolta",
+                short: "Svolta",
+                didactic: "Peripezie e decisione: Leo affronta la prova nella torre. La scelta cambia il destino della storia!"
+            },
+            {
+                id: 4,
+                name: "4. Conclusione",
+                short: "Conclusione",
+                didactic: "Finale e morale: scopriamo le conseguenze delle scelte e l'insegnamento della fiaba."
+            }
+        ];
+
+        const STORY_NODES = {
+            START: {
+                id: "START",
+                phase: 1,
+                phaseBadge: "FASE 1 • INIZIO (Situazione iniziale)",
+                title: "Il Bosco di Smeraldo",
+                text: "Leo, un giovane apprendista cartografo, cammina lungo il sentiero muschioso del Bosco di Smeraldo per consegnare una mappa al saggio del villaggio. Al centro della radura sorge l'antica Torre Sussurrante, circondata da rovi luminosi.",
+                artKey: "scene_start",
+                nextButton: {
+                    label: "Prosegui nella radura →",
+                    target: "PROBLEM"
+                }
+            },
+            PROBLEM: {
+                id: "PROBLEM",
+                phase: 2,
+                phaseBadge: "FASE 2 • PROBLEMA (Rottura dell'equilibrio)",
+                title: "Il Vento e i Due Oggetti",
+                text: "All'improvviso, un vento gelido strappa la mappa dalle mani di Leo e la trascina dentro la torre, chiudendo alle sue spalle il pesante portone di quercia. Senza quella mappa, i viaggiatori si perderanno nella nebbia della sera. Sulla soglia, Leo trova due oggetti dimenticati: una chiave di ottone arrugginita e una lanterna dalla fiamma blu.",
+                artKey: "scene_problem",
+                question: "Primo Bivio: Quale oggetto sceglie Leo?",
+                anticipationPrompts: [
+                    "Secondo me con la chiave aprirà il portone principale, ma dentro sarà buio...",
+                    "Secondo me la lanterna blu farà luce e mostrerà un passaggio segreto...",
+                    "Ho un'altra idea su cosa succederà nella torre!"
+                ],
+                choices: [
+                    {
+                        code: "A",
+                        icon: "🗝️",
+                        title: "Prendi la chiave di ottone",
+                        actionText: "Leo infila la chiave nella serratura del portone. Con un cigolio metallico, la porta si apre su una scala a chiocciola buia.",
+                        target: "BRANCH_A"
+                    },
+                    {
+                        code: "B",
+                        icon: "🏮",
+                        title: "Prendi la lanterna blu",
+                        actionText: "Leo solleva la lanterna. La luce azzurra rivela un passaggio segreto nascosto dietro i rovi luminosi sul fianco della torre.",
+                        target: "BRANCH_B"
+                    }
+                ]
+            },
+            BRANCH_A: {
+                id: "BRANCH_A",
+                phase: 3,
+                phaseBadge: "FASE 3 • SVOLTA (Ramo A)",
+                title: "La Sala dell'Orologio",
+                text: "Leo sale fino alla sala dell'orologio. La mappa è impigliata nelle lancette giganti, ma un Gufo di Pietra si anima e chiede: «Chi disturba il tempo?».",
+                artKey: "scene_branch_a",
+                question: "Secondo Bivio: Come si comporta Leo davanti al Gufo di Pietra?",
+                anticipationPrompts: [
+                    "Se Leo dice la verità, forse il Gufo capirà e lo aiuterà...",
+                    "Se Leo prova a prenderla di nascosto, potrebbe far suonare l'orologio...",
+                    "Ho un'altra previsione su cosa farà il Gufo!"
+                ],
+                choices: [
+                    {
+                        code: "A1",
+                        icon: "💬",
+                        title: "Rispondi con sincerità",
+                        actionText: "Leo spiega la sua missione con rispetto.",
+                        target: "END_A1"
+                    },
+                    {
+                        code: "A2",
+                        icon: "🤫",
+                        title: "Tenta di afferrare la mappa di nascosto",
+                        actionText: "Leo si arrampica silenziosamente sugli ingranaggi.",
+                        target: "END_A2"
+                    }
+                ]
+            },
+            BRANCH_B: {
+                id: "BRANCH_B",
+                phase: 3,
+                phaseBadge: "FASE 3 • SVOLTA (Ramo B)",
+                title: "La Serra Sospesa",
+                text: "Leo attraversa il cunicolo illuminato dalla fiamma blu e sbuca nella serra sospesa in cima alla torre. Qui trova la mappa posata su un piedistallo, sorvegliata da una Pianta Rampicante che blocca il passaggio.",
+                artKey: "scene_branch_b",
+                question: "Secondo Bivio: Come affronta Leo la Pianta Rampicante?",
+                anticipationPrompts: [
+                    "La luce blu della lanterna potrebbe piacere alla pianta magica...",
+                    "Se taglia i rami col coltellino, la pianta potrebbe arrabbiarsi...",
+                    "Ho un'altra idea su come supererà la serra!"
+                ],
+                choices: [
+                    {
+                        code: "B1",
+                        icon: "✨",
+                        title: "Avvicina la lanterna blu alla pianta",
+                        actionText: "Leo usa il calore e la luce dell'oggetto magico.",
+                        target: "END_B1"
+                    },
+                    {
+                        code: "B2",
+                        icon: "🗡️",
+                        title: "Taglia i rami con un coltellino",
+                        actionText: "Leo cerca di farsi strada con la forza.",
+                        target: "END_B2"
+                    }
+                ]
+            },
+            END_A1: {
+                id: "END_A1",
+                phase: 4,
+                phaseBadge: "FASE 4 • CONCLUSIONE (Finale 1 di 4)",
+                title: "Il Patto del Tempo",
+                text: "Il Gufo apprezza l'onestà, ferma le lancette e restituisce la mappa, donando a Leo una piuma d'argento per orientarsi sempre.",
+                moral: "La sincerità trasforma un ostacolo in un alleato.",
+                artKey: "scene_end_a1",
+                outcomeType: "positive",
+                summarySvolta: "Nella Sala dell'Orologio, Leo sceglie la chiave di ottone e risponde con sincerità al Gufo di Pietra.",
+                summaryConclusione: "Il Gufo ferma le lancette, restituisce la mappa e dona a Leo una piuma d'argento."
+            },
+            END_A2: {
+                id: "END_A2",
+                phase: 4,
+                phaseBadge: "FASE 4 • CONCLUSIONE (Finale 2 di 4)",
+                title: "L'Ingranaggio Bloccato",
+                text: "Leo scivola, fa suonare la campana e il Gufo lo teletrasporta fuori dal bosco senza mappa; dovrà ridisegnarla da capo a memoria.",
+                moral: "La fretta e l'inganno complicano l'impresa.",
+                artKey: "scene_end_a2",
+                outcomeType: "challenge",
+                summarySvolta: "Nella Sala dell'Orologio, Leo tenta di prendere la mappa di nascosto arrampicandosi sugli ingranaggi.",
+                summaryConclusione: "Fa suonare la campana e viene teletrasportato fuori senza mappa: dovrà ridisegnarla a memoria."
+            },
+            END_B1: {
+                id: "END_B1",
+                phase: 4,
+                phaseBadge: "FASE 4 • CONCLUSIONE (Finale 3 di 4)",
+                title: "La Fioritura Magica",
+                text: "La luce blu nutre la pianta, che ritrae i rami e sboccia in fiori luminosi; Leo recupera la mappa e illumina il sentiero per tutto il villaggio.",
+                moral: "Osservare e usare gli strumenti con intelligenza porta armonia.",
+                artKey: "scene_end_b1",
+                outcomeType: "positive",
+                summarySvolta: "Nella Serra Sospesa, Leo usa la lanterna blu avvicinando la fiamma magica alla Pianta Rampicante.",
+                summaryConclusione: "La pianta sboccia in fiori luminosi, Leo recupera la mappa e illumina il bosco per il villaggio."
+            },
+            END_B2: {
+                id: "END_B2",
+                phase: 4,
+                phaseBadge: "FASE 4 • CONCLUSIONE (Finale 4 di 4)",
+                title: "La Fuga tra i Rovi",
+                text: "La pianta reagisce avvolgendo la mappa; Leo riesce a strapparla via ma esce dal bosco al buio, dovendo aspettare l'alba per consegnarla.",
+                moral: "La forza bruta risolve solo in parte il problema.",
+                artKey: "scene_end_b2",
+                outcomeType: "challenge",
+                summarySvolta: "Nella Serra Sospesa, Leo cerca di tagliare i rami della Pianta Rampicante con un coltellino.",
+                summaryConclusione: "Strappa la mappa ma esce nel bosco buio, dovendo attendere l'alba per completare la consegna."
+            }
+        };
+
+        // =========================================================================
+        // DOMANDE DEL TEST FINALE ("SFIDA DEL NARRATORE")
+        // =========================================================================
+        const QUIZ_QUESTIONS = [
+            {
+                id: 1,
+                category: "Comprensione del testo",
+                question: "Qual è l'obiettivo iniziale di Leo quando cammina nel Bosco di Smeraldo?",
+                options: [
+                    "Cercare un tesoro nascosto sotto le radici degli alberi",
+                    "Consegnare una mappa preziosa al saggio del villaggio",
+                    "Catturare il Gufo di Pietra che vive nella torre"
+                ],
+                correctIndex: 1,
+                explanation: "Esatto! Nell'Inizio della storia scopriamo che Leo è un apprendista cartografo incaricato di portare la mappa al saggio prima che scenda la nebbia."
+            },
+            {
+                id: 2,
+                category: "Struttura narrativa • Problema",
+                question: "Quale evento rompe l'equilibrio iniziale e dà inizio al Problema?",
+                options: [
+                    "Un vento gelido strappa la mappa a Leo e la trascina dentro la torre chiusa",
+                    "Una pianta rampicante blocca il sentiero nel mezzo del bosco",
+                    "La campana dell'orologio suona a mezzanotte svegliando il villaggio"
+                ],
+                correctIndex: 0,
+                explanation: "Benissimo! Il vento che ruba la mappa e il portone di quercia che si chiude rappresentano la rottura dell'equilibrio (il Problema)."
+            },
+            {
+                id: 3,
+                category: "Ruolo degli oggetti magici",
+                question: "Che cosa permette di scoprire la lanterna dalla fiamma blu sulla soglia?",
+                options: [
+                    "Apre la serratura arrugginita del portone principale",
+                    "Fa addormentare il Gufo di Pietra nella sala dell'orologio",
+                    "Rivela un passaggio segreto nascosto dietro i rovi luminosi"
+                ],
+                correctIndex: 2,
+                explanation: "Proprio così! Mentre la chiave apre il portone principale (Ramo A), la lanterna blu illumina il cunicolo segreto verso la serra (Ramo B)."
+            },
+            {
+                id: 4,
+                category: "Causa ed effetto delle scelte",
+                question: "Perché nel finale «Il Patto del Tempo» (A1) il Gufo restituisce la mappa a Leo?",
+                options: [
+                    "Perché Leo risponde con sincerità e rispetto spiegando la sua missione",
+                    "Perché Leo taglia gli ingranaggi con il coltellino",
+                    "Perché Leo illumina il gufo con la fiamma blu della lanterna"
+                ],
+                correctIndex: 0,
+                explanation: "Ottimo! Nella Sala dell'Orologio, l'onestà di Leo trasforma il guardiano in un alleato, che gli dona anche una piuma d'argento."
+            },
+            {
+                id: 5,
+                category: "Causa ed effetto delle scelte",
+                question: "Cosa succede nella Serra Sospesa quando Leo avvicina la lanterna blu alla Pianta Rampicante (B1)?",
+                options: [
+                    "La pianta si arrabbia e avvolge la mappa tra le spine",
+                    "La luce blu nutre la pianta, che ritrae i rami e sboccia in fiori luminosi",
+                    "La serra si riempie di ingranaggi dorati"
+                ],
+                correctIndex: 1,
+                explanation: "Perfetto! Usare l'oggetto magico con intelligenza crea armonia: i fiori luminosi illuminano persino il sentiero per tutto il villaggio."
+            },
+            {
+                id: 6,
+                category: "Struttura della narrazione",
+                question: "Confrontando i diversi percorsi dell'Albero del Racconto, quali fasi restano sempre uguali e quali cambiano?",
+                options: [
+                    "Cambiano Inizio e Problema, mentre Svolta e Conclusione sono uguali",
+                    "Restano uguali tutte e quattro le fasi in ogni percorso",
+                    "Restano uguali Inizio e Problema, mentre Svolta e Conclusione cambiano in base alle scelte"
+                ],
+                correctIndex: 2,
+                explanation: "Complimenti! Hai colto il segreto delle storie a bivi: la situazione di partenza e il problema sono comuni, ma le tue scelte trasformano la Svolta e la Conclusione."
+            }
+        ];
+
+        // =========================================================================
+        // STATO DEL SIMULATORE
+        // =========================================================================
+        let state = {
+            currentNodeId: "START",
+            history: ["START"], // Cronologia dei nodi visitati nel percorso corrente
+            choicesMade: {},    // Mappa scelte effettuate nel percorso corrente
+            visitedNodes: new Set(["START"]),
+            unlockedEndings: new Set(),
+            anticipationMode: false,
+            anticipationUnlockedForNode: {}, // Traccia se l'alunno ha confermato l'ipotesi sul bivio corrente
+            studentHypotheses: {}, // Salva le ipotesi scritte dagli alunni per ogni snodo
+            dsaMode: false,
+            soundEnabled: true,
+            quiz: {
+                currentIndex: 0,
+                answers: {}, // questionId -> selectedOptionIndex
+                completed: false,
+                score: 0
+            },
+            studentName: ""
+        };
+
+        // =========================================================================
+        // SINTETIZZATORE AUDIO (WEB AUDIO API - NESSUN FILE ESTERNO)
+        // =========================================================================
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSoundEffect(type) {
+            if (!state.soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (type === "page") {
+                    // Fruscio morbido di pagina
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.exponentialRampToValueAtTime(380, now + 0.12);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === "choice") {
+                    // Tintinnio magico bivio
+                    const notes = [523.25, 659.25, 783.99];
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(freq, now + i * 0.06);
+                        gain.gain.setValueAtTime(0.1, now + i * 0.06);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.06);
+                        osc.stop(now + i * 0.06 + 0.26);
+                    });
+                } else if (type === "success") {
+                    // Risposta corretta
+                    [587.33, 880].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                        gain.gain.setValueAtTime(0.12, now + i * 0.09);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.3);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.09);
+                        osc.stop(now + i * 0.09 + 0.32);
+                    });
+                } else if (type === "error") {
+                    // Risposta da riprovare
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === "fanfare") {
+                    // Fanfara festosa finale / attestato
+                    const melody = [523.25, 659.25, 783.99, 1046.5];
+                    melody.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                        gain.gain.setValueAtTime(0.14, now + i * 0.11);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.11);
+                        osc.stop(now + i * 0.11 + 0.46);
+                    });
+                }
+            } catch (e) {
+                // Ignora eventuali blocchi audio del browser
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const btn = document.getElementById("toggleSoundBtn");
+            const icon = document.getElementById("soundIcon");
+            if (state.soundEnabled) {
+                icon.textContent = "🔊";
+                btn.classList.remove("bg-[#EAE2C8]", "text-[#4E3522]", "border-[#7C583A]");
+                btn.classList.add("bg-[#5A6E48]", "text-white", "border-[#3E4D31]");
+                playSoundEffect("choice");
+            } else {
+                icon.textContent = "🔇";
+                btn.classList.add("bg-[#EAE2C8]", "text-[#4E3522]", "border-[#7C583A]");
+                btn.classList.remove("bg-[#5A6E48]", "text-white", "border-[#3E4D31]");
+            }
+        }
+
+        // =========================================================================
+        // CORIANDOLI CELEBRATIVI (CANVAS)
+        // =========================================================================
+        function launchConfetti(durationMs = 2600) {
+            const canvas = document.getElementById("confettiCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ["#5A6E48", "#F2DFA4", "#D97706", "#3B82F6", "#7C583A", "#10B981"];
+            const pieces = Array.from({ length: 85 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height * -0.5 - 20,
+                w: Math.random() * 10 + 6,
+                h: Math.random() * 6 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vx: (Math.random() - 0.5) * 4,
+                vy: Math.random() * 3.5 + 2.5,
+                rot: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 8
+            }));
+
+            const startTime = performance.now();
+            function frame(now) {
+                const elapsed = now - startTime;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vRot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                if (elapsed < durationMs) {
+                    requestAnimationFrame(frame);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        // =========================================================================
+        // ILLUSTRAZIONI SVG IN STILE ACQUERELLO FIABESCO
+        // =========================================================================
+        function getIllustrationSVG(artKey) {
+            const defs = `
+                <defs>
+                    <linearGradient id="skySun" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F2DFA4"/>
+                        <stop offset="55%" stop-color="#D7E0B8"/>
+                        <stop offset="100%" stop-color="#8FA376"/>
+                    </linearGradient>
+                    <linearGradient id="windSky" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6E8275"/>
+                        <stop offset="50%" stop-color="#A8B59B"/>
+                        <stop offset="100%" stop-color="#EAE2C8"/>
+                    </linearGradient>
+                    <linearGradient id="clockSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#3D3126"/>
+                        <stop offset="60%" stop-color="#6B533B"/>
+                        <stop offset="100%" stop-color="#C9A86A"/>
+                    </linearGradient>
+                    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1A3B47"/>
+                        <stop offset="55%" stop-color="#2B6E7D"/>
+                        <stop offset="100%" stop-color="#7AD7E8"/>
+                    </linearGradient>
+                    <linearGradient id="nightForest" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#1E2B28"/>
+                        <stop offset="65%" stop-color="#364A3E"/>
+                        <stop offset="100%" stop-color="#5A6E48"/>
+                    </linearGradient>
+                    <radialGradient id="lanternAura" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#7DF9FF" stop-opacity="0.95"/>
+                        <stop offset="45%" stop-color="#2B8A9E" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#2B8A9E" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="goldAura" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FFF5C0" stop-opacity="0.95"/>
+                        <stop offset="55%" stop-color="#F2DFA4" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#F2DFA4" stop-opacity="0"/>
+                    </radialGradient>
+                    <filter id="watercolorSoft" x="-10%" y="-10%" width="120%" height="120%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="noise"/>
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
+                    </filter>
+                </defs>
+            `;
+
+            // Personaggio Leo riutilizzabile (cappuccio verde, borsa marrone)
+            const leoFigure = (x, y, scale = 1, holdingMap = true, holdingLantern = false, holdingKey = false) => `
+                <g transform="translate(${x}, ${y}) scale(${scale})">
+                    <!-- Ombra a terra -->
+                    <ellipse cx="0" cy="68" rx="22" ry="6" fill="rgba(45,36,30,0.25)"/>
+                    <!-- Gambe e stivali -->
+                    <rect x="-10" y="38" width="8" height="24" rx="3" fill="#4E3522"/>
+                    <rect x="3" y="38" width="8" height="24" rx="3" fill="#4E3522"/>
+                    <path d="M-13 58 h12 v7 h-15 z" rx="3" fill="#7C583A"/>
+                    <path d="M2 58 h12 v7 h-12 z" rx="3" fill="#7C583A"/>
+                    <!-- Tunica verde muschio -->
+                    <path d="M-16 8 L16 8 L20 44 L-20 44 Z" fill="#5A6E48" stroke="#3E4D31" stroke-width="2"/>
+                    <!-- Cappuccio sulle spalle -->
+                    <path d="M-15 8 Q0 18 15 8 Q12 22 0 22 Q-12 22 -15 8 Z" fill="#485939"/>
+                    <!-- Tracolla borsa -->
+                    <line x1="-12" y1="8" x2="14" y2="36" stroke="#7C583A" stroke-width="4"/>
+                    <rect x="8" y="28" width="14" height="12" rx="3" fill="#8D6342" stroke="#4E3522" stroke-width="1.5"/>
+                    <!-- Testa e capelli castani -->
+                    <circle cx="0" cy="-6" r="14" fill="#F5CBA7" stroke="#7C583A" stroke-width="1.5"/>
+                    <path d="M-15 -8 C-16 -24, 16 -24, 15 -8 C12 -14, 5 -15, 0 -13 C-6 -15, -12 -13, -15 -8 Z" fill="#6E472B"/>
+                    <!-- Occhio e lentiggini -->
+                    <circle cx="6" cy="-6" r="2" fill="#2D241E"/>
+                    <circle cx="4" cy="-2" r="0.8" fill="#B97755"/>
+                    <circle cx="8" cy="-2" r="0.8" fill="#B97755"/>
+                    ${holdingMap ? `
+                        <!-- Mappa aperta tra le mani -->
+                        <g transform="translate(16, 12) rotate(-8)">
+                            <rect x="0" y="-8" width="24" height="18" rx="2" fill="#EAE2C8" stroke="#7C583A" stroke-width="1.5"/>
+                            <path d="M4 -2 Q10 4 14 -3 T20 3" fill="none" stroke="#B05A3C" stroke-width="1.3" stroke-dasharray="2,2"/>
+                            <circle cx="19" cy="-3" r="1.5" fill="#B05A3C"/>
+                        </g>
+                    ` : ''}
+                    ${holdingLantern ? `
+                        <g transform="translate(22, 6)">
+                            <circle cx="0" cy="14" r="24" fill="url(#lanternAura)" class="animate-glow"/>
+                            <rect x="-6" y="6" width="12" height="16" rx="3" fill="#2B4C59" stroke="#1A2E36" stroke-width="1.5"/>
+                            <circle cx="0" cy="14" r="4.5" fill="#A6FAFF" class="animate-flame"/>
+                        </g>
+                    ` : ''}
+                    ${holdingKey ? `
+                        <g transform="translate(22, 16) rotate(25)">
+                            <circle cx="0" cy="0" r="5" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+                            <line x1="5" y1="0" x2="18" y2="0" stroke="#D4AF37" stroke-width="2.5"/>
+                            <line x1="14" y1="0" x2="14" y2="5" stroke="#D4AF37" stroke-width="2"/>
+                            <line x1="17" y1="0" x2="17" y2="5" stroke="#D4AF37" stroke-width="2"/>
+                        </g>
+                    ` : ''}
+                </g>
+            `;
+
+            const scenes = {
+                scene_start: `
+                    <svg viewBox="0 0 640 340" class="w-full h-auto block">
+                        ${defs}
+                        <rect width="640" height="340" fill="url(#skySun)"/>
+                        <!-- Raggi di luce dorata oscillanti -->
+                        <g class="animate-rays">
+                            <polygon points="180,0 260,0 420,340 280,340" fill="#F2DFA4" opacity="0.45"/>
+                            <polygon points="310,0 370,0 540,340 430,340" fill="#F2DFA4" opacity="0.32"/>
+                        </g>
+                        <!-- Chiome alberi sullo sfondo -->
+                        <circle cx="90" cy="60" r="95" fill="#5A6E48" opacity="0.75"/>
+                        <circle cx="560" cy="70" r="105" fill="#4E613E" opacity="0.75"/>
+                        <!-- Prato muschioso e sentiero -->
+                        <path d="M0 245 Q320 215 640 245 L640 340 L0 340 Z" fill="#6F8559"/>
+                        <path d="M90 340 Q230 285 330 265 Q410 250 435 235 L465 240 Q435 268 355 290 Q270 315 190 340 Z" fill="#D5C49E"/>
+                        <!-- Torre Sussurrante -->
+                        <g transform="translate(410, 52)">
+                            <rect x="18" y="35" width="74" height="155" fill="#9E9788" stroke="#5E584D" stroke-width="2"/>
+                            <!-- Merli -->
+                            <rect x="14" y="20" width="16" height="18" fill="#8C8577" stroke="#5E584D" stroke-width="1.5"/>
+                            <rect x="47" y="20" width="16" height="18" fill="#8C8577" stroke="#5E584D" stroke-width="1.5"/>
+                            <rect x="80" y="20" width="16" height="18" fill="#8C8577" stroke="#5E584D" stroke-width="1.5"/>
+                            <!-- Portone -->
+                            <path d="M40 190 L40 152 Q55 138 70 152 L70 190 Z" fill="#6E472B" stroke="#3E2716" stroke-width="2"/>
+                            <!-- Finestra -->
+                            <path d="M48 85 L48 66 Q55 58 62 66 L62 85 Z" fill="#3E352B"/>
+                            <!-- Rovi luminosi e lucciole fluttuanti -->
+                            <path d="M12 185 Q45 155 95 135 Q55 110 18 85 Q65 65 92 48" fill="none" stroke="#4D663B" stroke-width="4.5" stroke-linecap="round"/>
+                            <g class="animate-float">
+                                <circle cx="28" cy="172" r="4.5" fill="#FFF7B2" class="animate-glow"/>
+                                <circle cx="78" cy="142" r="5" fill="#FFF7B2" class="animate-glow"/>
+                                <circle cx="32" cy="95" r="4.5" fill="#FFF7B2" class="animate-glow"/>
+                                <circle cx="76" cy="58" r="5" fill="#FFF7B2" class="animate-glow"/>
+                            </g>
+                        </g>
+                        <!-- Alberi in primo piano -->
+                        <rect x="25" y="0" width="44" height="340" fill="#7C583A"/>
+                        <rect x="575" y="0" width="48" height="340" fill="#6B4B31"/>
+                        <!-- Leo sul sentiero -->
+                        ${leoFigure(185, 215, 1.15, true, false, false)}
+                    </svg>
+                `,
+                scene_problem: `
+                    <svg viewBox="0 0 640 340" class="w-full h-auto block">
+                        ${defs}
+                        <rect width="640" height="340" fill="url(#windSky)"/>
+                        <!-- Folate di vento e foglie che volano -->
+                        <g class="animate-wind">
+                            <path d="M40 95 Q210 55 370 105 T580 80" fill="none" stroke="#F6F1E3" stroke-width="3" opacity="0.7" stroke-dasharray="18,10"/>
+                            <path d="M70 145 Q240 115 410 140" fill="none" stroke="#F6F1E3" stroke-width="2.5" opacity="0.55" stroke-dasharray="12,8"/>
+                            <ellipse cx="140" cy="85" rx="7" ry="3.5" fill="#5A6E48" transform="rotate(-20 140 85)"/>
+                            <ellipse cx="265" cy="125" rx="6" ry="3" fill="#D97706" transform="rotate(15 265 125)"/>
+                            <ellipse cx="320" cy="70" rx="7" ry="3.5" fill="#5A6E48" transform="rotate(-35 320 70)"/>
+                        </g>
+                        <!-- Mappa che vola verso la torre -->
+                        <g transform="translate(345, 92) rotate(22)" class="animate-float">
+                            <rect x="0" y="0" width="38" height="26" rx="3" fill="#EAE2C8" stroke="#7C583A" stroke-width="2"/>
+                            <path d="M6 10 Q16 18 24 8 T34 15" fill="none" stroke="#B05A3C" stroke-width="2"/>
+                        </g>
+                        <!-- Facciata della torre e portone chiuso -->
+                        <rect x="370" y="30" width="230" height="270" fill="#8C8577" stroke="#544E44" stroke-width="3"/>
+                        <path d="M425 300 L425 165 Q485 125 545 165 L545 300 Z" fill="#6E472B" stroke="#3B2414" stroke-width="4"/>
+                        <line x1="485" y1="145" x2="485" y2="300" stroke="#3B2414" stroke-width="3"/>
+                        <!-- Soglia di pietra -->
+                        <rect x="0" y="285" width="640" height="55" fill="#6F8559"/>
+                        <rect x="355" y="280" width="260" height="28" rx="4" fill="#A8A192" stroke="#5E584D" stroke-width="2"/>
+                        <!-- Oggetto A: Chiave di ottone -->
+                        <g transform="translate(305, 276) rotate(-18)" class="animate-float">
+                            <ellipse cx="14" cy="14" rx="22" ry="10" fill="url(#goldAura)"/>
+                            <circle cx="6" cy="10" r="7" fill="none" stroke="#D49B2A" stroke-width="3.5"/>
+                            <line x1="13" y1="10" x2="34" y2="10" stroke="#D49B2A" stroke-width="3.5"/>
+                            <line x1="27" y1="10" x2="27" y2="17" stroke="#D49B2A" stroke-width="3"/>
+                            <line x1="32" y1="10" x2="32" y2="17" stroke="#D49B2A" stroke-width="3"/>
+                        </g>
+                        <!-- Oggetto B: Lanterna dalla fiamma blu -->
+                        <g transform="translate(390, 255)">
+                            <circle cx="12" cy="14" r="32" fill="url(#lanternAura)" class="animate-glow"/>
+                            <path d="M6 2 Q12 -6 18 2" fill="none" stroke="#2B4C59" stroke-width="2.5"/>
+                            <rect x="2" y="2" width="20" height="24" rx="4" fill="#233D47" stroke="#132229" stroke-width="2"/>
+                            <rect x="6" y="6" width="12" height="16" rx="2" fill="#5CE1E6" opacity="0.8"/>
+                            <circle cx="12" cy="15" r="5" fill="#FFFFFF" class="animate-flame"/>
+                        </g>
+                        <!-- Leo sorpreso senza mappa -->
+                        ${leoFigure(175, 212, 1.15, false, false, false)}
+                    </svg>
+                `,
+                scene_branch_a: `
+                    <svg viewBox="0 0 640 340" class="w-full h-auto block">
+                        ${defs}
+                        <rect width="640" height="340" fill="url(#clockSky)"/>
+                        <!-- Raggi ambrati dalla finestra -->
+                        <polygon points="80,0 240,0 520,340 240,340" fill="#F2DFA4" opacity="0.16" class="animate-rays"/>
+                        <!-- Grande quadrante orologio -->
+                        <circle cx="430" cy="155" r="115" fill="none" stroke="#D4AF37" stroke-width="8" opacity="0.85"/>
+                        <circle cx="430" cy="155" r="95" fill="none" stroke="#B88E28" stroke-width="3" stroke-dasharray="8,12" class="animate-spin-slow"/>
+                        <!-- Ingranaggi rotanti -->
+                        <circle cx="295" cy="105" r="42" fill="none" stroke="#C69C3A" stroke-width="7" stroke-dasharray="10,6" class="animate-spin-slow"/>
+                        <circle cx="535" cy="240" r="36" fill="none" stroke="#C69C3A" stroke-width="6" stroke-dasharray="8,5" class="animate-spin-rev"/>
+                        <!-- Lancette giganti e mappa impigliata -->
+                        <line x1="430" y1="155" x2="355" y2="95" stroke="#E5C158" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="430" y1="155" x2="505" y2="125" stroke="#E5C158" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="348" y="80" width="32" height="22" rx="2" transform="rotate(-15 348 80)" fill="#EAE2C8" stroke="#7C583A" stroke-width="2" class="animate-float"/>
+                        <!-- Gufo di Pietra con occhi ambrati che lampeggiano -->
+                        <g transform="translate(465, 165)">
+                            <ellipse cx="0" cy="35" rx="34" ry="44" fill="#8E897E" stroke="#4D4A42" stroke-width="2.5"/>
+                            <circle cx="0" cy="-12" r="24" fill="#9E988C" stroke="#4D4A42" stroke-width="2.5"/>
+                            <polygon points="-20,-26 -10,-42 -4,-24" fill="#7D786E"/>
+                            <polygon points="20,-26 10,-42 4,-24" fill="#7D786E"/>
+                            <g class="animate-blink">
+                                <circle cx="-9" cy="-12" r="6" fill="#FFB703"/>
+                                <circle cx="9" cy="-12" r="6" fill="#FFB703"/>
+                                <circle cx="-9" cy="-12" r="2.5" fill="#2D241E"/>
+                                <circle cx="9" cy="-12" r="2.5" fill="#2D241E"/>
+                            </g>
+                            <polygon points="-4,-5 4,-5 0,4" fill="#5E584D"/>
+                        </g>
+                        <!-- Pavimento pietra -->
+                        <rect x="0" y="290" width="640" height="50" fill="#4E453B"/>
+                        ${leoFigure(160, 218, 1.1, false, false, true)}
+                    </svg>
+                `,
+                scene_branch_b: `
+                    <svg viewBox="0 0 640 340" class="w-full h-auto block">
+                        ${defs}
+                        <rect width="640" height="340" fill="url(#cyanGlow)"/>
+                        <!-- Vetrate della serra sospesa -->
+                        <path d="M60 340 L60 120 Q320 10 580 120 L580 340" fill="none" stroke="#9CE5F4" stroke-width="4" opacity="0.5"/>
+                        <line x1="190" y1="68" x2="190" y2="340" stroke="#9CE5F4" stroke-width="2" opacity="0.35"/>
+                        <line x1="320" y1="45" x2="320" y2="340" stroke="#9CE5F4" stroke-width="2" opacity="0.35"/>
+                        <line x1="450" y1="68" x2="450" y2="340" stroke="#9CE5F4" stroke-width="2" opacity="0.35"/>
+                        <!-- Piedistallo con la mappa -->
+                        <rect x="465" y="210" width="44" height="85" fill="#8C8577" stroke="#4D4A42" stroke-width="2"/>
+                        <rect x="457" y="200" width="60" height="12" rx="2" fill="#A39C8E"/>
+                        <rect x="470" y="185" width="34" height="16" rx="2" fill="#EAE2C8" stroke="#7C583A" stroke-width="1.5"/>
+                        <!-- Pianta Rampicante spinosa -->
+                        <g stroke="#2F5936" stroke-width="7" fill="none" stroke-linecap="round">
+                            <path d="M350 300 Q330 220 390 175 Q440 140 420 90"/>
+                            <path d="M385 300 Q435 245 410 195 Q380 155 465 135"/>
+                            <path d="M320 300 Q375 260 445 245"/>
+                        </g>
+                        <!-- Spine -->
+                        <polygon points="365,215 352,208 368,202" fill="#8C3B3B"/>
+                        <polygon points="415,180 428,172 414,166" fill="#8C3B3B"/>
+                        <polygon points="425,248 434,236 438,250" fill="#8C3B3B"/>
+                        <!-- Pavimento -->
+                        <rect x="0" y="290" width="640" height="50" fill="#2A423F"/>
+                        ${leoFigure(165, 218, 1.1, false, true, false)}
+                    </svg>
+                `,
+                scene_end_a1: `
+                    <svg viewBox="0 0 640 340" class="w-full h-auto block">
+                        ${defs}
+                        <rect width="640" height="340" fill="url(#skySun)"/>
+                        <circle cx="330" cy="160" r="160" fill="url(#goldAura)"/>
+                        <!-- Gufo di pietra benevolo -->
+                        <g transform="translate(410, 155)">
+                            <ellipse cx="0" cy="40" rx="38" ry="48" fill="#9E988C" stroke="#5E584D" stroke-width="2.5"/>
+                            <circle cx="0" cy="-12" r="26" fill="#B0AA9E" stroke="#5E584D" stroke-width="2.5"/>
+                            <path d="M-14 -12 Q-9 -18 -4 -12" fill="none" stroke="#2D241E" stroke-width="2.5"/>
+                            <path d="M4 -12 Q9 -18 14 -12" fill="none" stroke="#2D241E" stroke-width="2.5"/>
+                            <polygon points="-4,-5 4,-5 0,4" fill="#5E584D"/>
+                            <!-- Ala tesa con piuma d'argento -->
+                            <path d="M-34 20 Q-85 10 -95 35 Q-65 48 -32 42 Z" fill="#8E897E"/>
+                        </g>
+                        <!-- Piuma d'argento luminosa -->
+                        <g transform="translate(295, 185) rotate(-25)" class="animate-float">
+                            <ellipse cx="0" cy="0" rx="22" ry="7" fill="#E8F4F8" stroke="#7FA8B8" stroke-width="1.5"/>
+                            <line x1="-24" y1="0" x2="24" y2="0" stroke="#5B8291" stroke-width="1.5"/>
+                        </g>
+                        <rect x="0" y="290" width="640" height="50" fill="#6F8559"/>
+                        ${leoFigure(200, 218, 1.15, true, false, false)}
+                    </svg>
+                `,
+                scene_end_a2: `
+                    <svg viewBox="0 0 640 340" class="w-full h-auto block">
+                        ${defs}
+                        <rect width="640" height="340" fill="url(#windSky)"/>
+                        <!-- Campana che suona -->
+                        <g transform="translate(450, 75) rotate(14)">
+                            <path d="M-30 55 L30 55 L20 10 Q0 -5 -20 10 Z" fill="#D49B2A" stroke="#7C583A" stroke-width="2.5"/>
+                            <circle cx="0" cy="58" r="7" fill="#7C583A"/>
+                            <path d="M-45 25 Q-58 40 -45 55" fill="none" stroke="#FFF3B0" stroke-width="3"/>
+                            <path d="M45 25 Q58 40 45 55" fill="none" stroke="#FFF3B0" stroke-width="3"/>
+                        </g>
+                        <!-- Vortice magico di teletrasporto -->
+                        <ellipse cx="215" cy="240" rx="65" ry="90" fill="url(#lanternAura)" class="animate-glow"/>
+                        <path d="M165 270 Q215 245 265 270" fill="none" stroke="#5CE1E6" stroke-width="3"/>
+                        <path d="M175 210 Q215 185 255 210" fill="none" stroke="#5CE1E6" stroke-width="3"/>
+                        <rect x="0" y="290" width="640" height="50" fill="#5A6E48"/>
+                        ${leoFigure(215, 215, 1.1, false, false, false)}
+                    </svg>
+                `,
+                scene_end_b1: `
+                    <svg viewBox="0 0 640 340" class="w-full h-auto block">
+                        ${defs}
+                        <rect width="640" height="340" fill="url(#cyanGlow)"/>
+                        <circle cx="430" cy="175" r="145" fill="url(#lanternAura)"/>
+                        <!-- Pianta fiorita con fiori luminosi -->
+                        <g stroke="#4E8C5A" stroke-width="6" fill="none" stroke-linecap="round">
+                            <path d="M410 300 Q395 210 445 150"/>
+                            <path d="M430 300 Q475 230 495 175"/>
+                            <path d="M390 300 Q350 235 365 185"/>
+                        </g>
+                        <!-- Fiori luminosi -->
+                        <g class="animate-glow">
+                            <circle cx="445" cy="150" r="13" fill="#A6FAFF"/>
+                            <circle cx="445" cy="150" r="5" fill="#FFF7B2"/>
+                            <circle cx="495" cy="175" r="12" fill="#A6FAFF"/>
+                            <circle cx="495" cy="175" r="5" fill="#FFF7B2"/>
+                            <circle cx="365" cy="185" r="11" fill="#A6FAFF"/>
+                            <circle cx="365" cy="185" r="4" fill="#FFF7B2"/>
+                        </g>
+                        <rect x="0" y="290" width="640" height="50" fill="#36594C"/>
+                        ${leoFigure(210, 218, 1.15, true, true, false)}
+                    </svg>
+                `,
+                scene_end_b2: `
+                    <svg viewBox="0 0 640 340" class="w-full h-auto block">
+                        ${defs}
+                        <rect width="640" height="340" fill="url(#nightForest)"/>
+                        <!-- Falce di luna e stelle -->
+                        <circle cx="530" cy="65" r="22" fill="#F2DFA4" opacity="0.85"/>
+                        <circle cx="539" cy="59" r="19" fill="#1E2B28"/>
+                        <circle cx="140" cy="55" r="2" fill="#FFF"/>
+                        <circle cx="290" cy="40" r="2.5" fill="#FFF"/>
+                        <circle cx="420" cy="80" r="2" fill="#FFF"/>
+                        <!-- Rovi scuri alle spalle -->
+                        <path d="M0 280 Q85 210 145 245 Q100 175 25 140" fill="none" stroke="#243828" stroke-width="8" stroke-linecap="round"/>
+                        <rect x="0" y="290" width="640" height="50" fill="#2A3B30"/>
+                        <!-- Leo che corre con la mappa recuperata -->
+                        ${leoFigure(340, 218, 1.15, true, false, false)}
+                    </svg>
+                `
+            };
+
+            return scenes[artKey] || scenes.scene_start;
+        }
+
+        // =========================================================================
+        // FUNZIONI DI AGGIORNAMENTO E RENDERING
+        // =========================================================================
+        function renderPhaseStepper(currentPhaseNum) {
+            const stepperEl = document.getElementById("phaseStepper");
+            const bannerTextEl = document.getElementById("phaseDidacticText");
+
+            stepperEl.innerHTML = PHASES_INFO.map(p => {
+                const isActive = p.id === currentPhaseNum;
+                const isCompleted = p.id < currentPhaseNum;
+                let classes = "px-2 sm:px-3 py-1.5 rounded-xl text-center text-xs sm:text-sm font-bold border transition-all flex items-center justify-center gap-1.5 ";
+
+                if (isActive) {
+                    classes += "bg-[#5A6E48] text-[#FDFBF7] border-[#3E4D31] shadow-sm scale-[1.02]";
+                } else if (isCompleted) {
+                    classes += "bg-[#F2DFA4] text-[#4E3522] border-[#7C583A]";
+                } else {
+                    classes += "bg-[#F6F1E3]/60 text-[#8C7A6B] border-[#7C583A]/30";
+                }
+
+                return `
+                    <div class="${classes}">
+                        <span>${isCompleted ? "✓" : ""}</span>
+                        <span class="hidden sm:inline">${p.name}</span>
+                        <span class="sm:hidden">${p.short}</span>
+                    </div>
+                `;
+            }).join("");
+
+            const phaseObj = PHASES_INFO.find(p => p.id === currentPhaseNum);
+            if (phaseObj) {
+                bannerTextEl.textContent = phaseObj.didactic;
+            }
+        }
+
+        function renderStory() {
+            const node = STORY_NODES[state.currentNodeId];
+            state.visitedNodes.add(node.id);
+            if (node.phase === 4) {
+                const isNewEnding = !state.unlockedEndings.has(node.id);
+                state.unlockedEndings.add(node.id);
+                if (isNewEnding) {
+                    playSoundEffect("fanfare");
+                    launchConfetti(2800);
+                }
+            }
+
+            // Aggiorna contatore finali e breadcrumb
+            document.getElementById("endingsCount").textContent = state.unlockedEndings.size;
+            const prevBtn = document.getElementById("prevStepBtn");
+            if (state.history.length > 1) {
+                prevBtn.classList.remove("hidden");
+            } else {
+                prevBtn.classList.add("hidden");
+            }
+
+            const pathLabels = state.history.map(id => STORY_NODES[id].title);
+            document.getElementById("currentPathBreadcrumb").textContent = pathLabels.join(" → ");
+
+            renderPhaseStepper(node.phase);
+
+            const container = document.getElementById("storyContainer");
+
+            // Controllo se mostrare la scheda di Anticipazione (solo sui nodi con scelte se modalità attiva e non ancora confermata)
+            const hasChoices = Array.isArray(node.choices) && node.choices.length > 0;
+            const showAnticipationBox = hasChoices && state.anticipationMode && !state.anticipationUnlockedForNode[node.id];
+            const savedHypothesis = state.studentHypotheses[node.id] || "";
+
+            let actionAreaHTML = "";
+
+            if (node.nextButton) {
+                actionAreaHTML = `
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="navigateTo('${node.nextButton.target}')" class="btn-storybook px-6 py-3.5 rounded-2xl text-base sm:text-lg font-bold cursor-pointer flex items-center gap-2">
+                            <span>${node.nextButton.label}</span>
+                        </button>
+                    </div>
+                `;
+            } else if (hasChoices) {
+                if (showAnticipationBox) {
+                    actionAreaHTML = `
+                        <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-[#F2DFA4]/55 border-2 border-[#7C583A] shadow-inner">
+                            <div class="flex items-center gap-2 text-[#4E3522] font-bold text-base sm:text-lg mb-2">
+                                <span>💭</span>
+                                <span>Modalità Classe • Gioco dell'Anticipazione</span>
+                            </div>
+                            <p class="text-sm text-[#4E3522] mb-3">
+                                Prima di scegliere e scoprire cosa succede, confrontiamoci in classe: <strong>cosa succederà secondo te? Perché?</strong>
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                ${(node.anticipationPrompts || []).map((prompt, idx) => `
+                                    <button onclick="fillHypothesis('${node.id}', ${idx})" class="text-xs px-3 py-1.5 rounded-lg bg-[#FAF6EB] hover:bg-white border border-[#7C583A]/50 text-[#4E3522] text-left cursor-pointer transition">
+                                        💡 ${prompt}
+                                    </button>
+                                `).join("")}
+                            </div>
+                            <textarea id="hypothesisInput" rows="2" placeholder="Scrivi qui l'ipotesi della classe o dell'alunno..." class="w-full p-3 rounded-xl bg-white border-2 border-[#7C583A]/60 text-[#2D241E] text-sm focus:outline-none focus:border-[#5A6E48]">${savedHypothesis}</textarea>
+                            <div class="mt-3 flex justify-end">
+                                <button onclick="confirmAnticipation('${node.id}')" class="btn-storybook px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base cursor-pointer">
+                                    ✓ Conferma ipotesi e sblocca le scelte
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const hypothesisReminder = (state.anticipationMode && savedHypothesis) ? `
+                        <div class="mb-4 px-4 py-2.5 rounded-xl bg-[#F2DFA4]/45 border border-[#7C583A]/40 text-xs sm:text-sm text-[#4E3522] flex items-start gap-2">
+                            <span class="text-base">💭</span>
+                            <div><strong>La vostra ipotesi era:</strong> <em>"${escapeHTML(savedHypothesis)}"</em> — Vediamo come va a finire!</div>
+                        </div>
+                    ` : "";
+
+                    actionAreaHTML = `
+                        <div class="mt-6 pt-5 border-t-2 border-dashed border-[#7C583A]/40">
+                            ${hypothesisReminder}
+                            <h3 class="text-base sm:text-lg font-bold text-[#4E3522] mb-3 flex items-center gap-2">
+                                <span>🧭</span>
+                                <span>${node.question}</span>
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                                ${node.choices.map(choice => `
+                                    <button onclick="makeChoice('${node.id}', '${choice.code}', '${choice.target}')" class="btn-choice p-4 rounded-2xl text-left flex flex-col justify-between cursor-pointer group">
+                                        <div class="flex items-center gap-2.5 mb-1.5">
+                                            <span class="w-9 h-9 rounded-xl bg-[#F2DFA4] border border-[#7C583A] flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition">
+                                                ${choice.icon}
+                                            </span>
+                                            <span class="font-bold text-base sm:text-lg text-[#3E4D31] group-hover:text-[#2D241E]">
+                                                Scelta ${choice.code}: ${choice.title}
+                                            </span>
+                                        </div>
+                                        <p class="text-sm text-[#5C4938] leading-snug pl-11">
+                                            ${choice.actionText}
+                                        </p>
+                                    </button>
+                                `).join("")}
+                            </div>
+                        </div>
+                    `;
+                }
+            } else if (node.phase === 4) {
+                // SCHEDA RIASSUNTIVA FINALE (ANALISI DELLA STRUTTURA)
+                const badgeStyle = node.outcomeType === "positive"
+                    ? "bg-[#5A6E48]/15 border-[#5A6E48] text-[#3E4D31]"
+                    : "bg-[#B05A3C]/15 border-[#B05A3C] text-[#6E321D]";
+
+                actionAreaHTML = `
+                    <div class="mt-6 p-4 sm:p-5 rounded-2xl border-2 ${badgeStyle}">
+                        <div class="flex items-center gap-2 font-bold text-base sm:text-lg mb-1">
+                            <span>${node.outcomeType === "positive" ? "🌟" : "🧭"}</span>
+                            <span>Morale della fiaba:</span>
+                        </div>
+                        <p class="story-serif italic text-lg sm:text-xl font-medium">«${node.moral}»</p>
+                    </div>
+
+                    <!-- Scheda a 4 colonne: Analisi della Struttura -->
+                    <div class="mt-6 pt-5 border-t-2 border-[#7C583A]/30">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="text-base sm:text-lg font-bold text-[#4E3522] flex items-center gap-2">
+                                <span>📋</span>
+                                <span>Analisi della Struttura Narrativa (Il tuo percorso)</span>
+                            </h3>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#EAE2C8] text-[#4E3522]">
+                                Confronta le 4 fasi
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="p-3.5 rounded-xl bg-[#FAF6EB] border border-[#7C583A]/50">
+                                <div class="text-xs font-bold uppercase tracking-wider text-[#5A6E48] mb-1">1. Inizio</div>
+                                <div class="font-bold text-sm text-[#4E3522] mb-1">Il Bosco di Smeraldo</div>
+                                <p class="text-xs text-[#5C4938]">Leo cammina nel bosco per consegnare una mappa preziosa al saggio.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-[#FAF6EB] border border-[#7C583A]/50">
+                        <!-- Pulsanti esplorazione altri finali, test e attestato -->
+                        <div class="mt-5 flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="openTreeModal()" class="px-4 py-3 rounded-xl bg-[#FAF6EB] hover:bg-[#F2DFA4] border-2 border-[#7C583A] text-[#4E3522] font-bold text-sm cursor-pointer flex items-center gap-1.5">
+                                    <span>🌳</span>
+                                    <span>Albero (${state.unlockedEndings.size}/4)</span>
+                                </button>
+                                <button onclick="resetStory()" class="px-4 py-3 rounded-xl bg-[#FAF6EB] hover:bg-[#F2DFA4] border-2 border-[#7C583A] text-[#4E3522] font-bold text-sm cursor-pointer">
+                                    🔄 Rigioca
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="openQuizModal()" class="btn-storybook px-5 py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer flex items-center gap-2">
+                                    <span>🎯</span>
+                                    <span>Fai il Test Finale (6 domande)</span>
+                                </button>
+                                <button onclick="openCertificateModal()" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white border-2 border-blue-800 font-bold text-sm cursor-pointer flex items-center gap-1.5 shadow">
+                                    <span>🎓</span>
+                                    <span>Attestato</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.classList.remove("animate-scene");
+            void container.offsetWidth; // Forza reflow per riavviare l'animazione ad ogni cambio scena
+            container.classList.add("animate-scene");
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Colonna Illustrazione -->
+                    <div class="lg:col-span-6">
+                        <div class="watercolor-frame bg-[#EAE2C8]">
+                            ${getIllustrationSVG(node.artKey)}
+                        </div>
+                    </div>
+
+                    <!-- Colonna Testo Narrativo -->
+                    <div class="lg:col-span-6 flex flex-col justify-center">
+                        <span class="inline-block self-start px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-[#5A6E48]/15 text-[#3E4D31] border border-[#5A6E48]/40 mb-2.5">
+                            ${node.phaseBadge}
+                        </span>
+                        <h2 class="story-serif text-2xl sm:text-3xl font-bold text-[#4E3522] mb-3">
+                            ${node.title}
+                        </h2>
+                        <p class="story-serif text-lg sm:text-xl text-[#2D241E] leading-relaxed bg-[#FAF6EB]/80 p-4 rounded-2xl border border-[#7C583A]/25">
+                            ${node.text}
+                        </p>
+                    </div>
+                </div>
+
+                ${actionAreaHTML}
+            `;
+        }
+
+        // =========================================================================
+        // AZIONI UTENTE
+        // =========================================================================
+        function navigateTo(targetId) {
+            playSoundEffect("page");
+            state.currentNodeId = targetId;
+            state.history.push(targetId);
+            renderStory();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function makeChoice(fromNodeId, choiceCode, targetId) {
+            playSoundEffect("choice");
+            state.choicesMade[fromNodeId] = choiceCode;
+            state.currentNodeId = targetId;
+            state.history.push(targetId);
+            renderStory();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goBack() {
+            if (state.history.length > 1) {
+                playSoundEffect("page");
+                state.history.pop();
+                state.currentNodeId = state.history[state.history.length - 1];
+                renderStory();
+            }
+        }
+
+        function resetStory() {
+            playSoundEffect("page");
+            state.currentNodeId = "START";
+            state.history = ["START"];
+            state.choicesMade = {};
+            state.anticipationUnlockedForNode = {};
+            renderStory();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleAnticipationMode() {
+            state.anticipationMode = !state.anticipationMode;
+            const btn = document.getElementById("toggleAnticipationBtn");
+            const status = document.getElementById("anticipationStatus");
+            if (state.anticipationMode) {
+                btn.classList.remove("bg-[#EAE2C8]", "text-[#4E3522]");
+                btn.classList.add("bg-[#5A6E48]", "text-white", "border-[#3E4D31]");
+                status.textContent = "ON";
+            } else {
+                btn.classList.add("bg-[#EAE2C8]", "text-[#4E3522]");
+                btn.classList.remove("bg-[#5A6E48]", "text-white", "border-[#3E4D31]");
+                status.textContent = "OFF";
+            }
+            renderStory();
+        }
+
+        function fillHypothesis(nodeId, promptIndex) {
+            const node = STORY_NODES[nodeId];
+            const input = document.getElementById("hypothesisInput");
+            if (node && node.anticipationPrompts[promptIndex] && input) {
+                input.value = node.anticipationPrompts[promptIndex];
+            }
+        }
+
+        function confirmAnticipation(nodeId) {
+            playSoundEffect("choice");
+            const input = document.getElementById("hypothesisInput");
+            if (input) {
+                state.studentHypotheses[nodeId] = input.value.trim();
+            }
+            state.anticipationUnlockedForNode[nodeId] = true;
+            renderStory();
+        }
+
+        function toggleDsaMode() {
+            state.dsaMode = !state.dsaMode;
+            document.body.classList.toggle("dsa-mode", state.dsaMode);
+            const btn = document.getElementById("toggleDsaBtn");
+            if (state.dsaMode) {
+                btn.classList.remove("bg-[#EAE2C8]", "text-[#4E3522]");
+                btn.classList.add("bg-[#5A6E48]", "text-white", "border-[#3E4D31]");
+            } else {
+                btn.classList.add("bg-[#EAE2C8]", "text-[#4E3522]");
+                btn.classList.remove("bg-[#5A6E48]", "text-white", "border-[#3E4D31]");
+            }
+        }
+
+        // =========================================================================
+        // ALBERO DEL RACCONTO (MODALE INTERATTIVO)
+        // =========================================================================
+        function openTreeModal() {
+            renderTreeDiagram();
+            document.getElementById("treeModal").classList.remove("hidden");
+        }
+
+        function closeTreeModal() {
+            document.getElementById("treeModal").classList.add("hidden");
+        }
+
+        function jumpToNodeFromTree(nodeId) {
+            // Ricostruisce la cronologia coerente fino a quel nodo
+            const pathMap = {
+                START: ["START"],
+                PROBLEM: ["START", "PROBLEM"],
+                BRANCH_A: ["START", "PROBLEM", "BRANCH_A"],
+                BRANCH_B: ["START", "PROBLEM", "BRANCH_B"],
+                END_A1: ["START", "PROBLEM", "BRANCH_A", "END_A1"],
+                END_A2: ["START", "PROBLEM", "BRANCH_A", "END_A2"],
+                END_B1: ["START", "PROBLEM", "BRANCH_B", "END_B1"],
+                END_B2: ["START", "PROBLEM", "BRANCH_B", "END_B2"]
+            };
+            if (pathMap[nodeId]) {
+                state.history = [...pathMap[nodeId]];
+                state.currentNodeId = nodeId;
+                closeTreeModal();
+                renderStory();
+            }
+        }
+
+        function renderTreeNodeCard(nodeId, subtitle = "") {
+            const node = STORY_NODES[nodeId];
+            const isVisited = state.visitedNodes.has(nodeId);
+            const isCurrent = state.currentNodeId === nodeId;
+
+            let cardStyle = "p-3 rounded-xl border-2 text-left transition w-full ";
+            if (isCurrent) {
+                cardStyle += "bg-[#5A6E48] text-white border-[#3E4D31] shadow-md cursor-pointer";
+            } else if (isVisited) {
+                cardStyle += "bg-[#F2DFA4]/80 hover:bg-[#F2DFA4] text-[#4E3522] border-[#7C583A] shadow-xs cursor-pointer";
+            } else {
+                cardStyle += "bg-[#E5DEC9]/60 text-[#8C7A6B] border-dashed border-[#9C8B7A] cursor-not-allowed";
+            }
+
+            const clickAttr = isVisited ? `onclick="jumpToNodeFromTree('${nodeId}')"` : "";
+            const titleDisplay = isVisited ? node.title : "??? (Da scoprire)";
+            const descDisplay = isVisited ? (subtitle || node.phaseBadge.split("•")[0]) : "Esplora questo bivio per sbloccare";
+
+            return `
+                <button ${clickAttr} class="${cardStyle}">
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                        <span class="text-[11px] font-bold uppercase opacity-85">${descDisplay}</span>
+                        <span>${isCurrent ? "📍" : (isVisited ? "✓" : "🔒")}</span>
+                    </div>
+                    <div class="font-bold text-sm leading-snug">${titleDisplay}</div>
+                </button>
+            `;
+        }
+
+        function renderTreeDiagram() {
+            const container = document.getElementById("treeDiagramContainer");
+            container.innerHTML = `
+                <div class="min-w-[760px] grid grid-cols-4 gap-5 items-center">
+                    
+                    <!-- COLONNA 1: INIZIO -->
+                    <div class="flex flex-col gap-3">
+                        <div class="text-center text-xs font-bold uppercase tracking-wider text-[#5A6E48] pb-1 border-b border-[#7C583A]/30">1. Inizio</div>
+                        ${renderTreeNodeCard("START", "Situazione iniziale")}
+                    </div>
+
+                    <!-- COLONNA 2: PROBLEMA -->
+                    <div class="flex flex-col gap-3">
+                        <div class="text-center text-xs font-bold uppercase tracking-wider text-[#7C583A] pb-1 border-b border-[#7C583A]/30">2. Problema</div>
+                        ${renderTreeNodeCard("PROBLEM", "Primo Bivio (2 Oggetti)")}
+                    </div>
+
+                    <!-- COLONNA 3: SVOLTA -->
+                    <div class="flex flex-col gap-6">
+                        <div class="text-center text-xs font-bold uppercase tracking-wider text-[#4E3522] pb-1 border-b border-[#7C583A]/30">3. Svolta</div>
+                        <div class="p-2.5 rounded-xl bg-[#EAE2C8]/60 border border-[#7C583A]/30">
+                            <div class="text-[11px] font-bold text-[#7C583A] mb-1.5">🗝️ Scelta A: Chiave di ottone</div>
+                            ${renderTreeNodeCard("BRANCH_A", "Snodo 1A")}
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#EAE2C8]/60 border border-[#7C583A]/30">
+                            <div class="text-[11px] font-bold text-[#2B6E7D] mb-1.5">🏮 Scelta B: Lanterna blu</div>
+                            ${renderTreeNodeCard("BRANCH_B", "Snodo 1B")}
+                        </div>
+                    </div>
+
+                    <!-- COLONNA 4: CONCLUSIONE -->
+                    <div class="flex flex-col gap-3">
+                        <div class="text-center text-xs font-bold uppercase tracking-wider text-[#3E4D31] pb-1 border-b border-[#7C583A]/30">4. Conclusione (4 Finali)</div>
+                        <div class="space-y-2 p-2 rounded-xl bg-[#EAE2C8]/40 border border-[#7C583A]/20">
+                            <div>
+                                <div class="text-[10px] font-bold text-[#5A6E48] mb-0.5">A1 • Sincerità</div>
+                                ${renderTreeNodeCard("END_A1", "Finale 1")}
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-bold text-[#7C583A] mb-0.5">A2 • Di nascosto</div>
+                                ${renderTreeNodeCard("END_A2", "Finale 2")}
+                            </div>
+                        </div>
+                        <div class="space-y-2 p-2 rounded-xl bg-[#EAE2C8]/40 border border-[#7C583A]/20">
+                            <div>
+                                <div class="text-[10px] font-bold text-[#2B6E7D] mb-0.5">B1 • Luce blu</div>
+                                ${renderTreeNodeCard("END_B1", "Finale 3")}
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-bold text-[#7C583A] mb-0.5">B2 • Coltellino</div>
+                                ${renderTreeNodeCard("END_B2", "Finale 4")}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // =========================================================================
+        // TEST FINALE INTERATTIVO ("SFIDA DEL NARRATORE")
+        // =========================================================================
+        function openQuizModal() {
+            playSoundEffect("page");
+            renderQuiz();
+            document.getElementById("quizModal").classList.remove("hidden");
+        }
+
+        function closeQuizModal() {
+            document.getElementById("quizModal").classList.add("hidden");
+        }
+
+        function selectQuizOption(questionId, optionIdx) {
+            // Permette di rispondere una volta per domanda (feedback immediato)
+            if (state.quiz.answers[questionId] !== undefined) return;
+            state.quiz.answers[questionId] = optionIdx;
+
+            const qObj = QUIZ_QUESTIONS.find(q => q.id === questionId);
+            if (qObj && qObj.correctIndex === optionIdx) {
+                playSoundEffect("success");
+            } else {
+                playSoundEffect("error");
+            }
+
+            // Ricalcola punteggio
+            let correctCount = 0;
+            QUIZ_QUESTIONS.forEach(q => {
+                if (state.quiz.answers[q.id] === q.correctIndex) correctCount++;
+            });
+            state.quiz.score = correctCount;
+
+            const answeredCount = Object.keys(state.quiz.answers).length;
+            if (answeredCount === QUIZ_QUESTIONS.length) {
+                state.quiz.completed = true;
+                const badge = document.getElementById("quizScoreBadge");
+                badge.textContent = `${correctCount}/${QUIZ_QUESTIONS.length}`;
+                badge.classList.remove("hidden");
+                setTimeout(() => {
+                    playSoundEffect("fanfare");
+                    launchConfetti(3000);
+                }, 350);
+            }
+
+            renderQuiz();
+        }
+
+        function nextQuizQuestion() {
+            if (state.quiz.currentIndex < QUIZ_QUESTIONS.length - 1) {
+                playSoundEffect("page");
+                state.quiz.currentIndex++;
+                renderQuiz();
+            }
+        }
+
+        function prevQuizQuestion() {
+            if (state.quiz.currentIndex > 0) {
+                playSoundEffect("page");
+                state.quiz.currentIndex--;
+                renderQuiz();
+            }
+        }
+
+        function restartQuiz() {
+            playSoundEffect("page");
+            state.quiz = {
+                currentIndex: 0,
+                answers: {},
+                completed: false,
+                score: 0
+            };
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById("quizBodyContainer");
+            const answeredCount = Object.keys(state.quiz.answers).length;
+            const total = QUIZ_QUESTIONS.length;
+
+            // Se tutte le domande hanno ricevuto risposta e l'utente clicca "Vedi Risultato" o ha appena finito
+            if (state.quiz.completed && state.quiz.showSummary) {
+                const stars = state.quiz.score >= 5 ? "⭐⭐⭐" : (state.quiz.score >= 3 ? "⭐⭐" : "⭐");
+                const comment = state.quiz.score === 6
+                    ? "Straordinario! Hai risposto correttamente a tutte le domande!"
+                    : state.quiz.score >= 4
+                        ? "Ottimo lavoro! Conosci molto bene la storia e la struttura del racconto."
+                        : "Buon inizio! Rileggi i bivi nell'Albero del Racconto e riprova se vuoi migliorare il punteggio.";
+
+                container.innerHTML = `
+                    <div class="text-center py-4 animate-scene">
+                        <div class="text-4xl sm:text-5xl mb-2 animate-pop">${stars}</div>
+                        <h3 class="story-serif text-2xl sm:text-3xl font-bold text-[#4E3522]">
+                            Hai totalizzato ${state.quiz.score} su ${total} punti!
+                        </h3>
+                        <p class="text-sm sm:text-base text-[#5C4938] max-w-lg mx-auto mt-2 mb-6">
+                            ${comment}
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="openCertificateFromQuiz()" class="btn-storybook px-6 py-3.5 rounded-2xl text-base sm:text-lg font-bold cursor-pointer flex items-center gap-2">
+                                <span>🎓</span>
+                                <span>Ritira il tuo Attestato Colorato!</span>
+                            </button>
+                            <button onclick="restartQuiz()" class="px-4 py-3 rounded-2xl bg-[#EAE2C8] hover:bg-[#F2DFA4] border-2 border-[#7C583A] text-[#4E3522] font-bold text-sm cursor-pointer">
+                                🔄 Ripeti il Test
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = QUIZ_QUESTIONS[state.quiz.currentIndex];
+            const userAnswer = state.quiz.answers[q.id];
+            const hasAnswered = userAnswer !== undefined;
+            const progressPct = Math.round((answeredCount / total) * 100);
+
+            container.innerHTML = `
+                <!-- Barra Progresso e Punteggio -->
+                <div class="mb-4">
+                    <div class="flex items-center justify-between text-xs font-bold text-[#4E3522] mb-1.5">
+                        <span>Domanda ${state.quiz.currentIndex + 1} di ${total} • <span class="text-[#5A6E48]">${q.category}</span></span>
+                        <span>Punteggio attuale: ${state.quiz.score} ⭐</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-[#EAE2C8] rounded-full overflow-hidden border border-[#7C583A]/30">
+                        <div class="h-full bg-[#5A6E48] transition-all duration-300" style="width: ${progressPct}%"></div>
+                    </div>
+                </div>
+
+                <!-- Testo Domanda -->
+                <div class="p-4 rounded-2xl bg-white border-2 border-[#7C583A]/40 mb-4 shadow-xs">
+                    <h3 class="story-serif text-xl sm:text-2xl font-bold text-[#2D241E]">
+                        ${q.question}
+                    </h3>
+                </div>
+
+                <!-- Opzioni di risposta -->
+                <div class="space-y-2.5">
+                    ${q.options.map((opt, idx) => {
+                        let btnClass = "w-full p-3.5 sm:p-4 rounded-2xl border-2 text-left font-medium text-sm sm:text-base transition flex items-center justify-between gap-3 ";
+                        let statusBadge = "";
+
+                        if (!hasAnswered) {
+                            btnClass += "bg-[#FAF5E8] hover:bg-[#F2DFA4]/70 border-[#7C583A] text-[#2D241E] cursor-pointer hover:-translate-y-0.5 shadow-xs";
+                        } else if (idx === q.correctIndex) {
+                            btnClass += "bg-emerald-100 border-emerald-600 text-emerald-950 font-bold";
+                            statusBadge = "<span class='text-lg shrink-0'>✅</span>";
+                        } else if (idx === userAnswer) {
+                            btnClass += "bg-rose-100 border-rose-500 text-rose-950";
+                            statusBadge = "<span class='text-lg shrink-0'>❌</span>";
+                        } else {
+                            btnClass += "bg-[#EAE2C8]/40 border-[#7C583A]/30 text-[#7C583A] opacity-70";
+                        }
+
+                        const letters = ["A", "B", "C"];
+                        return `
+                            <button onclick="selectQuizOption(${q.id}, ${idx})" ${hasAnswered ? "disabled" : ""} class="${btnClass}">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-[#7C583A] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                                        ${letters[idx]}
+                                    </span>
+                                    <span>${opt}</span>
+                                </div>
+                                ${statusBadge}
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+
+                <!-- Spiegazione Didattica -->
+                ${hasAnswered ? `
+                    <div class="mt-4 p-3.5 rounded-2xl ${userAnswer === q.correctIndex ? "bg-emerald-50 border-2 border-emerald-500 text-emerald-900" : "bg-amber-50 border-2 border-amber-500 text-amber-950"} text-xs sm:text-sm animate-scene">
+                        <strong>${userAnswer === q.correctIndex ? "🌟 Risposta esatta!" : "💡 Osserviamo il testo:"}</strong> ${q.explanation}
+                    </div>
+                ` : ""}
+
+                <!-- Navigazione Domande -->
+                <div class="mt-5 pt-4 border-t border-[#7C583A]/30 flex items-center justify-between gap-2">
+                    <button onclick="prevQuizQuestion()" ${state.quiz.currentIndex === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl border border-[#7C583A] text-xs sm:text-sm font-bold ${state.quiz.currentIndex === 0 ? "opacity-40 cursor-not-allowed" : "bg-white hover:bg-[#EAE2C8] cursor-pointer"}">
+                        ← Precedente
+                    </button>
+
+                    ${state.quiz.completed ? `
+                        <button onclick="finishQuizSummary()" class="btn-storybook px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer animate-pop">
+                            🏆 Vedi Punteggio e Attestato →
+                        </button>
+                    ` : `
+                        <button onclick="nextQuizQuestion()" ${state.quiz.currentIndex === total - 1 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-[#5A6E48] text-white font-bold text-xs sm:text-sm ${state.quiz.currentIndex === total - 1 ? "opacity-40 cursor-not-allowed" : "hover:bg-[#3E4D31] cursor-pointer"}">
+                            Successiva →
+                        </button>
+                    `}
+                </div>
+            `;
+        }
+
+        function finishQuizSummary() {
+            state.quiz.showSummary = true;
+            playSoundEffect("fanfare");
+            launchConfetti(3200);
+            renderQuiz();
+        }
+
+        function openCertificateFromQuiz() {
+            closeQuizModal();
+            openCertificateModal();
+        }
+
+        // =========================================================================
+        // ATTESTATO COLORATO FINALE
+        // =========================================================================
+        function openCertificateModal() {
+            playSoundEffect("fanfare");
+            updateCertificateView();
+            document.getElementById("certificateModal").classList.remove("hidden");
+            launchConfetti(2800);
+        }
+
+        function closeCertificateModal() {
+            document.getElementById("certificateModal").classList.add("hidden");
+        }
+
+        function updateCertificateName(val) {
+            state.studentName = val.trim();
+            const displayEl = document.getElementById("certDisplayName");
+            displayEl.textContent = state.studentName || "Giovane Esploratore";
+        }
+
+        function updateCertificateView() {
+            const endingsCount = state.unlockedEndings.size;
+            const quizAnswered = Object.keys(state.quiz.answers).length;
+            const quizScore = state.quiz.score;
+
+            document.getElementById("certEndingsStat").textContent = `${endingsCount} / 4`;
+            document.getElementById("certQuizStat").textContent = quizAnswered > 0
+                ? `${quizScore} / ${QUIZ_QUESTIONS.length} ⭐`
+                : "Non ancora svolto";
+
+            // Calcolo grado onorifico
+            let rank = "Apprendista Cartografo";
+            if (endingsCount === 4 && quizScore >= 5) {
+                rank = "Gran Maestro delle Fiabe";
+            } else if (endingsCount >= 2 || quizScore >= 4) {
+                rank = "Esploratore della Torre";
+            }
+            document.getElementById("certRankTitle").textContent = rank;
+
+            const today = new Date();
+            const formattedDate = today.toLocaleDateString("it-IT", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+            document.getElementById("certDate").textContent = formattedDate;
+        }
+
+        function printCertificate() {
+            window.print();
+        }
+
+        // Avvio iniziale al caricamento
+        window.onload = function() {
+            renderStory();
+        };
+    </script>
+</body>
+</html>
