@@ -7,30 +7,37 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bangers&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --parchment: #F7F2E4;
-            --parchment-dark: #EAE0C8;
-            --water-blue: #2B7A9B;
-            --water-dark: #1B546D;
-            --forest-green: #4A6B46;
-            --forest-dark: #324A2F;
-            --sun-gold: #E8A838;
-            --bark-brown: #6E4F35;
+            --comic-paper: #FFFDF5;
+            --comic-ink: #111827;
+            --comic-yellow: #FACC15;
+            --comic-blue: #2563EB;
+            --comic-cyan: #06B6D4;
+            --comic-green: #10B981;
+            --comic-red: #EF4444;
         }
 
         body {
-            background-color: var(--parchment);
+            background-color: var(--comic-paper);
+            /* Sfondo a retino mezzatinta (puntini Ben-Day leggeri) */
             background-image:
-                radial-gradient(circle at 12% 15%, rgba(232, 168, 56, 0.18) 0%, transparent 45%),
-                radial-gradient(circle at 88% 85%, rgba(43, 122, 155, 0.14) 0%, transparent 50%);
-            color: #231F1C;
+                radial-gradient(#CBD5E1 1.4px, transparent 1.4px),
+                radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(6, 182, 212, 0.22) 0%, transparent 48%);
+            background-size: 20px 20px, 100% 100%, 100% 100%;
+            color: var(--comic-ink);
             font-family: 'Nunito', sans-serif;
             transition: all 0.2s ease;
         }
 
-        .title-font {
+        .comic-title {
+            font-family: 'Bangers', 'Fredoka', cursive;
+            letter-spacing: 0.04em;
+        }
+
+        .comic-sub {
             font-family: 'Fredoka', sans-serif;
         }
 
@@ -40,134 +47,140 @@
             letter-spacing: 0.04em;
             word-spacing: 0.12em;
         }
-        body.dsa-mode * {
+        body.dsa-mode *:not(.comic-title) {
             font-family: 'Atkinson Hyperlegible', sans-serif !important;
             line-height: 1.7 !important;
         }
 
-        /* Card principale stile libro illustrato */
-        .watercolor-card {
-            background-color: #FCF9F0;
-            border: 3px solid var(--bark-brown);
-            box-shadow:
-                0 12px 26px -6px rgba(110, 79, 53, 0.18),
-                inset 0 0 24px rgba(234, 224, 200, 0.75);
-            border-radius: 1.5rem;
-        }
-
-        .canvas-frame {
-            border: 3px solid var(--water-dark);
+        /* Vignetta / Pannello fumetto con contorno nero netto e ombra dura offset */
+        .comic-panel {
+            background-color: #FFFFFF;
+            border: 3px solid #111827;
+            box-shadow: 6px 6px 0px #111827;
             border-radius: 1.25rem;
-            overflow: hidden;
-            box-shadow: 0 8px 18px rgba(27, 84, 109, 0.22);
+        }
+
+        .comic-panel-sm {
+            background-color: #FFFFFF;
+            border: 3px solid #111827;
+            box-shadow: 4px 4px 0px #111827;
+            border-radius: 1rem;
+        }
+
+        /* Nuvoletta di dialogo a fumetto con coda a triangolo */
+        .speech-bubble {
             position: relative;
+            background: #FFFFFF;
+            border: 3px solid #111827;
+            border-radius: 1.25rem;
+            box-shadow: 4px 4px 0px #111827;
+        }
+        @media (min-width: 640px) {
+            .speech-bubble::before {
+                content: "";
+                position: absolute;
+                left: -18px;
+                top: 24px;
+                width: 0;
+                height: 0;
+                border-top: 10px solid transparent;
+                border-bottom: 10px solid transparent;
+                border-right: 18px solid #111827;
+            }
+            .speech-bubble::after {
+                content: "";
+                position: absolute;
+                left: -12px;
+                top: 27px;
+                width: 0;
+                height: 0;
+                border-top: 7px solid transparent;
+                border-bottom: 7px solid transparent;
+                border-right: 13px solid #FFFFFF;
+            }
         }
 
-        .btn-primary {
-            background: linear-gradient(180deg, #358DB2 0%, #2B7A9B 100%);
-            color: #FFFFFF;
-            border: 2px solid #1B546D;
-            box-shadow: 0 5px 0 #1B546D, 0 8px 14px rgba(0, 0, 0, 0.14);
-            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+        /* Pulsanti azione stile cartoon */
+        .btn-comic {
+            border: 3px solid #111827;
+            box-shadow: 4px 4px 0px #111827;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
             touch-action: manipulation;
+            user-select: none;
         }
-        .btn-primary:hover {
-            background: linear-gradient(180deg, #3E9BC2 0%, #3085A8 100%);
-            transform: translateY(-1px);
+        .btn-comic:not(:disabled):hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px #111827;
         }
-        .btn-primary:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #1B546D;
-        }
-
-        .btn-green {
-            background: linear-gradient(180deg, #597E54 0%, #4A6B46 100%);
-            color: #FFFFFF;
-            border: 2px solid #324A2F;
-            box-shadow: 0 5px 0 #324A2F, 0 8px 14px rgba(0, 0, 0, 0.14);
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-            touch-action: manipulation;
-        }
-        .btn-green:hover {
-            transform: translateY(-1px);
-        }
-        .btn-green:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #324A2F;
+        .btn-comic:not(:disabled):active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px #111827;
         }
 
-        /* Slider personalizzati grandi per LIM e Touchscreen */
-        input[type="range"].weather-slider {
+        /* Slider plancia avventura fumetto */
+        input[type="range"].comic-slider {
             -webkit-appearance: none;
             appearance: none;
             width: 100%;
-            height: 16px;
+            height: 20px;
             border-radius: 999px;
             outline: none;
             cursor: pointer;
-            border: 2px solid #6E4F35;
+            border: 3px solid #111827;
+            box-shadow: 3px 3px 0px #111827;
         }
         input[type="range"].temp-slider {
-            background: linear-gradient(90deg, #38BDF8 0%, #BAE6FD 20%, #FDE68A 45%, #F59E0B 75%, #DC2626 100%);
+            background: linear-gradient(90deg, #06B6D4 0%, #38BDF8 19%, #E0F2FE 22%, #FACC15 55%, #F97316 80%, #EF4444 100%);
         }
         input[type="range"].wind-slider {
-            background: linear-gradient(90deg, #E2E8F0 0%, #7DD3FC 50%, #0284C7 100%);
+            background: linear-gradient(90deg, #E0F2FE 0%, #38BDF8 45%, #2563EB 80%, #1E3A8A 100%);
         }
-        input[type="range"].weather-slider::-webkit-slider-thumb {
+        input[type="range"].comic-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 30px;
-            height: 30px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            background: #FFFFFF;
-            border: 4px solid #1B546D;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.28);
+            background: #FACC15;
+            border: 3px solid #111827;
+            box-shadow: 2px 2px 0px #111827;
             cursor: pointer;
             transition: transform 0.12s ease;
         }
-        input[type="range"].weather-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.12);
+        input[type="range"].comic-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.14);
         }
-        input[type="range"].weather-slider::-moz-range-thumb {
-            width: 30px;
-            height: 30px;
+        input[type="range"].comic-slider::-moz-range-thumb {
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            background: #FFFFFF;
-            border: 4px solid #1B546D;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.28);
+            background: #FACC15;
+            border: 3px solid #111827;
+            box-shadow: 2px 2px 0px #111827;
             cursor: pointer;
         }
 
-        .arrow-btn {
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: manipulation;
+        @keyframes comicPop {
+            0% { transform: scale(0.75) rotate(-3deg); opacity: 0; }
+            70% { transform: scale(1.06) rotate(1deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
         }
-        .arrow-btn:not(:disabled):active {
-            transform: scale(0.94);
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.8); opacity: 0; }
-            70% { transform: scale(1.05); opacity: 1; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        @keyframes shakeError {
+        @keyframes comicShake {
             0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            50% { transform: translateX(6px); }
+            25% { transform: translateX(-7px) rotate(-1deg); }
+            50% { transform: translateX(7px) rotate(1deg); }
             75% { transform: translateX(-4px); }
         }
-        @keyframes sceneFade {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes heroBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
         }
 
-        .animate-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .animate-shake { animation: shakeError 0.38s ease-in-out; }
-        .animate-scene { animation: sceneFade 0.28s ease-out forwards; }
+        .animate-comic-pop { animation: comicPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-comic-shake { animation: comicShake 0.38s ease-in-out; }
+        .animate-hero { animation: heroBob 2.8s ease-in-out infinite; }
 
-        /* Regole di stampa ottimizzate per A4 Orizzontale */
+        /* Stampa Attestato A4 Orizzontale */
         @media print {
             @page {
                 size: A4 landscape;
@@ -191,7 +204,6 @@
             }
             #certificatePrintArea {
                 box-shadow: none !important;
-                border-width: 6px !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 margin: 0 !important;
@@ -202,56 +214,58 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#2B7A9B] selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-[#FACC15] selection:text-[#111827]">
 
-    <!-- INTESTAZIONE PRINCIPALE -->
-    <header class="bg-[#FCF9F0]/95 backdrop-blur-xs border-b-2 border-[#6E4F35] sticky top-0 z-30 shadow-xs">
+    <!-- TESTATA ALBO A FUMETTI -->
+    <header class="bg-[#2563EB] text-white border-b-4 border-[#111827] sticky top-0 z-30 shadow-md">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
             
-            <!-- Titolo e Sottotitolo -->
-            <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#2B7A9B] text-white flex items-center justify-center text-2xl shadow-xs border-2 border-[#1B546D] shrink-0">
+            <!-- Logo Fumetto -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-[#FACC15] text-[#111827] flex items-center justify-center text-2xl border-3 border-[#111827] shadow-[3px_3px_0px_#111827] shrink-0 -rotate-3">
                     💧
                 </div>
                 <div>
-                    <h1 class="title-font text-lg sm:text-2xl font-bold text-[#1B546D] leading-tight">
-                        Missione Ciclo dell'Acqua
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-[#EF4444] text-white text-[10px] font-black uppercase tracking-wider border-2 border-[#111827]">
+                            ALBO #4 • SCIENZE
+                        </span>
+                    </div>
+                    <h1 class="comic-title text-2xl sm:text-3xl text-[#FACC15] leading-none mt-0.5" style="text-shadow: 2px 2px 0px #111827;">
+                        MISSIONE CICLO DELL'ACQUA!
                     </h1>
-                    <p class="text-[11px] sm:text-xs text-[#6E4F35] font-bold">
-                        Escape Room di Scienze • Classe 4ª Primaria
-                    </p>
                 </div>
             </div>
 
-            <!-- Controlli Aiuto, Accessibilità e Suoni -->
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <button type="button" onclick="window.openSageHelp()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white border border-amber-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-xs cursor-pointer">
-                    <span>🧙‍♂️</span>
-                    <span>Aiuto del Saggio</span>
+            <!-- Pulsanti Aiuto Capitan Goccia, DSA, Suoni -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="window.openHeroHelp()" class="btn-comic px-3.5 py-1.5 rounded-xl bg-[#FACC15] hover:bg-[#FDE047] text-[#111827] font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                    <span>🦸‍♂️</span>
+                    <span>Aiuto di Capitan Goccia</span>
                 </button>
 
-                <button id="dsaToggleBtn" type="button" onclick="window.toggleDsaMode()" class="px-3 py-1.5 rounded-xl bg-[#EAE0C8] hover:bg-[#FDE68A] text-[#231F1C] border-2 border-[#6E4F35] font-bold text-xs sm:text-sm flex items-center gap-1 cursor-pointer" title="Ingrandisce e spazia il testo per una lettura più facile">
+                <button id="dsaToggleBtn" type="button" onclick="window.toggleDsaMode()" class="btn-comic px-3 py-1.5 rounded-xl bg-white hover:bg-[#F1F5F9] text-[#111827] font-extrabold text-xs sm:text-sm flex items-center gap-1 cursor-pointer" title="Ingrandisce e spazia il testo per una lettura facilitata">
                     <span>👁️</span>
                     <span class="hidden sm:inline">Alta Leggibilità</span>
                     <span class="sm:hidden">DSA</span>
                 </button>
 
-                <button id="soundToggleBtn" type="button" onclick="window.toggleSound()" class="px-2.5 py-1.5 rounded-xl bg-[#4A6B46] text-white border border-[#324A2F] font-bold text-xs sm:text-sm flex items-center gap-1 cursor-pointer" title="Attiva o disattiva gli effetti sonori">
+                <button id="soundToggleBtn" type="button" onclick="window.toggleSound()" class="btn-comic px-2.5 py-1.5 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-xs sm:text-sm flex items-center gap-1 cursor-pointer" title="Attiva o disattiva gli effetti sonori">
                     <span id="soundIcon">🔊</span>
                 </button>
             </div>
         </div>
 
-        <!-- BARRA DELLE 4 CHIUSE (STANZE) + SIGILLI CONQUISTATI -->
-        <div class="bg-[#EAE0C8] border-t border-[#6E4F35]/30 px-3 sm:px-6 py-2">
+        <!-- BARRA DEGLI EPISODI (#1 - #4) + ZAINO BADGE -->
+        <div class="bg-[#FFFDF5] border-t-3 border-[#111827] px-3 sm:px-6 py-2 text-[#111827]">
             <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-                <div class="grid grid-cols-4 gap-1.5 w-full sm:w-auto flex-1" id="roomsNavBar">
+                <div class="grid grid-cols-4 gap-2 w-full sm:w-auto flex-1" id="episodesNavBar">
                     <!-- Popolato da JS -->
                 </div>
 
-                <div class="flex items-center gap-1.5 bg-[#FCF9F0] px-3 py-1 rounded-xl border border-[#6E4F35]/50 text-xs font-extrabold text-[#1B546D] shrink-0">
-                    <span>🏅 Sigilli:</span>
-                    <div id="sealsBar" class="flex items-center gap-1">
+                <div class="flex items-center gap-1.5 bg-[#FEF9C3] px-3 py-1 rounded-xl border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-black text-[#111827] shrink-0">
+                    <span>🎒 BADGE:</span>
+                    <div id="badgesBar" class="flex items-center gap-1">
                         <!-- Popolato da JS -->
                     </div>
                 </div>
@@ -259,176 +273,212 @@
         </div>
     </header>
 
-    <!-- CONTENUTO PRINCIPALE -->
+    <!-- AREA PRINCIPALE -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-5">
 
-        <!-- SEZIONE 1: SIMULATORE INTERATTIVO IN TEMPO REALE (SEMPRE ATTIVO E VISIBILE) -->
-        <section class="watercolor-card p-3.5 sm:p-5">
+        <!-- VIGNETTA GUIDA: CAPITAN GOCCIA + NUVOLETTA DINAMICA -->
+        <section class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 px-1">
+            <!-- Personaggio Guida Cartoon SVG -->
+            <div id="heroAvatarBox" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 animate-hero">
+                <!-- Popolato via JS con espressione dinamica -->
+            </div>
+
+            <!-- Fumetto Dinamico -->
+            <div class="speech-bubble flex-1 p-3.5 sm:p-4 w-full bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-[#06B6D4] text-white text-[11px] font-black uppercase tracking-wider border-2 border-[#111827]">
+                        🦸‍♂️ CAPITAN GOCCIA DICE:
+                    </span>
+                    <span id="liveWeatherTag" class="px-2.5 py-0.5 rounded-lg bg-[#FACC15] text-[#111827] text-xs font-black border-2 border-[#111827]">
+                        ☀️ CLIMA MITE
+                    </span>
+                </div>
+                <p id="heroSpeechText" class="text-sm sm:text-base font-extrabold text-[#111827] leading-snug">
+                    Ciao esploratore! Muovi gli slider della Temperatura e del Vento qui sotto per vedere cosa succede all'acqua!
+                </p>
+            </div>
+        </section>
+
+        <!-- VIGNETTA 1: SIMULATORE METEO CARTOON IN TEMPO REALE -->
+        <section class="comic-panel p-3.5 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-xl">🌍</span>
-                    <h2 class="title-font text-base sm:text-xl font-bold text-[#1B546D]">
-                        Laboratorio del Clima • Muovi Temperatura e Vento!
+                    <span class="px-2.5 py-0.5 rounded-lg bg-[#111827] text-[#FACC15] comic-title text-base sm:text-lg">
+                        VIGNETTA METEO
+                    </span>
+                    <h2 class="comic-sub text-lg sm:text-xl font-bold text-[#111827]">
+                        Plancia del Clima • Usa Temperatura e Vento!
                     </h2>
                 </div>
-                <!-- Indicatore Fase Attiva in Tempo Reale -->
-                <div id="livePhaseBadge" class="px-3.5 py-1 rounded-full bg-sky-100 border-2 border-sky-600 text-sky-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-2xs">
-                    <span id="livePhaseIcon">☀️</span>
-                    <span id="livePhaseText">Sole tiepido • Mare calmo</span>
+                <div id="livePhenomenonPill" class="px-3 py-1 rounded-xl bg-[#E0F2FE] border-2 border-[#111827] text-[#111827] text-xs sm:text-sm font-black shadow-[2px_2px_0px_#111827]">
+                    🌤️ Mare calmo • Cielo sereno
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                <!-- Canvas Paesaggio Animato 60fps -->
+                <!-- Canvas Cartoon 60fps con contorni neri netti e onomatopee -->
                 <div class="lg:col-span-8">
-                    <div class="canvas-frame bg-sky-200 aspect-[16/9] w-full">
-                        <canvas id="waterCycleCanvas" class="w-full h-full block"></canvas>
+                    <div class="border-3 border-[#111827] rounded-2xl overflow-hidden shadow-[4px_4px_0px_#111827] bg-sky-200 aspect-[16/9] w-full relative">
+                        <canvas id="cartoonWeatherCanvas" class="w-full h-full block"></canvas>
                     </div>
                 </div>
 
-                <!-- Pannello Controlli Slider & Indicatori -->
-                <div class="lg:col-span-4 flex flex-col justify-between gap-3 bg-[#F7F2E4] p-4 rounded-2xl border-2 border-[#6E4F35]/40">
+                <!-- Plancia Controlli Fumetto -->
+                <div class="lg:col-span-4 flex flex-col justify-between gap-3 bg-[#FEF9C3] p-4 rounded-2xl border-3 border-[#111827]">
                     
-                    <!-- SLIDER 1: TEMPERATURA -->
-                    <div class="bg-white p-3.5 rounded-2xl border-2 border-[#6E4F35]/30 shadow-2xs">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="tempSlider" class="font-extrabold text-sm sm:text-base text-[#231F1C] flex items-center gap-1.5">
+                    <!-- SLIDER TEMPERATURA -->
+                    <div class="bg-white p-3.5 rounded-2xl border-3 border-[#111827] shadow-[3px_3px_0px_#111827]">
+                        <div class="flex items-center justify-between gap-1 mb-2">
+                            <label for="tempSlider" class="font-black text-sm sm:text-base text-[#111827] flex items-center gap-1">
                                 <span>🌡️</span>
-                                <span>Temperatura</span>
+                                <span>TEMPERATURA</span>
                             </label>
-                            <span id="tempValueLabel" class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-500 font-extrabold text-base sm:text-lg text-amber-950">
-                                +20 °C
-                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="tempStateTag" class="px-2 py-0.5 rounded-md bg-[#FACC15] border-2 border-[#111827] text-[10px] font-black text-[#111827]">
+                                    MITE
+                                </span>
+                                <span id="tempValueLabel" class="px-2.5 py-0.5 rounded-lg bg-[#111827] font-black text-base text-[#FACC15]">
+                                    +20 °C
+                                </span>
+                            </div>
                         </div>
-                        <input id="tempSlider" type="range" min="-10" max="40" value="20" step="1" oninput="window.onWeatherChange()" class="weather-slider temp-slider">
-                        <div class="flex justify-between text-[11px] font-bold text-[#6E4F35] mt-1.5">
-                            <span>-10 °C (Gelo)</span>
-                            <span class="px-1.5 py-0.2 rounded bg-sky-100 text-sky-900 border border-sky-400">0 °C Ghiaccio</span>
-                            <span>+40 °C (Caldo)</span>
+                        <input id="tempSlider" type="range" min="-10" max="40" value="20" step="1" oninput="window.onWeatherChange()" class="comic-slider temp-slider">
+                        <div class="flex justify-between items-center text-[11px] font-black text-[#111827] mt-2">
+                            <span class="text-[#0284C7]">-10 °C</span>
+                            <span class="px-2 py-0.5 rounded-md bg-[#06B6D4] text-white border-2 border-[#111827]">❄️ 0 °C GHIACCIO!</span>
+                            <span class="text-[#EF4444]">+40 °C</span>
                         </div>
                     </div>
 
-                    <!-- SLIDER 2: VENTO -->
-                    <div class="bg-white p-3.5 rounded-2xl border-2 border-[#6E4F35]/30 shadow-2xs">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="windSlider" class="font-extrabold text-sm sm:text-base text-[#231F1C] flex items-center gap-1.5">
+                    <!-- SLIDER VENTO -->
+                    <div class="bg-white p-3.5 rounded-2xl border-3 border-[#111827] shadow-[3px_3px_0px_#111827]">
+                        <div class="flex items-center justify-between gap-1 mb-2">
+                            <label for="windSlider" class="font-black text-sm sm:text-base text-[#111827] flex items-center gap-1">
                                 <span>💨</span>
-                                <span>Vento</span>
+                                <span>VENTO</span>
                             </label>
-                            <span id="windValueLabel" class="px-2.5 py-0.5 rounded-lg bg-sky-100 border border-sky-500 font-extrabold text-base sm:text-lg text-sky-950">
-                                15 km/h
-                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="windStateTag" class="px-2 py-0.5 rounded-md bg-[#E0F2FE] border-2 border-[#111827] text-[10px] font-black text-[#111827]">
+                                    BREZZA
+                                </span>
+                                <span id="windValueLabel" class="px-2.5 py-0.5 rounded-lg bg-[#2563EB] border-2 border-[#111827] font-black text-base text-white">
+                                    15 km/h
+                                </span>
+                            </div>
                         </div>
-                        <input id="windSlider" type="range" min="0" max="80" value="15" step="5" oninput="window.onWeatherChange()" class="weather-slider wind-slider">
-                        <div class="flex justify-between text-[11px] font-bold text-[#6E4F35] mt-1.5">
-                            <span>0 km/h (Calma)</span>
-                            <span>40 km/h</span>
-                            <span>80 km/h (Forte)</span>
+                        <input id="windSlider" type="range" min="0" max="80" value="15" step="5" oninput="window.onWeatherChange()" class="comic-slider wind-slider">
+                        <div class="flex justify-between text-[11px] font-black text-[#111827] mt-2">
+                            <span>0 CALMA</span>
+                            <span>40 BREZZA</span>
+                            <span class="text-[#2563EB]">80 FORTE!</span>
                         </div>
                     </div>
 
-                    <!-- Indicatori Stato Fenomeni -->
-                    <div class="bg-white p-3 rounded-2xl border-2 border-[#2B7A9B]/40 text-xs space-y-1.5">
+                    <!-- Indicatori Rapidi -->
+                    <div class="bg-white p-3 rounded-2xl border-3 border-[#111827] text-xs space-y-1.5 font-extrabold">
                         <div class="flex items-center justify-between">
-                            <span class="font-bold text-[#6E4F35]">⬆️ Evaporazione dal mare:</span>
-                            <span id="indEvap" class="font-extrabold text-[#1B546D]">Media</span>
+                            <span>☀️ Evaporazione:</span>
+                            <span id="indEvap" class="px-2 py-0.5 rounded bg-[#FEF3C7] border border-[#111827]">Moderata</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="font-bold text-[#6E4F35]">☁️ Nuvole in cielo:</span>
-                            <span id="indClouds" class="font-extrabold text-[#1B546D]">Poche (30%)</span>
+                            <span>☁️ Nuvole:</span>
+                            <span id="indClouds" class="px-2 py-0.5 rounded bg-[#E0F2FE] border border-[#111827]">Leggere</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="font-bold text-[#6E4F35]">🌧️ Precipitazioni:</span>
-                            <span id="indPrecip" class="font-extrabold text-[#4A6B46]">Nessuna</span>
+                            <span>🌧️ Pioggia / Neve:</span>
+                            <span id="indPrecip" class="px-2 py-0.5 rounded bg-[#D1FAE5] border border-[#111827]">Nessuna</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEZIONE 2: STANZA DELL'ESCAPE ROOM CORRENTE -->
-        <section id="roomContainer" class="watercolor-card p-4 sm:p-6">
-            <!-- Popolato dinamicamente via JS -->
+        <!-- VIGNETTA 2: EPISODIO / STANZA DELL'ESCAPE ROOM CORRENTE -->
+        <section id="roomContainer" class="comic-panel p-4 sm:p-6">
+            <!-- Popolato da JS -->
         </section>
 
-        <!-- BARRA INFERIORE DI NAVIGAZIONE -->
+        <!-- BARRA INFERIORE -->
         <footer class="flex flex-wrap items-center justify-between gap-2 px-1 pb-4">
             <div class="flex items-center gap-2">
-                <button id="prevRoomBtn" type="button" onclick="window.goToPrevRoom()" class="arrow-btn px-3.5 py-2 rounded-xl bg-[#FCF9F0] hover:bg-[#FDE68A] text-[#231F1C] border-2 border-[#6E4F35] font-bold text-xs sm:text-sm flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                <button id="prevRoomBtn" type="button" onclick="window.goToPrevRoom()" class="btn-comic px-3.5 py-2 rounded-xl bg-white hover:bg-[#FEF9C3] text-[#111827] font-black text-xs sm:text-sm flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                     <span>←</span>
-                    <span>Stanza precedente</span>
+                    <span>Episodio precedente</span>
                 </button>
-                <button type="button" onclick="window.restartEscapeRoom()" class="px-3.5 py-2 rounded-xl bg-[#FCF9F0] hover:bg-[#EAE0C8] text-[#6E4F35] border border-[#6E4F35]/60 font-bold text-xs sm:text-sm cursor-pointer">
-                    🔄 Ricomincia missione
+                <button type="button" onclick="window.restartEscapeRoom()" class="btn-comic px-3.5 py-2 rounded-xl bg-white hover:bg-[#F1F5F9] text-[#111827] font-extrabold text-xs sm:text-sm cursor-pointer">
+                    🔄 Ricomincia avventura
                 </button>
             </div>
 
             <div class="flex items-center gap-2">
-                <button id="footerQuizBtn" type="button" onclick="window.openQuizModal()" class="hidden px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs sm:text-sm cursor-pointer shadow-xs">
+                <button id="footerQuizBtn" type="button" onclick="window.openQuizModal()" class="hidden btn-comic px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-[#FDE047] text-[#111827] font-black text-xs sm:text-sm cursor-pointer">
                     🎯 Test Finale (5 domande)
                 </button>
-                <button id="footerCertBtn" type="button" onclick="window.openCertificateModal()" class="hidden px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm cursor-pointer shadow-xs">
-                    🎓 Attestato Finale
+                <button id="footerCertBtn" type="button" onclick="window.openCertificateModal()" class="hidden btn-comic px-4 py-2 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-xs sm:text-sm cursor-pointer">
+                    🎓 Attestato Fumetto
                 </button>
             </div>
         </footer>
     </main>
 
-    <!-- CANVAS CORIANDOLI CELEBRATIVI -->
+    <!-- CANVAS CORIANDOLI -->
     <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[70]"></canvas>
 
-    <!-- MODALE AIUTO DEL SAGGIO DELL'ACQUA -->
-    <div id="sageHelpModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-[#FCF9F0] border-4 border-amber-600 rounded-3xl max-w-md w-full p-6 shadow-2xl text-center animate-pop">
-            <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 border-2 border-amber-600 flex items-center justify-center text-4xl mb-3">
-                🧙‍♂️
-            </div>
-            <h2 class="title-font text-2xl font-bold text-[#1B546D] mb-2">
-                Consiglio del Saggio dell'Acqua
+    <!-- MODALE AIUTO DI CAPITAN GOCCIA -->
+    <div id="heroHelpModal" class="fixed inset-0 z-50 hidden bg-[#111827]/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="comic-panel bg-[#FFFDF5] max-w-md w-full p-6 text-center animate-comic-pop">
+            <div id="helpHeroSvg" class="w-24 h-24 mx-auto mb-2"></div>
+            <span class="inline-block px-3 py-0.5 rounded-lg bg-[#FACC15] border-2 border-[#111827] text-xs font-black uppercase mb-1">
+                CONSIGLIO SEGRETO!
+            </span>
+            <h2 class="comic-title text-3xl text-[#2563EB] mb-2" style="text-shadow: 1.5px 1.5px 0px #111827;">
+                PAROLA DI CAPITAN GOCCIA!
             </h2>
-            <p id="sageHelpText" class="text-base text-[#231F1C] bg-white p-4 rounded-2xl border-2 border-amber-300 font-semibold leading-relaxed mb-5">
+            <p id="heroHelpText" class="text-base text-[#111827] bg-white p-4 rounded-2xl border-3 border-[#111827] shadow-[3px_3px_0px_#111827] font-extrabold leading-relaxed mb-5">
                 <!-- Indizio dinamico -->
             </p>
-            <button type="button" onclick="window.closeSageHelp()" class="btn-primary w-full py-3 rounded-2xl font-extrabold text-base cursor-pointer">
-                Ho capito, grazie!
+            <button type="button" onclick="window.closeHeroHelp()" class="btn-comic w-full py-3 rounded-2xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-base cursor-pointer">
+                HO CAPITO, AVANTI! ⚡
             </button>
         </div>
     </div>
 
-    <!-- MODALE CHIUSA SBLOCCATA -->
-    <div id="roomClearModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-[#FCF9F0] border-4 border-[#4A6B46] rounded-3xl max-w-md w-full p-6 shadow-2xl text-center animate-pop">
-            <div id="clearRewardIcon" class="w-20 h-20 mx-auto rounded-full bg-sky-100 border-4 border-[#2B7A9B] flex items-center justify-center text-4xl mb-3 shadow-md">
+    <!-- MODALE EPISODIO COMPLETATO -->
+    <div id="roomClearModal" class="fixed inset-0 z-50 hidden bg-[#111827]/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="comic-panel bg-[#FFFDF5] max-w-md w-full p-6 text-center animate-comic-pop">
+            <div id="clearRewardIcon" class="w-20 h-20 mx-auto rounded-full bg-[#FACC15] border-3 border-[#111827] shadow-[4px_4px_0px_#111827] flex items-center justify-center text-4xl mb-3">
                 ☀️
             </div>
-            <span class="inline-block px-3 py-1 rounded-full bg-[#4A6B46]/15 text-[#324A2F] text-xs font-extrabold uppercase tracking-wider mb-1">
-                Chiusa Aperta!
+            <span class="inline-block px-3 py-1 rounded-lg bg-[#10B981] text-white border-2 border-[#111827] text-xs font-black uppercase tracking-wider mb-1">
+                VIGNETTA SBLOCCATA! 💥
             </span>
-            <h2 id="clearTitle" class="title-font text-2xl sm:text-3xl font-bold text-[#1B546D] mb-2">
-                Hai conquistato la Goccia Solare!
+            <h2 id="clearTitle" class="comic-title text-3xl text-[#111827] mb-2">
+                HAI CONQUISTATO LA GOCCIA SOLARE!
             </h2>
-            <p id="clearDesc" class="text-sm sm:text-base text-[#231F1C] font-semibold mb-5">
-                Ottimo lavoro! Ora puoi passare alla stanza successiva.
+            <p id="clearDesc" class="text-sm sm:text-base text-[#111827] font-bold mb-5">
+                Ottimo lavoro! Ora passa al prossimo episodio.
             </p>
-            <button type="button" onclick="window.proceedNextRoom()" class="btn-green w-full py-3.5 rounded-2xl font-extrabold text-base sm:text-lg cursor-pointer">
-                Prosegui alla prossima chiusa →
+            <button type="button" onclick="window.proceedNextRoom()" class="btn-comic w-full py-3.5 rounded-2xl bg-[#2563EB] hover:bg-[#3B82F6] text-white font-black text-base sm:text-lg cursor-pointer">
+                PROSEGUI L'AVVENTURA →
             </button>
         </div>
     </div>
 
     <!-- MODALE TEST FINALE BILANCIATO (5 DOMANDE) -->
-    <div id="quizModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
-        <div class="bg-[#FCF9F0] border-4 border-[#6E4F35] rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-scene">
-            <div class="bg-[#2B7A9B] px-5 py-3.5 border-b-2 border-[#1B546D] flex items-center justify-between text-white">
+    <div id="quizModal" class="fixed inset-0 z-50 hidden bg-[#111827]/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+        <div class="comic-panel bg-[#FFFDF5] max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-comic-pop">
+            <div class="bg-[#2563EB] px-5 py-3.5 border-b-3 border-[#111827] flex items-center justify-between text-white">
                 <div class="flex items-center gap-2.5">
                     <span class="text-2xl">🎯</span>
                     <div>
-                        <h2 class="title-font text-lg sm:text-xl font-bold leading-tight">Test Finale • Il Ciclo dell'Acqua</h2>
-                        <p class="text-xs text-sky-100">5 domande scientifiche per conquistare l'attestato</p>
+                        <h2 class="comic-title text-2xl text-[#FACC15] leading-none" style="text-shadow: 1.5px 1.5px 0px #111827;">
+                            SFIDA FINALE DELL'ALBO!
+                        </h2>
+                        <p class="text-xs text-white font-bold">5 domande per conquistare l'attestato di Capitan Goccia</p>
                     </div>
                 </div>
-                <button type="button" onclick="window.closeQuizModal()" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs cursor-pointer">
-                    ✕ Chiudi
+                <button type="button" onclick="window.closeQuizModal()" class="btn-comic px-3 py-1 rounded-xl bg-[#EF4444] text-white font-black text-xs cursor-pointer">
+                    ✕ CHIUDI
                 </button>
             </div>
             <div class="flex-1 overflow-auto p-4 sm:p-6" id="quizBody">
@@ -437,96 +487,97 @@
         </div>
     </div>
 
-    <!-- MODALE ATTESTATO COLORATO FINALE STAMPABILE -->
-    <div id="certificateModal" class="fixed inset-0 z-[60] hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-auto">
+    <!-- MODALE ATTESTATO FINALE STILE COPERTINA DI ALBO A FUMETTI -->
+    <div id="certificateModal" class="fixed inset-0 z-[60] hidden bg-[#111827]/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-auto">
         <div class="max-w-4xl w-full flex flex-col gap-3 my-auto">
             
-            <!-- Barra di controllo esterna (non viene stampata) -->
-            <div class="no-print bg-[#FCF9F0] border-2 border-[#6E4F35] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+            <!-- Barra Stampa (non stampata) -->
+            <div class="no-print comic-panel-sm bg-[#FFFDF5] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[230px]">
-                    <span class="text-xs sm:text-sm font-bold text-[#231F1C]">
+                    <span class="text-xs sm:text-sm font-black text-[#111827]">
                         🖨️ La riga del nome è vuota per scriverlo a mano (oppure digitalo qui):
                     </span>
-                    <input id="optionalNameInput" type="text" maxlength="40" placeholder="Facoltativo: scrivi nome..." oninput="window.updateCertName(this.value)" class="px-3 py-1 rounded-xl bg-white border-2 border-[#2B7A9B]/60 text-xs sm:text-sm font-bold text-[#1B546D] focus:outline-none">
+                    <input id="optionalNameInput" type="text" maxlength="40" placeholder="Facoltativo: scrivi nome..." oninput="window.updateCertName(this.value)" class="px-3 py-1 rounded-xl bg-white border-2 border-[#111827] text-xs sm:text-sm font-extrabold text-[#111827] focus:outline-none">
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="window.printCertificate()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow cursor-pointer border border-amber-800">
+                    <button type="button" onclick="window.printCertificate()" class="btn-comic px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-[#FDE047] text-[#111827] font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
                         <span>🖨️</span>
-                        <span>Stampa / Salva Attestato</span>
+                        <span>STAMPA ATTESTATO</span>
                     </button>
-                    <button type="button" onclick="window.closeCertificateModal()" class="px-3.5 py-2 rounded-xl bg-[#6E4F35] hover:bg-[#4A3523] text-white font-bold text-xs sm:text-sm cursor-pointer">
-                        ✕ Chiudi
+                    <button type="button" onclick="window.closeCertificateModal()" class="btn-comic px-3.5 py-2 rounded-xl bg-[#EF4444] text-white font-black text-xs sm:text-sm cursor-pointer">
+                        ✕ CHIUDI
                     </button>
                 </div>
             </div>
 
-            <!-- FOGLIO ATTESTATO COLORATO A TEMA ACQUERELLO -->
-            <div id="certificatePrintArea" class="relative bg-[#FCF9F0] border-[8px] border-double border-[#2B7A9B] rounded-3xl p-6 sm:p-10 shadow-2xl overflow-hidden text-center" style="background-image: radial-gradient(circle at 12% 15%, rgba(232, 168, 56, 0.28) 0%, transparent 42%), radial-gradient(circle at 88% 85%, rgba(74, 107, 70, 0.22) 0%, transparent 45%), radial-gradient(circle at 88% 15%, rgba(43, 122, 155, 0.22) 0%, transparent 42%);">
+            <!-- COPERTINA SPECIALE FUMETTO (STAMPABILE) -->
+            <div id="certificatePrintArea" class="relative bg-[#FFFDF5] border-[6px] border-[#111827] rounded-3xl p-5 sm:p-8 shadow-[10px_10px_0px_#111827] overflow-hidden text-center" style="background-image: repeating-conic-gradient(from 0deg at 50% 45%, rgba(250, 204, 21, 0.22) 0deg 10deg, rgba(6, 182, 212, 0.12) 10deg 20deg);">
                 
-                <!-- Fregi agli angoli -->
-                <div class="absolute top-3 left-3 w-12 h-12 border-t-4 border-l-4 border-[#4A6B46] rounded-tl-xl pointer-events-none"></div>
-                <div class="absolute top-3 right-3 w-12 h-12 border-t-4 border-r-4 border-[#4A6B46] rounded-tr-xl pointer-events-none"></div>
-                <div class="absolute bottom-3 left-3 w-12 h-12 border-b-4 border-l-4 border-[#4A6B46] rounded-bl-xl pointer-events-none"></div>
-                <div class="absolute bottom-3 right-3 w-12 h-12 border-b-4 border-r-4 border-[#4A6B46] rounded-br-xl pointer-events-none"></div>
-
-                <!-- Decorazioni meteo negli angoli interni -->
-                <div class="flex items-center justify-between px-4 text-2xl sm:text-3xl opacity-85 mb-1">
-                    <span>☀️ ☁️</span>
-                    <span>⛰️ ❄️</span>
-                </div>
-
-                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#2B7A9B] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase mb-2">
-                    <span>💧</span>
-                    <span>Escape Room di Scienze • Missione Ciclo dell'Acqua</span>
-                    <span>💧</span>
-                </div>
-
-                <h2 class="title-font text-3xl sm:text-5xl font-bold text-[#1B546D] mt-1">
-                    Attestato di Guardiano dell'Acqua
-                </h2>
-                <p class="text-xs sm:text-sm text-[#6E4F35] font-bold mt-1">
-                    Conferito per aver sbloccato tutte le 4 chiuse della Valle e studiato il viaggio dell'acqua in natura
-                </p>
-
-                <!-- RIGA COMPLETAMENTE VUOTA PER SCRIVERE IL NOME A MANO -->
-                <div class="my-5 sm:my-6 max-w-xl mx-auto">
-                    <div class="text-xs uppercase tracking-widest text-[#6E4F35] font-extrabold mb-2">Nome e Cognome</div>
-                    <div id="certNameLine" class="title-font text-2xl sm:text-3xl font-bold text-[#1B546D] border-b-2 border-[#6E4F35] h-11 w-full flex items-end justify-center pb-1">
-                        &nbsp;
-                    </div>
-                </div>
-
-                <!-- 3 Riquadri Risultati & Coccarda -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto my-4 items-center">
-                    <div class="p-3.5 rounded-2xl bg-white/90 border-2 border-[#2B7A9B]/50">
-                        <div class="text-xs font-extrabold uppercase text-[#2B7A9B] mb-1">Sigilli Raccolti</div>
-                        <div class="text-2xl tracking-widest">☀️ ☁️ ❄️ 🔑</div>
-                        <div class="text-xs font-extrabold text-[#1B546D] mt-1">4 / 4 Chiuse Aperte</div>
+                <!-- Cornice interna a trattini fumetto -->
+                <div class="border-3 border-dashed border-[#111827] rounded-2xl p-4 sm:p-6 bg-white/85 relative">
+                    
+                    <!-- Intestazione Copertina Fumetto -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-lg bg-[#EF4444] text-white border-2 border-[#111827] font-black text-xs uppercase tracking-wider -rotate-2">
+                            EDIZIONE SPECIALE! 💥
+                        </span>
+                        <span class="px-3 py-1 rounded-lg bg-[#2563EB] text-white border-2 border-[#111827] font-black text-xs uppercase tracking-wider">
+                            SCIENZE • CLASSE 4ª PRIMARIA
+                        </span>
+                        <span class="px-3 py-1 rounded-lg bg-[#FACC15] text-[#111827] border-2 border-[#111827] font-black text-xs uppercase tracking-wider rotate-2">
+                            100% EROE DEL CLIMA ⚡
+                        </span>
                     </div>
 
-                    <div class="flex flex-col items-center justify-center">
-                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-sky-300 via-sky-500 to-blue-800 p-1.5 shadow-lg border-2 border-blue-950 flex items-center justify-center">
-                            <div class="w-full h-full rounded-full bg-[#FCF9F0] border-2 border-dashed border-sky-600 flex flex-col items-center justify-center p-1">
-                                <span class="text-3xl">💧</span>
-                                <span class="text-[9px] font-extrabold uppercase text-sky-900 mt-0.5">Esperto Clima</span>
-                            </div>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 my-2">
+                        <div id="certHeroSvg" class="w-20 h-20 shrink-0"></div>
+                        <div>
+                            <h2 class="comic-title text-4xl sm:text-6xl text-[#2563EB] leading-none" style="text-shadow: 3px 3px 0px #111827;">
+                                DIPLOMA DI EROE DELL'ACQUA!
+                            </h2>
+                            <p class="text-xs sm:text-sm text-[#111827] font-extrabold mt-1">
+                                Capitan Goccia certifica che questo coraggioso esploratore ha completato tutte le 4 vignette del Ciclo dell'Acqua!
+                            </p>
                         </div>
                     </div>
 
-                    <div class="p-3.5 rounded-2xl bg-white/90 border-2 border-[#4A6B46]/50">
-                        <div class="text-xs font-extrabold uppercase text-[#4A6B46] mb-1">Test Finale</div>
-                        <div id="certQuizScoreText" class="text-xl sm:text-2xl font-extrabold text-[#324A2F]">Completato!</div>
-                        <div class="text-xs font-bold text-[#4A6B46] mt-0.5">Scienze • Classe 4ª</div>
+                    <!-- RIGA VUOTA INCRONICIATA PER IL NOME A MANO -->
+                    <div class="my-4 sm:my-5 max-w-xl mx-auto bg-[#FEF9C3] p-3.5 rounded-2xl border-3 border-[#111827] shadow-[4px_4px_0px_#111827]">
+                        <div class="text-xs uppercase tracking-widest text-[#111827] font-black mb-1">NOME E COGNOME DELL'ESPLORATORE</div>
+                        <div id="certNameLine" class="comic-sub text-2xl sm:text-3xl font-bold text-[#111827] border-b-3 border-[#111827] h-10 w-full flex items-end justify-center pb-0.5">
+                            &nbsp;
+                        </div>
                     </div>
-                </div>
 
-                <div class="mt-5 pt-3 border-t border-[#6E4F35]/30 flex flex-wrap items-center justify-between gap-4 text-xs text-[#4A3523] px-2">
-                    <div class="text-left">
-                        <span class="font-extrabold text-[#1B546D]">Fasi padroneggiate:</span> Evaporazione • Condensazione • Precipitazione (Pioggia e Neve) • Raccolta
+                    <!-- 3 Box Fumetto con Badge & Punteggio -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto my-4 items-center">
+                        <div class="p-3 rounded-2xl bg-[#E0F2FE] border-3 border-[#111827] shadow-[3px_3px_0px_#111827]">
+                            <div class="text-xs font-black uppercase text-[#111827] mb-1">BADGE CONQUISTATI</div>
+                            <div class="text-2xl tracking-widest">☀️ ☁️ ❄️ 🔑</div>
+                            <div class="text-xs font-black text-[#2563EB] mt-1">4 / 4 EPISODI</div>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="w-24 h-24 rounded-full bg-[#FACC15] border-4 border-[#111827] shadow-[4px_4px_0px_#111827] flex flex-col items-center justify-center p-1 -rotate-3">
+                                <span class="text-3xl">💧</span>
+                                <span class="comic-title text-sm text-[#111827] leading-none mt-0.5">SUPER GOCCIA</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-[#D1FAE5] border-3 border-[#111827] shadow-[3px_3px_0px_#111827]">
+                            <div class="text-xs font-black uppercase text-[#111827] mb-1">SFIDA FINALE</div>
+                            <div id="certQuizScoreText" class="text-xl sm:text-2xl font-black text-[#065F46]">COMPLETATA!</div>
+                            <div class="text-xs font-extrabold text-[#111827] mt-0.5">Ciclo dell'Acqua</div>
+                        </div>
                     </div>
-                    <div class="text-right ml-auto">
-                        <div id="certDate" class="font-extrabold text-[#1B546D]"></div>
-                        <div class="text-[11px] italic text-[#6E4F35]">Il Saggio dell'Acqua</div>
+
+                    <div class="mt-4 pt-2.5 border-t-2 border-[#111827] flex flex-wrap items-center justify-between gap-4 text-xs text-[#111827] font-extrabold px-1">
+                        <div>
+                            ☀️ Evaporazione • ☁️ Condensazione • ❄️ Precipitazione • 🏞️ Raccolta
+                        </div>
+                        <div class="text-right ml-auto">
+                            <span id="certDate"></span> • <span class="text-[#2563EB]">Capitan Goccia</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -535,65 +586,109 @@
 
     <script>
         // =========================================================================
-        // DATI DELLE 4 STANZE DELL'ESCAPE ROOM
+        // PERSONAGGIO GUIDA CARTOON: "CAPITAN GOCCIA" (SVG VETTORIALE CON ESPRESSIONI)
+        // =========================================================================
+        function getCapitanGocciaSVG(mood = "happy") {
+            const mouth = mood === "excited"
+                ? `<path d="M-11 10 Q0 24 11 10 Z" fill="#EF4444" stroke="#111827" stroke-width="2.5"/>`
+                : mood === "cold"
+                    ? `<path d="M-9 14 Q-4 10 0 14 Q4 10 9 14" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>`
+                    : `<path d="M-10 10 Q0 20 10 10" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>`;
+
+            const dropFill = mood === "hot" ? "#38BDF8" : (mood === "cold" ? "#67E8F9" : "#06B6D4");
+
+            return `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[3px_3px_0px_#111827]">
+                    <!-- Mantello da supereroe -->
+                    <path d="M32 68 L12 96 L45 88 L75 88 L108 96 L88 68 Z" fill="#EF4444" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Corpo a goccia cartoon -->
+                    <path d="M60 12 C60 12, 92 50, 92 74 C92 94, 78 106, 60 106 C42 106, 28 94, 28 74 C28 50, 60 12, 60 12 Z" fill="${dropFill}" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Riflesso lucido cartoon -->
+                    <ellipse cx="43" cy="66" rx="5" ry="11" transform="rotate(-18 43 66)" fill="#FFFFFF" opacity="0.8"/>
+                    <!-- Occhialoni da aviatore sulla fronte -->
+                    <rect x="33" y="38" width="54" height="14" rx="7" fill="#FACC15" stroke="#111827" stroke-width="3"/>
+                    <circle cx="47" cy="45" r="8" fill="#E0F2FE" stroke="#111827" stroke-width="2.5"/>
+                    <circle cx="73" cy="45" r="8" fill="#E0F2FE" stroke="#111827" stroke-width="2.5"/>
+                    <!-- Occhi espressivi -->
+                    <circle cx="48" cy="66" r="4.5" fill="#111827"/>
+                    <circle cx="46.5" cy="64.5" r="1.5" fill="#FFFFFF"/>
+                    <circle cx="72" cy="66" r="4.5" fill="#111827"/>
+                    <circle cx="70.5" cy="64.5" r="1.5" fill="#FFFFFF"/>
+                    <!-- Guance rosa -->
+                    <ellipse cx="38" cy="74" rx="4.5" ry="2.5" fill="#FB7185"/>
+                    <ellipse cx="82" cy="74" rx="4.5" ry="2.5" fill="#FB7185"/>
+                    <!-- Bocca -->
+                    <g transform="translate(60, 68)">
+                        ${mouth}
+                    </g>
+                </svg>
+            `;
+        }
+
+        // =========================================================================
+        // DATI DEI 4 EPISODI DELL'ESCAPE ROOM
         // =========================================================================
         const ROOMS = [
             {
                 id: 1,
-                shortName: "1. Evaporazione",
-                tag: "STANZA 1 • EVAPORAZIONE",
-                title: "Il Segreto del Vapore",
-                intro: "Il Custode delle Nuvole ha bloccato le 4 chiuse della Valle dell'Acqua! Per riavviare il ciclo naturale dobbiamo prima far salire il vapore dal mare.",
-                task: "Muovi lo slider della Temperatura per far scaldare il mare fino a +35 °C (o più) e osserva le particelle salire, poi clicca sul pulsante verde e rispondi alla domanda!",
-                sageHelp: "Guarda in alto nel Laboratorio del Clima: trascina il pallino dello slider Temperatura verso destra fino a raggiungere almeno +35 °C, poi premi il pulsante verde 'Ho scaldato il mare!'.",
+                shortName: "#1 EVAPORAZIONE",
+                badgeTag: "EPISODIO 1 • L'EVAPORAZIONE",
+                badgeBg: "bg-[#FACC15]",
+                title: "Il Calore del Sole!",
+                story: "Allarme nella Valle dell'Acqua! Il Sole è troppo timido e il mare è freddo: senza vapore che sale in cielo, il ciclo dell'acqua si è bloccato!",
+                task: "Trascina lo slider TEMPERATURA fino ad almeno +35 °C per far salire il vapore dal mare, poi scegli la carta giusta!",
+                heroTip: "Guarda la plancia meteo: sposta il pallino giallo della TEMPERATURA tutto a destra fino a +35 °C o più. Vedrai il vapore fare FSHHH! verso il cielo!",
                 rewardIcon: "☀️",
                 rewardName: "Goccia Solare",
-                rewardTitle: "Hai conquistato la Goccia Solare!",
-                rewardDesc: "Perfetto! Il calore del Sole trasforma l'acqua liquida del mare in vapore acqueo invisibile che sale verso il cielo."
+                rewardTitle: "BADGE GOCCIA SOLARE OTTENUTO!",
+                rewardDesc: "Grandioso! Il calore del Sole ha trasformato l'acqua liquida del mare in vapore che vola verso le nuvole!"
             },
             {
                 id: 2,
-                shortName: "2. Condensazione",
-                tag: "STANZA 2 • CONDENSAZIONE",
-                title: "La Corsa delle Nuvole",
-                intro: "Il cielo si è riempito di vapore caldo, ma le nuvole sono ferme sopra il mare! Serve il vento per spingerle verso l'aria fredda delle montagne.",
-                task: "Aumenta lo slider del Vento sopra i 50 km/h per spingere le nuvole verso le montagne, poi metti in ordine le 3 tappe da 1° a 3° usando i pulsanti SU ▲ e GIÙ ▼!",
-                sageHelp: "Prima muovi lo slider del Vento fino a 55 km/h o più. Poi ordina le tessere: 1° il vapore sale, 2° si raffredda in alto e forma le nuvole, 3° il vento le spinge verso i monti!",
+                shortName: "#2 CONDENSAZIONE",
+                badgeTag: "EPISODIO 2 • LA CONDENSAZIONE",
+                badgeBg: "bg-[#38BDF8]",
+                title: "La Corsa delle Nuvole!",
+                story: "Il vapore è salito in cielo e ha formato grandi nuvole gonfie! Ora serve una bella raffica di vento per spingerle verso le montagne.",
+                task: "Porta lo slider VENTO oltre 50 km/h e metti in ordine le 3 vignette da 1° a 3° usando i pulsanti SU ▲ e GIÙ ▼!",
+                heroTip: "Prima sposta lo slider del VENTO sopra 50 km/h (sentirai WHOOSH!). Poi ordina le vignette: 1° sale il vapore, 2° si formano le nuvole, 3° il vento le spinge sui monti!",
                 rewardIcon: "☁️",
-                rewardName: "Nuvola d'Argento",
-                rewardTitle: "Hai conquistato la Nuvola d'Argento!",
-                rewardDesc: "Ottimo lavoro! Quando il vapore sale in alto si raffredda e si trasforma in piccolissime goccioline che formano le nuvole: questa è la Condensazione."
+                rewardName: "Nuvola Turbo",
+                rewardTitle: "BADGE NUVOLA TURBO OTTENUTO!",
+                rewardDesc: "Incredibile! In alto il vapore si raffredda e si condensa formando nuvole che viaggiano spinte dal vento!"
             },
             {
                 id: 3,
-                shortName: "3. Precipitazione",
-                tag: "STANZA 3 • PRECIPITAZIONE",
-                title: "Il Mistero Sotto Zero",
-                intro: "Le nuvole sono arrivate sulle vette rocciose! Ora l'acqua deve tornare sulla Terra sotto forma di pioggia o di neve.",
-                task: "Abbassa la Temperatura sotto lo 0 °C (es. -5 °C) con il Vento attivo (almeno 30 km/h) per vedere la pioggia diventare neve! Poi rispondi alle 2 domande cliccando sulle carte.",
-                sageHelp: "Trascina lo slider Temperatura tutto a sinistra sotto lo 0 °C (ad esempio a -5 °C) e tieni il Vento ad almeno 30 km/h: vedrai i fiocchi di neve imbiancare le montagne!",
+                shortName: "#3 PRECIPITAZIONE",
+                badgeTag: "EPISODIO 3 • LE PRECIPITAZIONI",
+                badgeBg: "bg-[#06B6D4]",
+                title: "Allarme Sotto Zero!",
+                story: "Le nuvole cariche d'acqua sono sopra le montagne! Per creare una riserva di neve sulle vette dobbiamo far scendere la temperatura sotto zero.",
+                task: "Abbassa la TEMPERATURA sotto lo 0 °C (es. -5 °C) con il VENTO ad almeno 25 km/h per far nevicare, poi rispondi alle 2 domande!",
+                heroTip: "Sposta lo slider TEMPERATURA tutto a sinistra sotto la tacca 0 °C (GHIACCIO!) e tieni il VENTO ad almeno 25 km/h: vedrai fiocchi stellati imbiancare le cime!",
                 rewardIcon: "❄️",
-                rewardName: "Cristallo di Neve",
-                rewardTitle: "Hai conquistato il Cristallo di Neve!",
-                rewardDesc: "Fantastico! Sotto lo 0 °C l'acqua gela e cade come neve sui monti, formando una riserva preziosa per i fiumi."
+                rewardName: "Cristallo Polare",
+                rewardTitle: "BADGE CRISTALLO POLARE OTTENUTO!",
+                rewardDesc: "Fantastico! Sotto lo 0 °C l'acqua gela e cade come neve soffice sulle vette delle montagne!"
             },
             {
                 id: 4,
-                shortName: "4. Raccolta",
-                tag: "STANZA 4 • RACCOLTA",
-                title: "Il Ritorno al Mare",
-                intro: "La pioggia e la neve sciolta alimentano il torrente che scende dalle montagne e ritorna al mare, chiudendo il cerchio della vita!",
-                task: "Abbina ciascuna delle 4 definizioni alla parola giusta cliccando sui pulsanti (Evaporazione, Condensazione, Precipitazione, Raccolta) per aprire il Portale!",
-                sageHelp: "Ricorda: Evaporazione = il mare si scalda e diventa vapore; Condensazione = si formano le nuvole; Precipitazione = cade pioggia o neve; Raccolta = i fiumi riportano l'acqua al mare.",
+                shortName: "#4 RACCOLTA",
+                badgeTag: "EPISODIO 4 • LA RACCOLTA",
+                badgeBg: "bg-[#10B981]",
+                title: "Il Ritorno al Mare!",
+                story: "La pioggia e la neve sciolta riempiono il torrente che scende a valle e torna nel mare! Collega le 4 parole del ciclo per aprire il Portale Finale!",
+                task: "Tocca il pulsante giusto (Evaporazione, Condensazione, Precipitazione, Raccolta) accanto a ciascuno dei 4 fumetti!",
+                heroTip: "Ricorda: Evaporazione = il mare diventa vapore; Condensazione = nascono le nuvole; Precipitazione = pioggia o neve; Raccolta = i fiumi tornano al mare!",
                 rewardIcon: "🔑",
-                rewardName: "Chiave d'Acqua",
-                rewardTitle: "Hai aperto il Portale della Sorgente!",
-                rewardDesc: "Missione compiuta! Tutte e 4 le chiuse sono aperte e il ciclo dell'acqua scorre di nuovo libero nella valle."
+                rewardName: "Chiave dell'Avventura",
+                rewardTitle: "CHIAVE DELL'AVVENTURA CONQUISTATA!",
+                rewardDesc: "Missione compiuta al 100%! Hai sbloccato tutte e 4 le vignette e riavviato il Ciclo dell'Acqua!"
             }
         ];
 
         // =========================================================================
-        // TEST FINALE BILANCIATO (5 DOMANDE A 4 OPZIONI DI LUNGHEZZA SIMILE)
+        // TEST FINALE BILANCIATO (5 DOMANDE - OPZIONI EQUILIBRATE)
         // =========================================================================
         const QUIZ_QUESTIONS = [
             {
@@ -606,7 +701,7 @@
                     "La neve che cade sulle spiagge"
                 ],
                 correct: 1,
-                feedback: "Esatto! Il calore del Sole scalda l'acqua superficiale del mare e la trasforma in vapore acqueo."
+                feedback: "Esatto! Il calore del Sole scalda l'acqua del mare e la trasforma in vapore acqueo."
             },
             {
                 id: 2,
@@ -618,7 +713,7 @@
                     "Le montagne producono fumo bianco"
                 ],
                 correct: 2,
-                feedback: "Bravissimo! Salendo in quota l'aria è più fredda: il vapore si raffredda e si condensa in minuscole goccioline."
+                feedback: "Bravissimo! Salendo in quota l'aria è fredda: il vapore si condensa in minuscole goccioline."
             },
             {
                 id: 3,
@@ -630,7 +725,7 @@
                     "Quando la temperatura scende sotto 0 °C"
                 ],
                 correct: 3,
-                feedback: "Perfetto! Sotto lo 0 °C (punto di congelamento) le gocce d'acqua gelano e diventano cristalli di neve."
+                feedback: "Perfetto! Sotto lo 0 °C (punto di congelamento) le gocce d'acqua gelano e diventano neve."
             },
             {
                 id: 4,
@@ -642,11 +737,11 @@
                     "Vola subito dentro le nuvole alte"
                 ],
                 correct: 0,
-                feedback: "Ottimo! Durante la fase di Raccolta, i torrenti e i fiumi riportano l'acqua fino al mare, dove il ciclo ricomincia."
+                feedback: "Ottimo! Nella fase di Raccolta, torrenti e fiumi riportano l'acqua fino al mare."
             },
             {
                 id: 5,
-                question: "5. Perché il ciclo dell'acqua è chiamato così?",
+                question: "5. Perché il ciclo dell'acqua si chiama così?",
                 options: [
                     "Perché avviene solo in primavera",
                     "Perché l'acqua cambia forma ma non finisce",
@@ -654,46 +749,36 @@
                     "Perché esiste soltanto sopra i mari"
                 ],
                 correct: 1,
-                feedback: "Straordinario! Si chiama 'ciclo' perché la stessa acqua si trasforma continuamente (liquida, vapore, ghiaccio) senza mai esaurirsi."
+                feedback: "Super! Si chiama 'ciclo' perché l'acqua si trasforma continuamente senza mai esaurirsi."
             }
         ];
 
         // =========================================================================
-        // STATO GLOBALE DELL'APPLICAZIONE
+        // STATO DEL GIOCO
         // =========================================================================
         let state = {
-            currentRoom: 1, // 1..4, 5 = Vittoria
+            currentRoom: 1,
             unlockedRooms: new Set(),
-            seals: [],
+            badges: [],
             dsaMode: false,
             soundOn: true,
             weather: {
-                temp: 20,      // -10 .. +40
-                wind: 15,      // 0 .. 80
-                cloudDensity: 0.35, // 0.15 .. 1.0 (aumenta con l'evaporazione)
-                snowCover: 0.25,    // 0.05 .. 1.0 (aumenta quando nevica)
-                riverLevel: 0.5     // 0.2 .. 1.0 (aumenta con pioggia/scioglimento)
+                temp: 20,
+                wind: 15,
+                cloudDensity: 0.35,
+                snowCover: 0.22,
+                riverLevel: 0.5
             },
-            // Stanza 1
-            room1ObservedHeat: false,
-            room1SelectedAnswer: null,
-            // Stanza 2: 3 tappe da ordinare (correctOrder: 1, 2, 3)
+            room1HeatReached: false,
+            room1Answer: null,
             room2Steps: [
                 { id: "s2", correctOrder: 2, emoji: "☁️", text: "In alto l'aria fredda trasforma il vapore in nuvole." },
                 { id: "s3", correctOrder: 3, emoji: "💨", text: "Il vento spinge le nuvole verso le montagne." },
                 { id: "s1", correctOrder: 1, emoji: "⬆️", text: "Il vapore caldo sale dal mare verso il cielo." }
             ],
-            // Stanza 3
-            room3Choice1: null,
-            room3Choice2: null,
-            // Stanza 4
-            room4Matches: {
-                d1: "", // Evaporazione
-                d2: "", // Condensazione
-                d3: "", // Precipitazione
-                d4: ""  // Raccolta
-            },
-            // Test Finale
+            room3Q1: null,
+            room3Q2: null,
+            room4Matches: { d1: "", d2: "", d3: "", d4: "" },
             quiz: {
                 index: 0,
                 answers: {},
@@ -704,11 +789,11 @@
         };
 
         // =========================================================================
-        // MOTORE AUDIO SINTETIZZATO (WEB AUDIO API)
+        // EFFETTI SONORI SINTETIZZATI (WEB AUDIO API)
         // =========================================================================
         let audioCtx = null;
 
-        function playSound(type) {
+        function playComicSound(type) {
             if (!state.soundOn) return;
             try {
                 if (!audioCtx) {
@@ -719,42 +804,42 @@
                 if (audioCtx.state === "suspended") audioCtx.resume();
                 const now = audioCtx.currentTime;
 
-                if (type === "tap") {
+                if (type === "pop") {
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
                     osc.type = "sine";
-                    osc.frequency.setValueAtTime(480, now);
-                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.08);
-                    gain.gain.setValueAtTime(0.08, now);
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+                    gain.gain.setValueAtTime(0.09, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
                     osc.start(now);
                     osc.stop(now + 0.1);
-                } else if (type === "error") {
+                } else if (type === "boing") {
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(210, now);
-                    osc.frequency.linearRampToValueAtTime(160, now + 0.22);
-                    gain.gain.setValueAtTime(0.11, now);
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(145, now + 0.22);
+                    gain.gain.setValueAtTime(0.08, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
                     osc.start(now);
                     osc.stop(now + 0.25);
-                } else if (type === "win") {
+                } else if (type === "fanfare") {
                     [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
                         const osc = audioCtx.createOscillator();
                         const gain = audioCtx.createGain();
-                        osc.type = "triangle";
-                        osc.frequency.setValueAtTime(freq, now + i * 0.1);
-                        gain.gain.setValueAtTime(0.12, now + i * 0.1);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.36);
+                        osc.type = "square";
+                        osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                        gain.gain.setValueAtTime(0.07, now + i * 0.09);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.32);
                         osc.connect(gain);
                         gain.connect(audioCtx.destination);
-                        osc.start(now + i * 0.1);
-                        osc.stop(now + i * 0.1 + 0.38);
+                        osc.start(now + i * 0.09);
+                        osc.stop(now + i * 0.09 + 0.34);
                     });
                 }
             } catch (e) {}
@@ -769,22 +854,22 @@
             const ctx = canvas.getContext("2d");
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
-            const colors = ["#2B7A9B", "#4A6B46", "#E8A838", "#38BDF8", "#10B981"];
-            const pieces = Array.from({ length: 75 }, () => ({
+            const palette = ["#FACC15", "#2563EB", "#06B6D4", "#10B981", "#EF4444"];
+            const parts = Array.from({ length: 85 }, () => ({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height * -0.4 - 10,
-                w: Math.random() * 9 + 6,
+                w: Math.random() * 10 + 6,
                 h: Math.random() * 6 + 4,
-                c: colors[Math.floor(Math.random() * colors.length)],
-                vx: (Math.random() - 0.5) * 4,
-                vy: Math.random() * 3.5 + 2.5,
+                c: palette[Math.floor(Math.random() * palette.length)],
+                vx: (Math.random() - 0.5) * 4.5,
+                vy: Math.random() * 3.8 + 2.5,
                 r: Math.random() * 360,
-                vr: (Math.random() - 0.5) * 7
+                vr: (Math.random() - 0.5) * 8
             }));
             const t0 = performance.now();
             function frame(now) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                pieces.forEach(p => {
+                parts.forEach(p => {
                     p.x += p.vx;
                     p.y += p.vy;
                     p.r += p.vr;
@@ -792,7 +877,10 @@
                     ctx.translate(p.x, p.y);
                     ctx.rotate((p.r * Math.PI) / 180);
                     ctx.fillStyle = p.c;
+                    ctx.strokeStyle = "#111827";
+                    ctx.lineWidth = 1.2;
                     ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
                     ctx.restore();
                 });
                 if (now - t0 < ms) requestAnimationFrame(frame);
@@ -802,148 +890,174 @@
         }
 
         // =========================================================================
-        // SIMULATORE INTERATTIVO DEL CICLO DELL'ACQUA (CANVAS 60 FPS)
+        // SIMULATORE METEO CARTOON 60FPS (CEL-SHADED + CONTORNI NERI + ONOMATOPEE)
         // =========================================================================
-        const simEntities = {
-            vaporParticles: [],
-            precipParticles: [],
+        const cartoonSim = {
+            vapor: [],
+            precip: [],
             clouds: [
-                { x: 160, y: 78, scale: 1.05, speedFactor: 1.0 },
-                { x: 340, y: 62, scale: 1.25, speedFactor: 0.85 },
-                { x: 510, y: 84, scale: 0.95, speedFactor: 1.15 }
+                { x: 140, y: 78, scale: 1.0, speed: 1.0 },
+                { x: 330, y: 58, scale: 1.25, speed: 0.85 },
+                { x: 510, y: 82, scale: 0.95, speed: 1.15 }
             ],
-            waveOffset: 0,
-            riverOffset: 0
+            wavePhase: 0,
+            riverDash: 0,
+            sunSpin: 0
         };
 
-        function initSimulationParticles() {
-            simEntities.vaporParticles = Array.from({ length: 38 }, () => ({
-                x: 40 + Math.random() * 330,
-                y: 260 + Math.random() * 70,
-                speedY: 0.6 + Math.random() * 0.9,
+        function initCartoonParticles() {
+            cartoonSim.vapor = Array.from({ length: 36 }, () => ({
+                x: 35 + Math.random() * 280,
+                y: 268 + Math.random() * 60,
+                vy: 0.7 + Math.random() * 0.9,
                 phase: Math.random() * Math.PI * 2,
-                size: 3 + Math.random() * 3
+                r: 4 + Math.random() * 3.5
             }));
 
-            simEntities.precipParticles = Array.from({ length: 95 }, () => ({
-                x: 280 + Math.random() * 340,
-                y: 90 + Math.random() * 210,
-                speedY: 2.5 + Math.random() * 2.5,
-                drift: (Math.random() - 0.5) * 1.2,
-                size: 2.5 + Math.random() * 2.5
+            cartoonSim.precip = Array.from({ length: 95 }, () => ({
+                x: 300 + Math.random() * 320,
+                y: 90 + Math.random() * 195,
+                vy: 2.8 + Math.random() * 2.4,
+                size: 4 + Math.random() * 2.5,
+                rot: Math.random() * Math.PI
             }));
         }
 
         window.onWeatherChange = function() {
-            const tempEl = document.getElementById("tempSlider");
-            const windEl = document.getElementById("windSlider");
-            if (!tempEl || !windEl) return;
+            const tEl = document.getElementById("tempSlider");
+            const wEl = document.getElementById("windSlider");
+            if (!tEl || !wEl) return;
 
-            state.weather.temp = parseInt(tempEl.value, 10);
-            state.weather.wind = parseInt(windEl.value, 10);
+            state.weather.temp = parseInt(tEl.value, 10);
+            state.weather.wind = parseInt(wEl.value, 10);
 
-            updateWeatherIndicators();
+            updateCartoonHUD();
 
-            // Se l'alunno è nella Stanza 1 e raggiunge +35 °C, aggiorna subito la stanza
-            if (state.currentRoom === 1 && state.weather.temp >= 35 && !state.room1ObservedHeat) {
-                state.room1ObservedHeat = true;
-                playSound("win");
+            if (state.currentRoom === 1 && state.weather.temp >= 35 && !state.room1HeatReached) {
+                state.room1HeatReached = true;
+                playComicSound("fanfare");
                 renderRoom(true);
-            }
-            // Se l'alunno è nella Stanza 2 e porta il vento > 50 km/h, aggiorna il feedback visivo
-            if (state.currentRoom === 2) {
-                renderRoom(true);
-            }
-            // Se l'alunno è nella Stanza 3 e porta temp < 0 e vento >= 30, aggiorna il feedback visivo
-            if (state.currentRoom === 3) {
+            } else if (state.currentRoom === 2 || state.currentRoom === 3) {
                 renderRoom(true);
             }
         };
 
-        function updateWeatherIndicators() {
+        function updateCartoonHUD() {
             const t = state.weather.temp;
             const w = state.weather.wind;
 
-            // Etichetta Temperatura
-            const tempLabel = document.getElementById("tempValueLabel");
-            tempLabel.textContent = (t > 0 ? `+${t}` : `${t}`) + " °C";
+            // Valore temperatura + badge
+            const tLabel = document.getElementById("tempValueLabel");
+            const tTag = document.getElementById("tempStateTag");
+            tLabel.textContent = (t > 0 ? `+${t}` : `${t}`) + " °C";
+
             if (t < 0) {
-                tempLabel.className = "px-2.5 py-0.5 rounded-lg bg-sky-200 border border-sky-600 font-extrabold text-base sm:text-lg text-sky-950";
-            } else if (t >= 30) {
-                tempLabel.className = "px-2.5 py-0.5 rounded-lg bg-rose-100 border border-rose-500 font-extrabold text-base sm:text-lg text-rose-900";
+                tTag.textContent = "GELIDO!";
+                tTag.className = "px-2 py-0.5 rounded-md bg-[#06B6D4] border-2 border-[#111827] text-[10px] font-black text-white";
+            } else if (t >= 35) {
+                tTag.textContent = "CALDO ROVENTE!";
+                tTag.className = "px-2 py-0.5 rounded-md bg-[#EF4444] border-2 border-[#111827] text-[10px] font-black text-white";
+            } else if (t >= 25) {
+                tTag.textContent = "CALDO";
+                tTag.className = "px-2 py-0.5 rounded-md bg-[#F97316] border-2 border-[#111827] text-[10px] font-black text-white";
             } else {
-                tempLabel.className = "px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-500 font-extrabold text-base sm:text-lg text-amber-950";
+                tTag.textContent = "MITE";
+                tTag.className = "px-2 py-0.5 rounded-md bg-[#FACC15] border-2 border-[#111827] text-[10px] font-black text-[#111827]";
             }
 
-            // Etichetta Vento
+            // Valore vento + badge
             document.getElementById("windValueLabel").textContent = `${w} km/h`;
+            const wTag = document.getElementById("windStateTag");
+            if (w >= 50) {
+                wTag.textContent = "VENTO FORTE!";
+                wTag.className = "px-2 py-0.5 rounded-md bg-[#2563EB] border-2 border-[#111827] text-[10px] font-black text-white";
+            } else if (w >= 20) {
+                wTag.textContent = "BREZZA";
+                wTag.className = "px-2 py-0.5 rounded-md bg-[#38BDF8] border-2 border-[#111827] text-[10px] font-black text-[#111827]";
+            } else {
+                wTag.textContent = "CALMA PIATTA";
+                wTag.className = "px-2 py-0.5 rounded-md bg-[#E0F2FE] border-2 border-[#111827] text-[10px] font-black text-[#111827]";
+            }
 
-            // Calcolo fenomeni
+            // Indicatori e Fumetto dinamico di Capitan Goccia
+            const isPrecip = (state.weather.cloudDensity >= 0.52 && w >= 20) || (t < 0 && w >= 25);
             const evapEl = document.getElementById("indEvap");
             const cloudsEl = document.getElementById("indClouds");
             const precipEl = document.getElementById("indPrecip");
-            const badgeEl = document.getElementById("livePhaseBadge");
-            const badgeIcon = document.getElementById("livePhaseIcon");
-            const badgeText = document.getElementById("livePhaseText");
+            const pillEl = document.getElementById("livePhenomenonPill");
+            const heroTag = document.getElementById("liveWeatherTag");
+            const heroSpeech = document.getElementById("heroSpeechText");
+            const heroBox = document.getElementById("heroAvatarBox");
 
-            // Evaporazione
-            if (t >= 30) {
-                evapEl.textContent = "Molto intensa! ⬆️⬆️";
-                evapEl.className = "font-extrabold text-amber-700";
-            } else if (t >= 15) {
-                evapEl.textContent = "Moderata ⬆️";
-                evapEl.className = "font-extrabold text-[#1B546D]";
-            } else {
-                evapEl.textContent = "Quasi ferma";
-                evapEl.className = "font-extrabold text-slate-500";
-            }
+            evapEl.textContent = t >= 30 ? "FSHHH! Altissima ⬆️" : (t >= 15 ? "Moderata ⬆️" : "Quasi ferma");
+            const pct = Math.round(state.weather.cloudDensity * 100);
+            cloudsEl.textContent = pct >= 70 ? `Cariche (${pct}%)` : `Leggere (${pct}%)`;
 
-            // Nuvole
-            const cloudPct = Math.round(state.weather.cloudDensity * 100);
-            cloudsEl.textContent = cloudPct >= 70 ? `Cariche (${cloudPct}%)` : `Leggere (${cloudPct}%)`;
-
-            // Precipitazioni (attive quando nuvole sono cariche o vento spinge verso i monti)
-            const isPrecipitating = (state.weather.cloudDensity >= 0.52 && w >= 20) || (t < 0 && w >= 25);
-
-            if (isPrecipitating && t < 0) {
-                precipEl.textContent = "Nevicata sotto 0 °C! ❄️";
-                precipEl.className = "font-extrabold text-sky-700";
-                badgeEl.className = "px-3.5 py-1 rounded-full bg-sky-100 border-2 border-sky-600 text-sky-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5";
-                badgeIcon.textContent = "❄️";
-                badgeText.textContent = "Nevicata sotto 0 °C! Le vette si imbiancano";
-            } else if (isPrecipitating && t >= 0) {
-                precipEl.textContent = "Pioggia sui monti! 🌧️";
-                precipEl.className = "font-extrabold text-blue-700";
-                badgeEl.className = "px-3.5 py-1 rounded-full bg-blue-100 border-2 border-blue-600 text-blue-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5";
-                badgeIcon.textContent = "🌧️";
-                badgeText.textContent = "Precipitazione: Pioggia e Raccolta nel fiume";
-            } else if (t >= 30) {
-                precipEl.textContent = "Nessuna (cielo caldo)";
-                precipEl.className = "font-extrabold text-slate-500";
-                badgeEl.className = "px-3.5 py-1 rounded-full bg-amber-100 border-2 border-amber-500 text-amber-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5";
-                badgeIcon.textContent = "☀️";
-                badgeText.textContent = "Evaporazione intensa: il vapore sale dal mare!";
+            let mood = "happy";
+            if (isPrecip && t < 0) {
+                precipEl.textContent = "Neve sotto 0 °C! ❄️";
+                pillEl.textContent = "❄️ BRRR! Nevicata sotto 0 °C sulle vette!";
+                pillEl.className = "px-3 py-1 rounded-xl bg-[#CFFAFE] border-2 border-[#111827] text-[#111827] text-xs sm:text-sm font-black shadow-[2px_2px_0px_#111827]";
+                heroTag.textContent = "❄️ ALLARME NEVE!";
+                heroSpeech.textContent = "BRRR! Sotto lo 0 °C la pioggia gela e diventa soffice neve che imbianca le montagne!";
+                mood = "cold";
+            } else if (isPrecip && t >= 0) {
+                precipEl.textContent = "Pioggia! 🌧️";
+                pillEl.textContent = "🌧️ PLIP PLOP! Pioggia sui monti e torrente pieno!";
+                pillEl.className = "px-3 py-1 rounded-xl bg-[#DBEAFE] border-2 border-[#111827] text-[#111827] text-xs sm:text-sm font-black shadow-[2px_2px_0px_#111827]";
+                heroTag.textContent = "🌧️ PIOGGIA E RACCOLTA!";
+                heroSpeech.textContent = "PLIP PLOP! Le nuvole scaricano pioggia sulle montagne e il torrente riporta l'acqua al mare!";
+                mood = "excited";
+            } else if (t >= 35) {
+                precipEl.textContent = "Nessuna";
+                pillEl.textContent = "☀️ FSHHH! Evaporazione al massimo!";
+                pillEl.className = "px-3 py-1 rounded-xl bg-[#FEF08A] border-2 border-[#111827] text-[#111827] text-xs sm:text-sm font-black shadow-[2px_2px_0px_#111827]";
+                heroTag.textContent = "🔥 CALDO SUPER!";
+                heroSpeech.textContent = "FSHHH! Guarda quante bolle di vapore salgono dal mare grazie al calore del Sole!";
+                mood = "excited";
             } else if (w >= 50) {
-                precipEl.textContent = "Nuvole in movimento";
-                precipEl.className = "font-extrabold text-teal-700";
-                badgeEl.className = "px-3.5 py-1 rounded-full bg-teal-100 border-2 border-teal-600 text-teal-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5";
-                badgeIcon.textContent = "💨";
-                badgeText.textContent = "Condensazione: il vento spinge le nuvole!";
+                precipEl.textContent = "Nuvole in corsa";
+                pillEl.textContent = "💨 WHOOSH! Il vento spinge le nuvole!";
+                pillEl.className = "px-3 py-1 rounded-xl bg-[#E0F2FE] border-2 border-[#111827] text-[#111827] text-xs sm:text-sm font-black shadow-[2px_2px_0px_#111827]";
+                heroTag.textContent = "💨 TURBO VENTO!";
+                heroSpeech.textContent = "WHOOSH! Il vento soffia forte e trasporta le nuvole verso le cime delle montagne!";
+                mood = "excited";
             } else {
                 precipEl.textContent = "Nessuna";
-                precipEl.className = "font-extrabold text-slate-500";
-                badgeEl.className = "px-3.5 py-1 rounded-full bg-[#EAE0C8] border-2 border-[#6E4F35] text-[#231F1C] text-xs sm:text-sm font-extrabold flex items-center gap-1.5";
-                badgeIcon.textContent = "🌤️";
-                badgeText.textContent = "Clima tranquillo • Prova gli slider!";
+                pillEl.textContent = "🌤️ Mare calmo • Cielo sereno";
+                pillEl.className = "px-3 py-1 rounded-xl bg-[#E0F2FE] border-2 border-[#111827] text-[#111827] text-xs sm:text-sm font-black shadow-[2px_2px_0px_#111827]";
+                heroTag.textContent = "🦸‍♂️ PRONTO ALL'AVVENTURA!";
+                const curRoom = ROOMS[Math.min(3, Math.max(0, state.currentRoom - 1))];
+                heroSpeech.textContent = state.currentRoom === 5
+                    ? "EVVIVA! Hai completato tutti gli episodi! Ora fai il Test Finale e stampa il tuo Diploma a Fumetti!"
+                    : `${curRoom.badgeTag}: ${curRoom.task}`;
+                mood = "happy";
+            }
+
+            if (heroBox) {
+                heroBox.innerHTML = getCapitanGocciaSVG(mood);
             }
         }
 
-        function drawWaterCycleFrame() {
-            const canvas = document.getElementById("waterCycleCanvas");
+        function drawComicOnomatopoeia(ctx, text, x, y, fillCol, angleDeg) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate((angleDeg * Math.PI) / 180);
+            ctx.font = "900 22px Bangers, Fredoka, sans-serif";
+            ctx.lineJoin = "round";
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#111827";
+            ctx.strokeText(text, 0, 0);
+            ctx.fillStyle = fillCol;
+            ctx.fillText(text, 0, 0);
+            ctx.restore();
+        }
+
+        function drawCartoonCanvas() {
+            const canvas = document.getElementById("cartoonWeatherCanvas");
             if (!canvas) return;
             const ctx = canvas.getContext("2d");
 
-            // Adatta risoluzione interna al contenitore mantenendo proporzioni 640x360
             const W = 640;
             const H = 360;
             if (canvas.width !== W || canvas.height !== H) {
@@ -954,242 +1068,388 @@
             const t = state.weather.temp;
             const w = state.weather.wind;
 
-            // Aggiorna densità nuvole in base alla temperatura (caldo = più evaporazione)
-            const targetDensity = t >= 30 ? 0.92 : (t >= 18 ? 0.55 : (t < 0 ? 0.72 : 0.35));
-            state.weather.cloudDensity += (targetDensity - state.weather.cloudDensity) * 0.015;
+            const targetDensity = t >= 30 ? 0.92 : (t >= 18 ? 0.55 : (t < 0 ? 0.78 : 0.35));
+            state.weather.cloudDensity += (targetDensity - state.weather.cloudDensity) * 0.02;
 
-            const isPrecipitating = (state.weather.cloudDensity >= 0.52 && w >= 20) || (t < 0 && w >= 25);
-            const isSnowing = isPrecipitating && t < 0;
+            const isPrecip = (state.weather.cloudDensity >= 0.52 && w >= 20) || (t < 0 && w >= 25);
+            const isSnowing = isPrecip && t < 0;
 
-            // Aggiorna innevamento montagne
-            const targetSnow = isSnowing ? 1.0 : (t < 0 ? Math.max(state.weather.snowCover, 0.65) : (t > 24 ? 0.08 : 0.25));
-            state.weather.snowCover += (targetSnow - state.weather.snowCover) * 0.01;
+            const targetSnow = isSnowing ? 1.0 : (t < 0 ? Math.max(state.weather.snowCover, 0.72) : (t <= 4 ? 0.45 : (t > 24 ? 0.06 : 0.22)));
+            state.weather.snowCover += (targetSnow - state.weather.snowCover) * 0.015;
 
-            // Aggiorna portata fiume
-            const targetRiver = isPrecipitating && t >= 0 ? 1.0 : (t > 15 && state.weather.snowCover > 0.3 ? 0.85 : 0.45);
-            state.weather.riverLevel += (targetRiver - state.weather.riverLevel) * 0.015;
+            const targetRiver = isPrecip && t >= 0 ? 1.0 : (t > 15 && state.weather.snowCover > 0.3 ? 0.85 : 0.45);
+            state.weather.riverLevel += (targetRiver - state.weather.riverLevel) * 0.02;
 
-            // 1. SFONDO CIELO (cambia tonalità con caldo/freddo)
-            const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.78);
+            // -----------------------------------------------------------------
+            // 1. CIELO CEL-SHADED A FASCE NETTE STILE ALBO A FUMETTI
+            // -----------------------------------------------------------------
             if (t < 0) {
-                skyGrad.addColorStop(0, "#5B8FB9");
-                skyGrad.addColorStop(1, "#D8EEF8");
+                ctx.fillStyle = "#38BDF8";
+                ctx.fillRect(0, 0, W, 150);
+                ctx.fillStyle = "#BAE6FD";
+                ctx.fillRect(0, 150, W, 160);
+            } else if (isPrecip && t >= 0) {
+                ctx.fillStyle = "#475569";
+                ctx.fillRect(0, 0, W, 150);
+                ctx.fillStyle = "#94A3B8";
+                ctx.fillRect(0, 150, W, 160);
             } else if (t >= 30) {
-                skyGrad.addColorStop(0, "#2E8BC0");
-                skyGrad.addColorStop(1, "#FCEABB");
+                ctx.fillStyle = "#38BDF8";
+                ctx.fillRect(0, 0, W, 140);
+                ctx.fillStyle = "#FEF08A";
+                ctx.fillRect(0, 140, W, 170);
             } else {
-                skyGrad.addColorStop(0, "#3A98B9");
-                skyGrad.addColorStop(1, "#E8F6EF");
+                ctx.fillStyle = "#38BDF8";
+                ctx.fillRect(0, 0, W, 160);
+                ctx.fillStyle = "#E0F2FE";
+                ctx.fillRect(0, 160, W, 150);
             }
-            ctx.fillStyle = skyGrad;
-            ctx.fillRect(0, 0, W, H);
 
-            // 2. SOLE LUMINOSO (cresce e brilla di più col caldo)
-            const sunIntensity = Math.max(0.25, Math.min(1, (t + 10) / 50));
-            const sunRadius = 24 + sunIntensity * 14;
+            // -----------------------------------------------------------------
+            // 2. SOLE CARTOON SORRIDENTE CON RAGGI TRIANGOLARI E CONTORNO NERO
+            // -----------------------------------------------------------------
+            const sunScale = 0.8 + Math.max(0, (t + 10) / 50) * 0.45;
+            cartoonSim.sunSpin += 0.008;
+
             ctx.save();
             ctx.translate(78, 66);
-            // Alone solare
-            const sunGlow = ctx.createRadialGradient(0, 0, sunRadius * 0.4, 0, 0, sunRadius * 2.4);
-            sunGlow.addColorStop(0, `rgba(255, 224, 102, ${0.75 * sunIntensity})`);
-            sunGlow.addColorStop(1, "rgba(255, 224, 102, 0)");
-            ctx.fillStyle = sunGlow;
-            ctx.beginPath();
-            ctx.arc(0, 0, sunRadius * 2.4, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.scale(sunScale, sunScale);
 
-            // Disco solare
-            ctx.fillStyle = t >= 30 ? "#F59E0B" : "#FACC15";
-            ctx.beginPath();
-            ctx.arc(0, 0, sunRadius, 0, Math.PI * 2);
-            ctx.fill();
+            // Raggi triangolari stile fumetto
+            ctx.save();
+            ctx.rotate(cartoonSim.sunSpin);
+            ctx.fillStyle = "#FACC15";
+            ctx.strokeStyle = "#111827";
+            ctx.lineWidth = 2.5;
+            for (let i = 0; i < 10; i++) {
+                ctx.rotate((Math.PI * 2) / 10);
+                ctx.beginPath();
+                ctx.moveTo(32, -5);
+                ctx.lineTo(48, 0);
+                ctx.lineTo(32, 5);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            }
             ctx.restore();
 
-            // 3. MONTAGNE SULLO SFONDO (DESTRA)
-            // Monte 1 (più alto)
-            ctx.fillStyle = "#5B7553";
+            // Disco solare cartoon
+            ctx.fillStyle = "#FACC15";
+            ctx.strokeStyle = "#111827";
+            ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.moveTo(350, 290);
-            ctx.lineTo(485, 110);
-            ctx.lineTo(620, 290);
+            ctx.arc(0, 0, 27, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Faccina sorridente del Sole
+            ctx.fillStyle = "#111827";
+            ctx.beginPath();
+            ctx.arc(-8, -4, 3, 0, Math.PI * 2);
+            ctx.arc(8, -4, 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, 3, 9, 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.restore();
+
+            // -----------------------------------------------------------------
+            // 3. MONTAGNE GEOMETRICHE CEL-SHADED CON CONTORNI NERI NETTI
+            // -----------------------------------------------------------------
+            ctx.lineJoin = "round";
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "#111827";
+
+            // Monte 1 (sinistra-centro)
+            ctx.fillStyle = "#64748B";
+            ctx.beginPath();
+            ctx.moveTo(340, 292);
+            ctx.lineTo(480, 106);
+            ctx.lineTo(480, 292);
             ctx.closePath();
             ctx.fill();
 
-            // Monte 2 (laterale destro)
-            ctx.fillStyle = "#4A6B46";
+            ctx.fillStyle = "#475569";
             ctx.beginPath();
-            ctx.moveTo(455, 295);
-            ctx.lineTo(575, 138);
+            ctx.moveTo(480, 106);
+            ctx.lineTo(620, 292);
+            ctx.lineTo(480, 292);
+            ctx.closePath();
+            ctx.fill();
+
+            // Contorno nero Monte 1
+            ctx.beginPath();
+            ctx.moveTo(340, 292);
+            ctx.lineTo(480, 106);
+            ctx.lineTo(620, 292);
+            ctx.stroke();
+
+            // Monte 2 (destra)
+            ctx.fillStyle = "#64748B";
+            ctx.beginPath();
+            ctx.moveTo(470, 295);
+            ctx.lineTo(578, 134);
+            ctx.lineTo(578, 295);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = "#334155";
+            ctx.beginPath();
+            ctx.moveTo(578, 134);
             ctx.lineTo(660, 295);
+            ctx.lineTo(578, 295);
             ctx.closePath();
             ctx.fill();
 
-            // Vette innevate dinamiche (si espandono sotto 0°C!)
+            ctx.beginPath();
+            ctx.moveTo(470, 295);
+            ctx.lineTo(578, 134);
+            ctx.lineTo(660, 295);
+            ctx.stroke();
+
+            // Neve cel-shaded con bordi neri cartoon
             const snowAmt = state.weather.snowCover;
             if (snowAmt > 0.05) {
-                ctx.fillStyle = "#FFFFFF";
-                // Neve Monte 1
-                const h1 = 42 + snowAmt * 55;
+                const h1 = 38 + snowAmt * 56;
                 const w1 = h1 * 0.75;
+                ctx.fillStyle = "#FFFFFF";
                 ctx.beginPath();
-                ctx.moveTo(485, 110);
-                ctx.lineTo(485 - w1, 110 + h1);
-                ctx.lineTo(485 - w1 * 0.35, 110 + h1 * 0.82);
-                ctx.lineTo(485, 110 + h1 * 0.96);
-                ctx.lineTo(485 + w1 * 0.35, 110 + h1 * 0.8);
-                ctx.lineTo(485 + w1, 110 + h1);
+                ctx.moveTo(480, 106);
+                ctx.lineTo(480 - w1, 106 + h1);
+                ctx.lineTo(480 - w1 * 0.3, 106 + h1 * 0.8);
+                ctx.lineTo(480, 106 + h1 * 0.95);
+                ctx.lineTo(480 + w1 * 0.35, 106 + h1 * 0.8);
+                ctx.lineTo(480 + w1, 106 + h1);
                 ctx.closePath();
                 ctx.fill();
+                ctx.stroke();
 
-                // Neve Monte 2
-                const h2 = 34 + snowAmt * 46;
-                const w2 = h2 * 0.76;
+                const h2 = 32 + snowAmt * 46;
+                const w2 = h2 * 0.75;
+                ctx.fillStyle = "#E0F2FE";
                 ctx.beginPath();
-                ctx.moveTo(575, 138);
-                ctx.lineTo(575 - w2, 138 + h2);
-                ctx.lineTo(575, 138 + h2 * 0.86);
-                ctx.lineTo(575 + w2, 138 + h2);
+                ctx.moveTo(578, 134);
+                ctx.lineTo(578 - w2, 134 + h2);
+                ctx.lineTo(578, 134 + h2 * 0.85);
+                ctx.lineTo(578 + w2, 134 + h2);
                 ctx.closePath();
                 ctx.fill();
+                ctx.stroke();
             }
 
-            // 4. COLLINA VERDE E SPIAGGIA
-            ctx.fillStyle = "#6B8E55";
+            // -----------------------------------------------------------------
+            // 4. COLLINA VERDE BRILLANTE E ABETI CARTOON
+            // -----------------------------------------------------------------
+            ctx.fillStyle = t < 0 ? "#14B8A6" : "#10B981";
             ctx.beginPath();
-            ctx.moveTo(275, 360);
-            ctx.quadraticCurveTo(360, 250, 640, 255);
+            ctx.moveTo(270, 360);
+            ctx.quadraticCurveTo(360, 248, 640, 252);
             ctx.lineTo(640, 360);
             ctx.closePath();
             ctx.fill();
-
-            // 5. TORRENTE / FIUME CHE SCENDE DAI MONTI AL MARE (RACCOLTA)
-            simEntities.riverOffset = (simEntities.riverOffset + 0.8) % 24;
-            const riverWidth = 8 + state.weather.riverLevel * 12;
-            ctx.strokeStyle = "#38BDF8";
-            ctx.lineWidth = riverWidth;
-            ctx.lineCap = "round";
-            ctx.beginPath();
-            ctx.moveTo(495, 225);
-            ctx.quadraticCurveTo(430, 265, 385, 285);
-            ctx.quadraticCurveTo(335, 305, 285, 315);
             ctx.stroke();
 
-            // Riflessi d'acqua che scorrono nel fiume
-            ctx.strokeStyle = "#E0F2FE";
-            ctx.lineWidth = 2.5;
-            ctx.setLineDash([10, 14]);
-            ctx.lineDashOffset = -simEntities.riverOffset;
+            // Abeti stilizzati con bordo nero
+            [
+                { x: 386, y: 264, s: 1 },
+                { x: 412, y: 258, s: 1.15 },
+                { x: 552, y: 254, s: 1 },
+                { x: 602, y: 260, s: 1.1 }
+            ].forEach(tr => {
+                ctx.fillStyle = "#047857";
+                ctx.beginPath();
+                ctx.moveTo(tr.x, tr.y - 22 * tr.s);
+                ctx.lineTo(tr.x - 9 * tr.s, tr.y);
+                ctx.lineTo(tr.x + 9 * tr.s, tr.y);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            // -----------------------------------------------------------------
+            // 5. TORRENTE CARTOON CON CONTORNO NERO (RACCOLTA)
+            // -----------------------------------------------------------------
+            cartoonSim.riverDash = (cartoonSim.riverDash + 1.1) % 24;
+            const rw = 10 + state.weather.riverLevel * 12;
+
+            ctx.lineCap = "round";
+            ctx.strokeStyle = "#111827";
+            ctx.lineWidth = rw + 6;
             ctx.beginPath();
-            ctx.moveTo(495, 225);
-            ctx.quadraticCurveTo(430, 265, 385, 285);
-            ctx.quadraticCurveTo(335, 305, 285, 315);
+            ctx.moveTo(492, 222);
+            ctx.quadraticCurveTo(432, 264, 385, 284);
+            ctx.quadraticCurveTo(335, 304, 285, 315);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#06B6D4";
+            ctx.lineWidth = rw;
+            ctx.beginPath();
+            ctx.moveTo(492, 222);
+            ctx.quadraticCurveTo(432, 264, 385, 284);
+            ctx.quadraticCurveTo(335, 304, 285, 315);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 3;
+            ctx.setLineDash([10, 14]);
+            ctx.lineDashOffset = -cartoonSim.riverDash;
+            ctx.beginPath();
+            ctx.moveTo(492, 222);
+            ctx.quadraticCurveTo(432, 264, 385, 284);
+            ctx.quadraticCurveTo(335, 304, 285, 315);
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // 6. MARE A SINISTRA CON ONDE ANIMATE
-            simEntities.waveOffset += 0.04 + (w / 80) * 0.05;
-            const seaGrad = ctx.createLinearGradient(0, 282, 0, H);
-            seaGrad.addColorStop(0, "#1D7096");
-            seaGrad.addColorStop(1, "#124863");
-            ctx.fillStyle = seaGrad;
+            // -----------------------------------------------------------------
+            // 6. MARE BLU ELETTRICO CON CRESTA BIANCA E CONTORNO NERO
+            // -----------------------------------------------------------------
+            cartoonSim.wavePhase += 0.05 + (w / 80) * 0.06;
+            ctx.fillStyle = "#2563EB";
+            ctx.strokeStyle = "#111827";
+            ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.moveTo(0, 288);
-            for (let x = 0; x <= 345; x += 15) {
-                const yWave = 288 + Math.sin(x * 0.04 + simEntities.waveOffset) * (2.5 + (w / 80) * 3.5);
-                ctx.lineTo(x, yWave);
+            ctx.moveTo(0, 286);
+            for (let x = 0; x <= 345; x += 14) {
+                const yw = 286 + Math.sin(x * 0.05 + cartoonSim.wavePhase) * (3 + (w / 80) * 4);
+                ctx.lineTo(x, yw);
             }
             ctx.lineTo(345, H);
             ctx.lineTo(0, H);
             ctx.closePath();
             ctx.fill();
+            ctx.stroke();
 
-            // 7. PARTICELLE DI VAPORE CHE SALGONO DAL MARE (EVAPORAZIONE)
-            const evapRate = Math.max(0.05, (t + 5) / 45); // 0..1
-            const activeVaporCount = Math.floor(simEntities.vaporParticles.length * evapRate);
-            for (let i = 0; i < activeVaporCount; i++) {
-                const p = simEntities.vaporParticles[i];
-                p.y -= p.speedY * (0.5 + evapRate * 1.4);
-                p.phase += 0.05;
-                const drawX = p.x + Math.sin(p.phase) * 6 + (w / 80) * 18;
+            // -----------------------------------------------------------------
+            // 7. BOLLE DI VAPORE CARTOON CON CONTORNO NERO (EVAPORAZIONE)
+            // -----------------------------------------------------------------
+            const evapRate = Math.max(0.06, (t + 5) / 45);
+            const count = Math.floor(cartoonSim.vapor.length * evapRate);
+            for (let i = 0; i < count; i++) {
+                const p = cartoonSim.vapor[i];
+                p.y -= p.vy * (0.6 + evapRate * 1.5);
+                p.phase += 0.06;
+                const dx = p.x + Math.sin(p.phase) * 7 + (w / 80) * 20;
                 if (p.y < 105) {
-                    p.y = 282 + Math.random() * 20;
+                    p.y = 280 + Math.random() * 18;
                     p.x = 35 + Math.random() * 270;
                 }
-                const alpha = Math.min(0.85, Math.max(0.15, (p.y - 105) / 160));
-                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.fillStyle = "#FFFFFF";
+                ctx.strokeStyle = "#111827";
+                ctx.lineWidth = 1.8;
                 ctx.beginPath();
-                ctx.arc(drawX, p.y, p.size, 0, Math.PI * 2);
+                ctx.arc(dx, p.y, p.r, 0, Math.PI * 2);
                 ctx.fill();
+                ctx.stroke();
             }
 
-            // 8. NUVOLE CHE SI SPOSTANO COL VENTO E SI SCURISCONO (CONDENSAZIONE)
-            const windSpeedPx = (w / 80) * 1.65;
-            const cloudDarkness = Math.round(255 - state.weather.cloudDensity * 85); // 255 bianco -> 170 grigio carico
-            const cloudColor = `rgb(${cloudDarkness}, ${cloudDarkness + 4}, ${Math.min(255, cloudDarkness + 12)})`;
+            // -----------------------------------------------------------------
+            // 8. NUVOLE PUFFOSE CON CONTORNO NERO SPESSO
+            // -----------------------------------------------------------------
+            const cloudVel = (w / 80) * 1.8;
+            cartoonSim.clouds.forEach(c => {
+                c.x += cloudVel * c.speed;
+                if (c.x > W + 75) c.x = -75;
+                const s = c.scale * (0.8 + state.weather.cloudDensity * 0.45);
 
-            simEntities.clouds.forEach(c => {
-                c.x += windSpeedPx * c.speedFactor;
-                if (c.x > W + 70) c.x = -70;
-
-                const s = c.scale * (0.75 + state.weather.cloudDensity * 0.45);
-                ctx.fillStyle = cloudColor;
+                ctx.fillStyle = isPrecip ? "#CBD5E1" : "#FFFFFF";
+                ctx.strokeStyle = "#111827";
+                ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.arc(c.x, c.y, 22 * s, 0, Math.PI * 2);
-                ctx.arc(c.x + 20 * s, c.y - 8 * s, 26 * s, 0, Math.PI * 2);
-                ctx.arc(c.x + 44 * s, c.y, 20 * s, 0, Math.PI * 2);
-                ctx.arc(c.x + 22 * s, c.y + 6 * s, 20 * s, 0, Math.PI * 2);
+                ctx.arc(c.x, c.y, 20 * s, Math.PI * 0.5, Math.PI * 1.5);
+                ctx.arc(c.x + 20 * s, c.y - 10 * s, 25 * s, Math.PI * 1.05, Math.PI * 1.95);
+                ctx.arc(c.x + 42 * s, c.y, 19 * s, Math.PI * 1.5, Math.PI * 0.5);
+                ctx.closePath();
                 ctx.fill();
+                ctx.stroke();
             });
 
-            // 9. PRECIPITAZIONI: PIOGGIA (SOPRA 0°C) O NEVE (SOTTO 0°C)
-            if (isPrecipitating) {
-                simEntities.precipParticles.forEach(pt => {
+            // -----------------------------------------------------------------
+            // 9. GOCCE DI PIOGGIA O FIOCCHI STELLATI + ONOMATOPEE DINAMICHE
+            // -----------------------------------------------------------------
+            if (isPrecip) {
+                cartoonSim.precip.forEach(pt => {
                     if (isSnowing) {
-                        // Fiocchi di neve bianchi lenti e ondeggianti
-                        pt.y += pt.speedY * 0.42;
-                        pt.x += Math.sin(pt.y * 0.04) * 0.9 + (w / 80) * 0.7;
+                        pt.y += pt.vy * 0.45;
+                        pt.x += Math.sin(pt.y * 0.04) * 1.1 + (w / 80) * 0.7;
+                        pt.rot += 0.03;
                         if (pt.y > 275) {
                             pt.y = 85 + Math.random() * 20;
-                            pt.x = 330 + Math.random() * 290;
+                            pt.x = 325 + Math.random() * 295;
                         }
-                        if (pt.x > W) pt.x = 330;
-                        ctx.fillStyle = "#FFFFFF";
-                        ctx.beginPath();
-                        ctx.arc(pt.x, pt.y, pt.size + 1, 0, Math.PI * 2);
-                        ctx.fill();
+                        if (pt.x > W) pt.x = 325;
+                        ctx.save();
+                        ctx.translate(pt.x, pt.y);
+                        ctx.rotate(pt.rot);
+                        ctx.strokeStyle = "#111827";
+                        ctx.lineWidth = 3.2;
+                        for (let k = 0; k < 3; k++) {
+                            ctx.rotate(Math.PI / 3);
+                            ctx.beginPath();
+                            ctx.moveTo(-pt.size, 0);
+                            ctx.lineTo(pt.size, 0);
+                            ctx.stroke();
+                        }
+                        ctx.strokeStyle = "#FFFFFF";
+                        ctx.lineWidth = 1.6;
+                        for (let k = 0; k < 3; k++) {
+                            ctx.rotate(Math.PI / 3);
+                            ctx.beginPath();
+                            ctx.moveTo(-pt.size, 0);
+                            ctx.lineTo(pt.size, 0);
+                            ctx.stroke();
+                        }
+                        ctx.restore();
                     } else {
-                        // Gocce di pioggia blu veloci
-                        pt.y += pt.speedY * 1.65;
-                        pt.x += (w / 80) * 1.4;
+                        pt.y += pt.vy * 1.75;
+                        pt.x += (w / 80) * 1.5;
                         if (pt.y > 280) {
                             pt.y = 85 + Math.random() * 20;
-                            pt.x = 330 + Math.random() * 290;
+                            pt.x = 325 + Math.random() * 295;
                         }
-                        if (pt.x > W) pt.x = 330;
-                        ctx.strokeStyle = "#1D4ED8";
-                        ctx.lineWidth = 2;
+                        if (pt.x > W) pt.x = 325;
+                        ctx.strokeStyle = "#111827";
+                        ctx.lineWidth = 3;
                         ctx.beginPath();
                         ctx.moveTo(pt.x, pt.y);
-                        ctx.lineTo(pt.x + (w / 80) * 3, pt.y + 9);
+                        ctx.lineTo(pt.x + (w / 80) * 3.5, pt.y + 11);
+                        ctx.stroke();
+                        ctx.strokeStyle = "#38BDF8";
+                        ctx.lineWidth = 1.5;
                         ctx.stroke();
                     }
                 });
             }
 
-            // Etichette didascaliche discrete sul paesaggio
-            ctx.font = "bold 12px Nunito, sans-serif";
-            ctx.fillStyle = "rgba(255,255,255,0.92)";
-            ctx.fillText("MARE", 24, 342);
-            ctx.fillText("MONTAGNE", 525, 276);
+            // Onomatopee a fumetto dinamiche sul paesaggio
+            if (isSnowing) {
+                drawComicOnomatopoeia(ctx, "BRRR! *CRACK!*", 430, 52, "#67E8F9", -5);
+            } else if (isPrecip) {
+                drawComicOnomatopoeia(ctx, "PLIP! PLOP!", 445, 52, "#38BDF8", -4);
+            } else if (t >= 35) {
+                drawComicOnomatopoeia(ctx, "FSHHH! VAPORE!", 145, 165, "#FACC15", -6);
+            } else if (w >= 50) {
+                drawComicOnomatopoeia(ctx, "WHOOSH!", 255, 42, "#FFFFFF", -3);
+            }
 
-            requestAnimationFrame(drawWaterCycleFrame);
+            // Etichette fumetto sul paesaggio
+            ctx.font = "900 14px Bangers, Fredoka, sans-serif";
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = "#111827";
+            ctx.fillStyle = "#FACC15";
+            ctx.strokeText("🌊 MARE", 18, 344);
+            ctx.fillText("🌊 MARE", 18, 344);
+            ctx.strokeText("⛰️ MONTAGNE", 522, 282);
+            ctx.fillText("⛰️ MONTAGNE", 522, 282);
+
+            requestAnimationFrame(drawCartoonCanvas);
         }
 
         // =========================================================================
-        // RENDERING BARRA SUPERIORE E SIGILLI
+        // RENDERING BARRA EPISODI E ZAINO BADGE
         // =========================================================================
         function renderNavigationBars() {
-            const nav = document.getElementById("roomsNavBar");
+            const nav = document.getElementById("episodesNavBar");
             const maxAllowed = Math.min(5, state.unlockedRooms.size + 1);
 
             nav.innerHTML = ROOMS.map(r => {
@@ -1197,13 +1457,13 @@
                 const isCurrent = state.currentRoom === r.id;
                 const canVisit = r.id <= maxAllowed;
 
-                let cls = "px-2 py-1.5 rounded-xl text-center text-xs font-extrabold border-2 transition flex items-center justify-center gap-1 ";
+                let cls = "px-2 py-1.5 rounded-xl text-center text-xs font-black border-2 border-[#111827] transition flex items-center justify-center gap-1 ";
                 if (isUnlocked) {
-                    cls += "bg-[#4A6B46] text-white border-[#324A2F] cursor-pointer";
+                    cls += "bg-[#10B981] text-[#111827] shadow-[2px_2px_0px_#111827] cursor-pointer";
                 } else if (isCurrent) {
-                    cls += "bg-[#FDE68A] text-[#231F1C] border-[#6E4F35] shadow-2xs cursor-pointer";
+                    cls += "bg-[#FACC15] text-[#111827] shadow-[2px_2px_0px_#111827] cursor-pointer";
                 } else {
-                    cls += "bg-[#FCF9F0]/60 text-[#8A7560] border-dashed border-[#6E4F35]/40 cursor-not-allowed";
+                    cls += "bg-white text-[#64748B] opacity-65 cursor-not-allowed";
                 }
 
                 return `
@@ -1215,12 +1475,12 @@
             }).join("");
 
             const allIcons = ["☀️", "☁️", "❄️", "🔑"];
-            const sealsEl = document.getElementById("sealsBar");
-            sealsEl.innerHTML = allIcons.map((ico, i) => {
-                const earned = state.seals[i];
+            const badgesEl = document.getElementById("badgesBar");
+            badgesEl.innerHTML = allIcons.map((ico, i) => {
+                const earned = state.badges[i];
                 return earned
-                    ? `<span class="w-7 h-7 rounded-lg bg-amber-100 border border-amber-600 flex items-center justify-center text-base animate-pop" title="${earned}">${ico}</span>`
-                    : `<span class="w-7 h-7 rounded-lg bg-[#EAE0C8] border border-dashed border-[#6E4F35]/50 flex items-center justify-center text-xs opacity-45">?</span>`;
+                    ? `<span class="w-7 h-7 rounded-lg bg-[#FACC15] border-2 border-[#111827] flex items-center justify-center text-base animate-comic-pop" title="${earned}">${ico}</span>`
+                    : `<span class="w-7 h-7 rounded-lg bg-white border-2 border-dashed border-[#111827]/40 flex items-center justify-center text-xs font-black text-[#64748B]">?</span>`;
             }).join("");
 
             const prevBtn = document.getElementById("prevRoomBtn");
@@ -1228,65 +1488,64 @@
         }
 
         // =========================================================================
-        // RENDERING STANZE DELL'ESCAPE ROOM
+        // RENDERING DELL'EPISODIO CORRENTE
         // =========================================================================
         function renderRoom(skipAnim = false) {
             renderNavigationBars();
+            updateCartoonHUD();
             const container = document.getElementById("roomContainer");
             if (!skipAnim) {
-                container.classList.remove("animate-scene");
+                container.classList.remove("animate-comic-pop");
                 void container.offsetWidth;
-                container.classList.add("animate-scene");
+                container.classList.add("animate-comic-pop");
             }
 
-            // SCHERMATA FINALE DI VITTORIA (STANZA 5)
+            // SCHERMATA DI VITTORIA FINALE (EPISODIO 5)
             if (state.currentRoom === 5) {
                 document.getElementById("footerQuizBtn").classList.remove("hidden");
                 document.getElementById("footerCertBtn").classList.remove("hidden");
 
                 container.innerHTML = `
                     <div class="text-center py-3">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4A6B46] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-3">
-                            <span>🎉</span>
-                            <span>Tutte e 4 le Chiuse Sono Aperte!</span>
-                            <span>🎉</span>
-                        </div>
+                        <span class="inline-block px-4 py-1 rounded-xl bg-[#FACC15] text-[#111827] border-3 border-[#111827] shadow-[3px_3px_0px_#111827] text-xs sm:text-sm font-black uppercase tracking-wider mb-3">
+                            💥 FINE DELL'AVVENTURA • 4 SU 4 SBLOCCATI! 💥
+                        </span>
 
-                        <h2 class="title-font text-2xl sm:text-4xl font-bold text-[#1B546D] mb-2">
-                            Complimenti! Hai riattivato il Ciclo dell'Acqua!
+                        <h2 class="comic-title text-4xl sm:text-5xl text-[#2563EB] mb-2" style="text-shadow: 2px 2px 0px #111827;">
+                            MISSIONE COMPIUTA, SUPER ESPLORATORE!
                         </h2>
-                        <p class="text-sm sm:text-base text-[#231F1C] font-semibold max-w-2xl mx-auto mb-5">
-                            Hai conquistato tutti e 4 i sigilli naturali. Ora puoi metterti alla prova con il Test Finale e stampare il tuo Attestato!
+                        <p class="text-base sm:text-lg text-[#111827] font-extrabold max-w-2xl mx-auto mb-5">
+                            Hai conquistato tutti i badge di Capitan Goccia! Ora affronta la Sfida Finale e stampa la tua Copertina Diploma!
                         </p>
 
-                        <!-- Riepilogo delle 4 Fasi -->
+                        <!-- 4 Vignette riassuntive -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left max-w-4xl mx-auto mb-6">
-                            <div class="p-3.5 rounded-2xl bg-[#F7F2E4] border-2 border-[#2B7A9B]">
-                                <div class="text-xs font-extrabold uppercase text-[#2B7A9B]">1. Evaporazione ☀️</div>
-                                <p class="text-xs sm:text-sm font-bold text-[#231F1C] mt-1">Il Sole scalda il mare e trasforma l'acqua in vapore.</p>
+                            <div class="p-3.5 rounded-2xl bg-[#FEF9C3] border-3 border-[#111827] shadow-[3px_3px_0px_#111827]">
+                                <div class="text-xs font-black uppercase text-[#111827]">#1 EVAPORAZIONE ☀️</div>
+                                <p class="text-xs sm:text-sm font-extrabold text-[#111827] mt-1">Il Sole scalda il mare e trasforma l'acqua in vapore.</p>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-[#F7F2E4] border-2 border-[#2B7A9B]">
-                                <div class="text-xs font-extrabold uppercase text-[#2B7A9B]">2. Condensazione ☁️</div>
-                                <p class="text-xs sm:text-sm font-bold text-[#231F1C] mt-1">Il vapore si raffredda in alto e forma le nuvole.</p>
+                            <div class="p-3.5 rounded-2xl bg-[#E0F2FE] border-3 border-[#111827] shadow-[3px_3px_0px_#111827]">
+                                <div class="text-xs font-black uppercase text-[#111827]">#2 CONDENSAZIONE ☁️</div>
+                                <p class="text-xs sm:text-sm font-extrabold text-[#111827] mt-1">Il vapore si raffredda in alto e forma le nuvole.</p>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-[#F7F2E4] border-2 border-[#2B7A9B]">
-                                <div class="text-xs font-extrabold uppercase text-[#2B7A9B]">3. Precipitazione ❄️</div>
-                                <p class="text-xs sm:text-sm font-bold text-[#231F1C] mt-1">L'acqua cade come pioggia o, sotto 0 °C, come neve.</p>
+                            <div class="p-3.5 rounded-2xl bg-[#CFFAFE] border-3 border-[#111827] shadow-[3px_3px_0px_#111827]">
+                                <div class="text-xs font-black uppercase text-[#111827]">#3 PRECIPITAZIONE ❄️</div>
+                                <p class="text-xs sm:text-sm font-extrabold text-[#111827] mt-1">L'acqua cade come pioggia o, sotto 0 °C, come neve.</p>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-[#F7F2E4] border-2 border-[#2B7A9B]">
-                                <div class="text-xs font-extrabold uppercase text-[#2B7A9B]">4. Raccolta 🔑</div>
-                                <p class="text-xs sm:text-sm font-bold text-[#231F1C] mt-1">I fiumi riportano l'acqua dalle montagne fino al mare.</p>
+                            <div class="p-3.5 rounded-2xl bg-[#D1FAE5] border-3 border-[#111827] shadow-[3px_3px_0px_#111827]">
+                                <div class="text-xs font-black uppercase text-[#111827]">#4 RACCOLTA 🔑</div>
+                                <p class="text-xs sm:text-sm font-extrabold text-[#111827] mt-1">I fiumi riportano l'acqua dalle montagne fino al mare.</p>
                             </div>
                         </div>
 
                         <div class="flex flex-wrap items-center justify-center gap-4">
-                            <button type="button" onclick="window.openQuizModal()" class="btn-primary px-6 py-4 rounded-2xl font-extrabold text-base sm:text-lg cursor-pointer flex items-center gap-2">
+                            <button type="button" onclick="window.openQuizModal()" class="btn-comic px-6 py-4 rounded-2xl bg-[#FACC15] hover:bg-[#FDE047] text-[#111827] font-black text-base sm:text-lg cursor-pointer flex items-center gap-2">
                                 <span>🎯</span>
-                                <span>Fai il Test Finale (5 domande)</span>
+                                <span>FAI IL TEST FINALE (5 DOMANDE)</span>
                             </button>
-                            <button type="button" onclick="window.openCertificateModal()" class="btn-green px-6 py-4 rounded-2xl font-extrabold text-base sm:text-lg cursor-pointer flex items-center gap-2">
+                            <button type="button" onclick="window.openCertificateModal()" class="btn-comic px-6 py-4 rounded-2xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-base sm:text-lg cursor-pointer flex items-center gap-2">
                                 <span>🎓</span>
-                                <span>Apri l'Attestato da Stampare</span>
+                                <span>APRI ATTESTATO DA STAMPARE</span>
                             </button>
                         </div>
                     </div>
@@ -1295,93 +1554,89 @@
             }
 
             const room = ROOMS[state.currentRoom - 1];
-            let puzzleContentHTML = "";
+            let puzzleHTML = "";
 
             // =====================================================================
-            // STANZA 1: EVAPORAZIONE (TEMPERATURA >= +35°C + DOMANDA)
+            // EPISODIO 1: EVAPORAZIONE
             // =====================================================================
             if (room.id === 1) {
-                const heatReady = state.weather.temp >= 35 || state.room1ObservedHeat;
-                const choices = [
+                const heatReady = state.weather.temp >= 35 || state.room1HeatReached;
+                const cards = [
                     { id: "vapore", emoji: "⬆️", text: "Diventa vapore acqueo e sale verso il cielo" },
                     { id: "ghiaccio", emoji: "🧊", text: "Si trasforma subito in cubetti di ghiaccio" },
                     { id: "sabbia", emoji: "🏜️", text: "Diventa sabbia asciutta sul fondo del mare" }
                 ];
 
-                puzzleContentHTML = `
-                    <!-- Passo 1: Verifica Slider Temperatura -->
-                    <div class="p-4 rounded-2xl border-2 mb-4 flex flex-wrap items-center justify-between gap-3 ${heatReady ? 'bg-emerald-50 border-emerald-600' : 'bg-amber-50 border-amber-500'}">
+                puzzleHTML = `
+                    <div class="p-4 rounded-2xl border-3 border-[#111827] mb-4 flex flex-wrap items-center justify-between gap-3 ${heatReady ? 'bg-[#D1FAE5]' : 'bg-[#FEF9C3]'}">
                         <div class="flex items-center gap-3">
                             <span class="text-2xl">${heatReady ? "✅" : "🌡️"}</span>
                             <div>
-                                <div class="font-extrabold text-sm sm:text-base text-[#231F1C]">
-                                    Passo 1: ${heatReady ? "Ottimo! Il mare è ben caldo (+35 °C raggiunti)!" : "Trascina lo slider della Temperatura qui sopra fino ad almeno +35 °C"}
+                                <div class="font-black text-sm sm:text-base text-[#111827]">
+                                    PASSO 1: ${heatReady ? "SUPER! Hai raggiunto +35 °C e il mare evapora!" : "Sposta lo slider TEMPERATURA fino ad almeno +35 °C"}
                                 </div>
-                                <div class="text-xs font-bold text-[#6E4F35]">
+                                <div class="text-xs font-extrabold text-[#334155]">
                                     Temperatura attuale: ${state.weather.temp > 0 ? '+' + state.weather.temp : state.weather.temp} °C
                                 </div>
                             </div>
                         </div>
-                        ${heatReady ? `<span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Completato ✓</span>` : ''}
+                        ${heatReady ? `<span class="px-3 py-1 rounded-lg bg-[#10B981] text-[#111827] border-2 border-[#111827] text-xs font-black">FATTO! ✓</span>` : ''}
                     </div>
 
-                    <!-- Passo 2: Domanda di osservazione -->
                     <div class="mb-4">
-                        <div class="font-extrabold text-base text-[#1B546D] mb-2.5">
-                            Passo 2: Che cosa succede all'acqua del mare quando il Sole la scalda tanto?
+                        <div class="font-black text-base text-[#111827] mb-2.5">
+                            PASSO 2: Che cosa succede all'acqua del mare quando il Sole la scalda tanto?
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                            ${choices.map(c => {
-                                const sel = state.room1SelectedAnswer === c.id;
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            ${cards.map(c => {
+                                const sel = state.room1Answer === c.id;
                                 return `
-                                    <button type="button" onclick="window.selectRoom1Answer('${c.id}')" class="p-3.5 rounded-2xl border-3 text-left transition cursor-pointer flex items-center gap-3 ${sel ? 'bg-[#2B7A9B] text-white border-[#1B546D] shadow-sm' : 'bg-white hover:bg-[#FDE68A]/50 text-[#231F1C] border-[#6E4F35]/50'}">
-                                        <span class="text-2xl shrink-0">${c.emoji}</span>
-                                        <span class="font-bold text-sm sm:text-base">${c.text}</span>
+                                    <button type="button" onclick="window.selectRoom1Answer('${c.id}')" class="btn-comic p-4 rounded-2xl text-left cursor-pointer flex items-center gap-3 ${sel ? 'bg-[#2563EB] text-white' : 'bg-white hover:bg-[#FEF9C3] text-[#111827]'}">
+                                        <span class="text-3xl shrink-0">${c.emoji}</span>
+                                        <span class="font-extrabold text-sm sm:text-base">${c.text}</span>
                                     </button>
                                 `;
                             }).join("")}
                         </div>
                     </div>
 
-                    <div id="fbRoom1" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-bold text-sm"></div>
+                    <div id="fbRoom1" class="hidden mb-4 p-3.5 rounded-2xl bg-[#FEE2E2] border-3 border-[#111827] text-[#991B1B] font-black text-sm"></div>
 
                     <div class="flex justify-end">
-                        <button type="button" onclick="window.checkRoom1()" class="btn-green w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-base cursor-pointer">
-                            ☀️ SBLOCCA LA 1ª CHIUSA
+                        <button type="button" onclick="window.checkRoom1()" class="btn-comic w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-base sm:text-lg cursor-pointer">
+                            ☀️ SBLOCCA EPISODIO 1!
                         </button>
                     </div>
                 `;
             }
 
             // =====================================================================
-            // STANZA 2: CONDENSAZIONE (VENTO > 50 KM/H + RIORDINO 3 TAPPE SU/GIÙ)
+            // EPISODIO 2: CONDENSAZIONE
             // =====================================================================
             if (room.id === 2) {
                 const windReady = state.weather.wind > 50;
 
-                puzzleContentHTML = `
-                    <!-- Passo 1: Verifica Slider Vento -->
-                    <div class="p-4 rounded-2xl border-2 mb-4 flex flex-wrap items-center justify-between gap-3 ${windReady ? 'bg-emerald-50 border-emerald-600' : 'bg-sky-50 border-sky-500'}">
+                puzzleHTML = `
+                    <div class="p-4 rounded-2xl border-3 border-[#111827] mb-4 flex flex-wrap items-center justify-between gap-3 ${windReady ? 'bg-[#D1FAE5]' : 'bg-[#E0F2FE]'}">
                         <div class="flex items-center gap-3">
                             <span class="text-2xl">${windReady ? "✅" : "💨"}</span>
                             <div>
-                                <div class="font-extrabold text-sm sm:text-base text-[#231F1C]">
-                                    Passo 1: ${windReady ? "Benissimo! Il vento soffia forte e spinge le nuvole!" : "Sposta lo slider del Vento qui sopra oltre i 50 km/h"}
+                                <div class="font-black text-sm sm:text-base text-[#111827]">
+                                    PASSO 1: ${windReady ? "WHOOSH! Vento forte oltre 50 km/h attivo!" : "Sposta lo slider VENTO oltre 50 km/h"}
                                 </div>
-                                <div class="text-xs font-bold text-[#6E4F35]">
+                                <div class="text-xs font-extrabold text-[#334155]">
                                     Vento attuale: ${state.weather.wind} km/h
                                 </div>
                             </div>
                         </div>
-                        ${windReady ? `<span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Completato ✓</span>` : ''}
+                        ${windReady ? `<span class="px-3 py-1 rounded-lg bg-[#10B981] text-[#111827] border-2 border-[#111827] text-xs font-black">FATTO! ✓</span>` : ''}
                     </div>
 
-                    <!-- Passo 2: Riordino 3 tappe con pulsanti grandi SU ▲ e GIÙ ▼ -->
                     <div class="mb-4">
-                        <div class="font-extrabold text-base text-[#1B546D] mb-2.5">
-                            Passo 2: Metti in ordine le 3 tappe da 1° a 3° (diventano verdi quando sono giuste!):
+                        <div class="font-black text-base text-[#111827] mb-2.5">
+                            PASSO 2: Ordina le 3 vignette da 1° a 3° con i pulsanti SU ▲ e GIÙ ▼ (diventano verdi quando sono giuste!):
                         </div>
-                        <div class="space-y-2.5">
+                        <div class="space-y-3">
                             ${state.room2Steps.map((step, idx) => {
                                 const pos = idx + 1;
                                 const isRight = step.correctOrder === pos;
@@ -1389,20 +1644,20 @@
                                 const isLast = idx === state.room2Steps.length - 1;
 
                                 return `
-                                    <div class="p-3.5 rounded-2xl border-3 transition flex items-center justify-between gap-3 ${isRight ? 'bg-emerald-50 border-emerald-600' : 'bg-white border-[#6E4F35]/60'}">
+                                    <div class="p-3.5 rounded-2xl border-3 border-[#111827] shadow-[3px_3px_0px_#111827] transition flex items-center justify-between gap-3 ${isRight ? 'bg-[#10B981]/30' : 'bg-white'}">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-10 h-10 rounded-xl ${isRight ? 'bg-emerald-600 text-white' : 'bg-[#6E4F35] text-white'} font-extrabold text-base flex items-center justify-center shrink-0">
+                                            <div class="w-10 h-10 rounded-xl ${isRight ? 'bg-[#10B981] text-[#111827]' : 'bg-[#111827] text-[#FACC15]'} border-2 border-[#111827] font-black text-base flex items-center justify-center shrink-0">
                                                 ${pos}°
                                             </div>
                                             <span class="text-2xl shrink-0">${step.emoji}</span>
-                                            <span class="font-bold text-sm sm:text-base text-[#231F1C]">${step.text}</span>
+                                            <span class="font-extrabold text-sm sm:text-base text-[#111827]">${step.text}</span>
                                         </div>
                                         <div class="flex flex-col sm:flex-row items-center gap-1.5 shrink-0">
-                                            <button type="button" onclick="window.moveRoom2Step(${idx}, -1)" ${isFirst ? "disabled" : ""} class="arrow-btn px-3 py-2 rounded-xl border-2 border-[#6E4F35] font-extrabold text-xs sm:text-sm flex items-center gap-1 ${isFirst ? 'opacity-30 cursor-not-allowed bg-[#EAE0C8]' : 'bg-[#F7F2E4] hover:bg-[#FDE68A] cursor-pointer'}">
+                                            <button type="button" onclick="window.moveRoom2Step(${idx}, -1)" ${isFirst ? "disabled" : ""} class="btn-comic px-3 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1 ${isFirst ? 'opacity-30 cursor-not-allowed bg-[#F1F5F9] text-[#64748B]' : 'bg-[#FACC15] hover:bg-[#FDE047] text-[#111827] cursor-pointer'}">
                                                 <span>SU</span>
                                                 <span>▲</span>
                                             </button>
-                                            <button type="button" onclick="window.moveRoom2Step(${idx}, 1)" ${isLast ? "disabled" : ""} class="arrow-btn px-3 py-2 rounded-xl border-2 border-[#6E4F35] font-extrabold text-xs sm:text-sm flex items-center gap-1 ${isLast ? 'opacity-30 cursor-not-allowed bg-[#EAE0C8]' : 'bg-[#F7F2E4] hover:bg-[#FDE68A] cursor-pointer'}">
+                                            <button type="button" onclick="window.moveRoom2Step(${idx}, 1)" ${isLast ? "disabled" : ""} class="btn-comic px-3 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1 ${isLast ? 'opacity-30 cursor-not-allowed bg-[#F1F5F9] text-[#64748B]' : 'bg-[#FACC15] hover:bg-[#FDE047] text-[#111827] cursor-pointer'}">
                                                 <span>GIÙ</span>
                                                 <span>▼</span>
                                             </button>
@@ -1413,18 +1668,18 @@
                         </div>
                     </div>
 
-                    <div id="fbRoom2" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-bold text-sm"></div>
+                    <div id="fbRoom2" class="hidden mb-4 p-3.5 rounded-2xl bg-[#FEE2E2] border-3 border-[#111827] text-[#991B1B] font-black text-sm"></div>
 
                     <div class="flex justify-end">
-                        <button type="button" onclick="window.checkRoom2()" class="btn-green w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-base cursor-pointer">
-                            ☁️ SBLOCCA LA 2ª CHIUSA
+                        <button type="button" onclick="window.checkRoom2()" class="btn-comic w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-base sm:text-lg cursor-pointer">
+                            ☁️ SBLOCCA EPISODIO 2!
                         </button>
                     </div>
                 `;
             }
 
             // =====================================================================
-            // STANZA 3: PRECIPITAZIONE SOTTO ZERO (< 0°C + 2 DOMANDE)
+            // EPISODIO 3: PRECIPITAZIONI
             // =====================================================================
             if (room.id === 3) {
                 const snowReady = state.weather.temp < 0 && state.weather.wind >= 25;
@@ -1439,34 +1694,32 @@
                     { id: "bollono", emoji: "♨️", text: "Diventano calde come un vulcano" }
                 ];
 
-                puzzleContentHTML = `
-                    <!-- Passo 1: Verifica Temperatura < 0°C -->
-                    <div class="p-4 rounded-2xl border-2 mb-4 flex flex-wrap items-center justify-between gap-3 ${snowReady ? 'bg-emerald-50 border-emerald-600' : 'bg-sky-50 border-sky-500'}">
+                puzzleHTML = `
+                    <div class="p-4 rounded-2xl border-3 border-[#111827] mb-4 flex flex-wrap items-center justify-between gap-3 ${snowReady ? 'bg-[#D1FAE5]' : 'bg-[#CFFAFE]'}">
                         <div class="flex items-center gap-3">
                             <span class="text-2xl">${snowReady ? "✅" : "❄️"}</span>
                             <div>
-                                <div class="font-extrabold text-sm sm:text-base text-[#231F1C]">
-                                    Passo 1: ${snowReady ? "Meraviglioso! Sta nevicando sulle montagne!" : "Abbassa la Temperatura sotto 0 °C (es. -5 °C) con il Vento attivo (almeno 25 km/h)"}
+                                <div class="font-black text-sm sm:text-base text-[#111827]">
+                                    PASSO 1: ${snowReady ? "BRRR! Sta nevicando sulle cime!" : "Abbassa TEMPERATURA sotto 0 °C (es. -5 °C) con VENTO ad almeno 25 km/h"}
                                 </div>
-                                <div class="text-xs font-bold text-[#6E4F35]">
+                                <div class="text-xs font-extrabold text-[#334155]">
                                     Temperatura: ${state.weather.temp > 0 ? '+' + state.weather.temp : state.weather.temp} °C • Vento: ${state.weather.wind} km/h
                                 </div>
                             </div>
                         </div>
-                        ${snowReady ? `<span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Completato ✓</span>` : ''}
+                        ${snowReady ? `<span class="px-3 py-1 rounded-lg bg-[#10B981] text-[#111827] border-2 border-[#111827] text-xs font-black">FATTO! ✓</span>` : ''}
                     </div>
 
-                    <!-- Passo 2: 2 Domande visive -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-                        <div class="p-3.5 rounded-2xl bg-white border-2 border-[#6E4F35]/40">
-                            <div class="font-extrabold text-sm sm:text-base text-[#1B546D] mb-2.5">
-                                Domanda A: A quale temperatura la pioggia diventa neve?
+                        <div class="p-4 rounded-2xl bg-[#FFFDF5] border-3 border-[#111827]">
+                            <div class="font-black text-sm sm:text-base text-[#111827] mb-2.5">
+                                DOMANDA A: A quale temperatura la pioggia diventa neve?
                             </div>
-                            <div class="space-y-2">
+                            <div class="space-y-2.5">
                                 ${q1Opts.map(o => {
-                                    const active = state.room3Choice1 === o.id;
+                                    const active = state.room3Q1 === o.id;
                                     return `
-                                        <button type="button" onclick="window.pickRoom3Q1('${o.id}')" class="w-full p-3 rounded-xl border-2 text-left font-bold text-xs sm:text-sm flex items-center gap-2.5 cursor-pointer transition ${active ? 'bg-[#2B7A9B] text-white border-[#1B546D]' : 'bg-[#F7F2E4] hover:bg-[#FDE68A]/70 text-[#231F1C] border-[#6E4F35]/40'}">
+                                        <button type="button" onclick="window.pickRoom3Q1('${o.id}')" class="btn-comic w-full p-3 rounded-xl text-left font-extrabold text-xs sm:text-sm flex items-center gap-2.5 cursor-pointer ${active ? 'bg-[#2563EB] text-white' : 'bg-white hover:bg-[#FEF9C3] text-[#111827]'}">
                                             <span class="text-xl">${o.emoji}</span>
                                             <span>${o.text}</span>
                                         </button>
@@ -1475,15 +1728,15 @@
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-white border-2 border-[#6E4F35]/40">
-                            <div class="font-extrabold text-sm sm:text-base text-[#1B546D] mb-2.5">
-                                Domanda B: Che cosa succede alle cime delle montagne durante la nevicata?
+                        <div class="p-4 rounded-2xl bg-[#FFFDF5] border-3 border-[#111827]">
+                            <div class="font-black text-sm sm:text-base text-[#111827] mb-2.5">
+                                DOMANDA B: Che cosa succede alle montagne durante la nevicata?
                             </div>
-                            <div class="space-y-2">
+                            <div class="space-y-2.5">
                                 ${q2Opts.map(o => {
-                                    const active = state.room3Choice2 === o.id;
+                                    const active = state.room3Q2 === o.id;
                                     return `
-                                        <button type="button" onclick="window.pickRoom3Q2('${o.id}')" class="w-full p-3 rounded-xl border-2 text-left font-bold text-xs sm:text-sm flex items-center gap-2.5 cursor-pointer transition ${active ? 'bg-[#2B7A9B] text-white border-[#1B546D]' : 'bg-[#F7F2E4] hover:bg-[#FDE68A]/70 text-[#231F1C] border-[#6E4F35]/40'}">
+                                        <button type="button" onclick="window.pickRoom3Q2('${o.id}')" class="btn-comic w-full p-3 rounded-xl text-left font-extrabold text-xs sm:text-sm flex items-center gap-2.5 cursor-pointer ${active ? 'bg-[#2563EB] text-white' : 'bg-white hover:bg-[#FEF9C3] text-[#111827]'}">
                                             <span class="text-xl">${o.emoji}</span>
                                             <span>${o.text}</span>
                                         </button>
@@ -1493,61 +1746,50 @@
                         </div>
                     </div>
 
-                    <div id="fbRoom3" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-bold text-sm"></div>
+                    <div id="fbRoom3" class="hidden mb-4 p-3.5 rounded-2xl bg-[#FEE2E2] border-3 border-[#111827] text-[#991B1B] font-black text-sm"></div>
 
                     <div class="flex justify-end">
-                        <button type="button" onclick="window.checkRoom3()" class="btn-green w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-base cursor-pointer">
-                            ❄️ SBLOCCA LA 3ª CHIUSA
+                        <button type="button" onclick="window.checkRoom3()" class="btn-comic w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-base sm:text-lg cursor-pointer">
+                            ❄️ SBLOCCA EPISODIO 3!
                         </button>
                     </div>
                 `;
             }
 
             // =====================================================================
-            // STANZA 4: RACCOLTA E ABBINAMENTO DELLE 4 FASI
+            // EPISODIO 4: RACCOLTA
             // =====================================================================
             if (room.id === 4) {
-                const definitions = [
-                    {
-                        key: "d1",
-                        emoji: "☀️",
-                        text: "Il calore del Sole trasforma l'acqua del mare in vapore che sale in cielo."
-                    },
-                    {
-                        key: "d2",
-                        emoji: "☁️",
-                        text: "Il vapore si raffredda in alto e forma le nuvole."
-                    },
-                    {
-                        key: "d3",
-                        emoji: "🌧️",
-                        text: "L'acqua delle nuvole cade sulla Terra come pioggia o neve."
-                    },
-                    {
-                        key: "d4",
-                        emoji: "🏞️",
-                        text: "I torrenti e i fiumi riportano l'acqua dalle montagne fino al mare."
-                    }
+                const defs = [
+                    { key: "d1", emoji: "☀️", text: "Il calore del Sole trasforma l'acqua del mare in vapore che sale." },
+                    { key: "d2", emoji: "☁️", text: "Il vapore si raffredda in alto e forma le nuvole." },
+                    { key: "d3", emoji: "🌧️", text: "L'acqua delle nuvole cade sulla Terra come pioggia o neve." },
+                    { key: "d4", emoji: "🏞️", text: "I torrenti e i fiumi riportano l'acqua dalle montagne al mare." }
                 ];
 
-                const phaseButtons = ["Evaporazione", "Condensazione", "Precipitazione", "Raccolta"];
+                const tags = [
+                    { label: "Evaporazione", activeCls: "bg-[#FACC15] text-[#111827]" },
+                    { label: "Condensazione", activeCls: "bg-[#38BDF8] text-[#111827]" },
+                    { label: "Precipitazione", activeCls: "bg-[#2563EB] text-white" },
+                    { label: "Raccolta", activeCls: "bg-[#10B981] text-[#111827]" }
+                ];
 
-                puzzleContentHTML = `
+                puzzleHTML = `
                     <div class="space-y-3 mb-4">
-                        ${definitions.map(def => {
-                            const selected = state.room4Matches[def.key];
+                        ${defs.map(d => {
+                            const chosen = state.room4Matches[d.key];
                             return `
-                                <div class="p-3.5 rounded-2xl bg-white border-2 border-[#6E4F35]/50 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                                <div class="p-3.5 rounded-2xl bg-[#FFFDF5] border-3 border-[#111827] shadow-[3px_3px_0px_#111827] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                                     <div class="flex items-start gap-2.5">
-                                        <span class="text-2xl shrink-0">${def.emoji}</span>
-                                        <p class="font-bold text-sm sm:text-base text-[#231F1C]">${def.text}</p>
+                                        <span class="text-2xl shrink-0">${d.emoji}</span>
+                                        <p class="font-extrabold text-sm sm:text-base text-[#111827]">${d.text}</p>
                                     </div>
                                     <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                                        ${phaseButtons.map(label => {
-                                            const active = selected === label;
+                                        ${tags.map(t => {
+                                            const active = chosen === t.label;
                                             return `
-                                                <button type="button" onclick="window.pickRoom4Phase('${def.key}', '${label}')" class="px-3 py-1.5 rounded-xl border-2 font-extrabold text-xs sm:text-sm cursor-pointer transition ${active ? 'bg-[#2B7A9B] text-white border-[#1B546D] shadow-2xs' : 'bg-[#F7F2E4] hover:bg-[#FDE68A] text-[#231F1C] border-[#6E4F35]/40'}">
-                                                    ${label}
+                                                <button type="button" onclick="window.pickRoom4Phase('${d.key}', '${t.label}')" class="btn-comic px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm cursor-pointer ${active ? t.activeCls : 'bg-white hover:bg-[#FEF9C3] text-[#111827]'}">
+                                                    ${t.label}
                                                 </button>
                                             `;
                                         }).join("")}
@@ -1557,75 +1799,73 @@
                         }).join("")}
                     </div>
 
-                    <div id="fbRoom4" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-bold text-sm"></div>
+                    <div id="fbRoom4" class="hidden mb-4 p-3.5 rounded-2xl bg-[#FEE2E2] border-3 border-[#111827] text-[#991B1B] font-black text-sm"></div>
 
                     <div class="flex justify-end">
-                        <button type="button" onclick="window.checkRoom4()" class="btn-green w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-base cursor-pointer">
-                            🔑 APRI IL PORTALE DELLA SORGENTE
+                        <button type="button" onclick="window.checkRoom4()" class="btn-comic w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-base sm:text-lg cursor-pointer">
+                            🔑 APRI IL PORTALE FINALE!
                         </button>
                     </div>
                 `;
             }
 
-            // =====================================================================
-            // LAYOUT STANZA UNIFICATO
-            // =====================================================================
+            // STRUTTURA UNIFICATA DELLA VIGNETTA EPISODIO
             container.innerHTML = `
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 mb-4 border-b-2 border-dashed border-[#6E4F35]/35">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 mb-4 border-b-3 border-dashed border-[#111827]">
                     <div class="flex-1">
-                        <span class="inline-block px-3 py-1 rounded-full bg-[#2B7A9B]/15 text-[#1B546D] border border-[#2B7A9B]/40 text-xs font-extrabold tracking-wide mb-1.5">
-                            ${room.tag}
+                        <span class="inline-block px-3 py-1 rounded-lg ${room.badgeBg} text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-black tracking-wide mb-2">
+                            ${room.badgeTag}
                         </span>
-                        <h2 class="title-font text-2xl sm:text-3xl font-bold text-[#1B546D] mb-1">
+                        <h2 class="comic-title text-3xl sm:text-4xl text-[#111827] mb-1">
                             ${room.title}
                         </h2>
-                        <p class="text-sm sm:text-base text-[#231F1C] font-semibold">
-                            ${room.intro}
+                        <p class="text-sm sm:text-base text-[#111827] font-bold">
+                            ${room.story}
                         </p>
                     </div>
 
-                    <!-- Riquadro giallo super chiaro: COSA DEVI FARE -->
-                    <div class="lg:max-w-md w-full p-4 rounded-2xl bg-[#FDE68A]/85 border-2 border-[#6E4F35] shadow-2xs shrink-0">
-                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#6E4F35] mb-1 flex items-center gap-1.5">
-                            <span>👉</span>
-                            <span>COSA DEVI FARE:</span>
+                    <!-- Riquadro Fumetto Giallo: MISSIONE -->
+                    <div class="lg:max-w-md w-full p-4 rounded-2xl bg-[#FACC15] border-3 border-[#111827] shadow-[4px_4px_0px_#111827] shrink-0">
+                        <div class="text-xs font-black uppercase tracking-wider text-[#111827] mb-1 flex items-center gap-1.5">
+                            <span>⚡</span>
+                            <span>MISSIONE:</span>
                         </div>
-                        <p class="text-sm sm:text-base font-extrabold text-[#231F1C] leading-snug">
+                        <p class="text-sm sm:text-base font-black text-[#111827] leading-snug">
                             ${room.task}
                         </p>
                     </div>
                 </div>
 
-                ${puzzleContentHTML}
+                ${puzzleHTML}
             `;
         }
 
         // =========================================================================
-        // HANDLER INTERATTIVI DELLE 4 STANZE (GLOBALI SU WINDOW)
+        // AZIONI INTERATTIVE DEI 4 EPISODI
         // =========================================================================
         window.selectRoom1Answer = function(ansId) {
-            playSound("tap");
-            state.room1SelectedAnswer = ansId;
+            playComicSound("pop");
+            state.room1Answer = ansId;
             renderRoom(true);
         };
 
         window.checkRoom1 = function() {
-            const heatOk = state.weather.temp >= 35 || state.room1ObservedHeat;
-            const ansOk = state.room1SelectedAnswer === "vapore";
+            const heatOk = state.weather.temp >= 35 || state.room1HeatReached;
+            const ansOk = state.room1Answer === "vapore";
             const fb = document.getElementById("fbRoom1");
 
             if (!heatOk) {
-                playSound("error");
-                fb.textContent = "❌ Prima alza lo slider della Temperatura qui sopra fino ad almeno +35 °C per far evaporare il mare!";
+                playComicSound("boing");
+                fb.textContent = "❌ Prima sposta lo slider TEMPERATURA fino ad almeno +35 °C nella plancia meteo!";
                 fb.classList.remove("hidden");
-                fb.classList.add("animate-shake");
+                fb.classList.add("animate-comic-shake");
                 return;
             }
             if (!ansOk) {
-                playSound("error");
-                fb.textContent = "❌ Scegli la risposta giusta: quando il Sole scalda il mare, l'acqua diventa vapore e sale verso il cielo!";
+                playComicSound("boing");
+                fb.textContent = "❌ Scegli la carta giusta: quando il Sole scalda il mare, l'acqua diventa vapore e sale in cielo!";
                 fb.classList.remove("hidden");
-                fb.classList.add("animate-shake");
+                fb.classList.add("animate-comic-shake");
                 return;
             }
             unlockRoom(1);
@@ -1634,7 +1874,7 @@
         window.moveRoom2Step = function(index, dir) {
             const target = index + dir;
             if (target < 0 || target >= state.room2Steps.length) return;
-            playSound("tap");
+            playComicSound("pop");
             const tmp = state.room2Steps[index];
             state.room2Steps[index] = state.room2Steps[target];
             state.room2Steps[target] = tmp;
@@ -1647,83 +1887,82 @@
             const fb = document.getElementById("fbRoom2");
 
             if (!windOk) {
-                playSound("error");
-                fb.textContent = "❌ Aumenta prima lo slider del Vento qui sopra oltre i 50 km/h per spingere le nuvole!";
+                playComicSound("boing");
+                fb.textContent = "❌ Prima aumenta lo slider VENTO oltre 50 km/h per spingere le nuvole!";
                 fb.classList.remove("hidden");
-                fb.classList.add("animate-shake");
+                fb.classList.add("animate-comic-shake");
                 return;
             }
             if (!orderOk) {
-                playSound("error");
-                fb.textContent = "❌ Metti in ordine le 3 tappe usando i pulsanti SU ▲ e GIÙ ▼ finché non diventano tutte verdi!";
+                playComicSound("boing");
+                fb.textContent = "❌ Metti in ordine le 3 vignette con i pulsanti SU ▲ e GIÙ ▼ finché non diventano tutte verdi!";
                 fb.classList.remove("hidden");
-                fb.classList.add("animate-shake");
+                fb.classList.add("animate-comic-shake");
                 return;
             }
             unlockRoom(2);
         };
 
         window.pickRoom3Q1 = function(id) {
-            playSound("tap");
-            state.room3Choice1 = id;
+            playComicSound("pop");
+            state.room3Q1 = id;
             renderRoom(true);
         };
 
         window.pickRoom3Q2 = function(id) {
-            playSound("tap");
-            state.room3Choice2 = id;
+            playComicSound("pop");
+            state.room3Q2 = id;
             renderRoom(true);
         };
 
         window.checkRoom3 = function() {
             const snowOk = state.weather.temp < 0 && state.weather.wind >= 25;
-            const answersOk = state.room3Choice1 === "zero" && state.room3Choice2 === "imbiancano";
+            const ansOk = state.room3Q1 === "zero" && state.room3Q2 === "imbiancano";
             const fb = document.getElementById("fbRoom3");
 
             if (!snowOk) {
-                playSound("error");
-                fb.textContent = "❌ Abbassa la Temperatura sotto lo 0 °C (es. -5 °C) e tieni il Vento ad almeno 25 km/h per vedere la nevicata!";
+                playComicSound("boing");
+                fb.textContent = "❌ Abbassa la TEMPERATURA sotto lo 0 °C (es. -5 °C) con il VENTO ad almeno 25 km/h per far nevicare!";
                 fb.classList.remove("hidden");
-                fb.classList.add("animate-shake");
+                fb.classList.add("animate-comic-shake");
                 return;
             }
-            if (!answersOk) {
-                playSound("error");
-                fb.textContent = "❌ Controlla bene le due risposte: la neve cade sotto lo 0 °C e imbianca le cime delle montagne!";
+            if (!ansOk) {
+                playComicSound("boing");
+                fb.textContent = "❌ Controlla le due risposte: la neve cade sotto lo 0 °C e imbianca le montagne!";
                 fb.classList.remove("hidden");
-                fb.classList.add("animate-shake");
+                fb.classList.add("animate-comic-shake");
                 return;
             }
             unlockRoom(3);
         };
 
-        window.pickRoom4Phase = function(defKey, label) {
-            playSound("tap");
-            state.room4Matches[defKey] = label;
+        window.pickRoom4Phase = function(key, label) {
+            playComicSound("pop");
+            state.room4Matches[key] = label;
             renderRoom(true);
         };
 
         window.checkRoom4 = function() {
             const m = state.room4Matches;
-            const allRight = m.d1 === "Evaporazione" && m.d2 === "Condensazione" && m.d3 === "Precipitazione" && m.d4 === "Raccolta";
-            if (allRight) {
+            if (m.d1 === "Evaporazione" && m.d2 === "Condensazione" && m.d3 === "Precipitazione" && m.d4 === "Raccolta") {
                 unlockRoom(4);
             } else {
-                playSound("error");
+                playComicSound("boing");
                 const fb = document.getElementById("fbRoom4");
-                fb.textContent = "❌ Controlla gli abbinamenti: rileggi ogni frase e scegli la fase giusta tra Evaporazione, Condensazione, Precipitazione e Raccolta.";
+                fb.textContent = "❌ Controlla gli abbinamenti: collega ogni frase alla parola giusta tra Evaporazione, Condensazione, Precipitazione e Raccolta!";
                 fb.classList.remove("hidden");
-                fb.classList.add("animate-shake");
+                fb.classList.add("animate-comic-shake");
             }
         };
 
         function unlockRoom(roomId) {
-            playSound("win");
+            playComicSound("fanfare");
             launchConfetti(2200);
             state.unlockedRooms.add(roomId);
             const room = ROOMS[roomId - 1];
-            if (!state.seals.includes(room.rewardName)) {
-                state.seals.push(room.rewardName);
+            if (!state.badges.includes(room.rewardName)) {
+                state.badges.push(room.rewardName);
             }
             renderNavigationBars();
 
@@ -1734,7 +1973,7 @@
         }
 
         window.proceedNextRoom = function() {
-            playSound("tap");
+            playComicSound("pop");
             document.getElementById("roomClearModal").classList.add("hidden");
             state.currentRoom = Math.min(5, state.currentRoom + 1);
             if (state.currentRoom === 5) {
@@ -1746,7 +1985,7 @@
         window.jumpToRoom = function(roomId) {
             const maxAllowed = Math.min(5, state.unlockedRooms.size + 1);
             if (roomId >= 1 && roomId <= maxAllowed) {
-                playSound("tap");
+                playComicSound("pop");
                 state.currentRoom = roomId;
                 renderRoom(false);
             }
@@ -1754,24 +1993,25 @@
 
         window.goToPrevRoom = function() {
             if (state.currentRoom > 1) {
-                playSound("tap");
+                playComicSound("pop");
                 state.currentRoom--;
                 renderRoom(false);
             }
         };
 
         // =========================================================================
-        // AIUTO DEL SAGGIO, ACCESSIBILITÀ, SUONI E RESET
+        // AIUTO CAPITAN GOCCIA, DSA, SUONI E RESET
         // =========================================================================
-        window.openSageHelp = function() {
-            playSound("tap");
+        window.openHeroHelp = function() {
+            playComicSound("pop");
             const idx = Math.min(3, Math.max(0, state.currentRoom - 1));
-            document.getElementById("sageHelpText").textContent = ROOMS[idx].sageHelp;
-            document.getElementById("sageHelpModal").classList.remove("hidden");
+            document.getElementById("helpHeroSvg").innerHTML = getCapitanGocciaSVG("excited");
+            document.getElementById("heroHelpText").textContent = ROOMS[idx].heroTip;
+            document.getElementById("heroHelpModal").classList.remove("hidden");
         };
 
-        window.closeSageHelp = function() {
-            document.getElementById("sageHelpModal").classList.add("hidden");
+        window.closeHeroHelp = function() {
+            document.getElementById("heroHelpModal").classList.add("hidden");
         };
 
         window.toggleDsaMode = function() {
@@ -1779,11 +2019,11 @@
             document.body.classList.toggle("dsa-mode", state.dsaMode);
             const btn = document.getElementById("dsaToggleBtn");
             if (state.dsaMode) {
-                btn.classList.remove("bg-[#EAE0C8]", "text-[#231F1C]");
-                btn.classList.add("bg-[#2B7A9B]", "text-white", "border-[#1B546D]");
+                btn.classList.remove("bg-white");
+                btn.classList.add("bg-[#FACC15]");
             } else {
-                btn.classList.add("bg-[#EAE0C8]", "text-[#231F1C]");
-                btn.classList.remove("bg-[#2B7A9B]", "text-white", "border-[#1B546D]");
+                btn.classList.add("bg-white");
+                btn.classList.remove("bg-[#FACC15]");
             }
         };
 
@@ -1793,30 +2033,30 @@
             const icon = document.getElementById("soundIcon");
             if (state.soundOn) {
                 icon.textContent = "🔊";
-                btn.classList.remove("bg-[#EAE0C8]", "text-[#231F1C]");
-                btn.classList.add("bg-[#4A6B46]", "text-white");
-                playSound("tap");
+                btn.classList.remove("bg-white");
+                btn.classList.add("bg-[#10B981]");
+                playComicSound("pop");
             } else {
                 icon.textContent = "🔇";
-                btn.classList.add("bg-[#EAE0C8]", "text-[#231F1C]");
-                btn.classList.remove("bg-[#4A6B46]", "text-white");
+                btn.classList.add("bg-white");
+                btn.classList.remove("bg-[#10B981]");
             }
         };
 
         window.restartEscapeRoom = function() {
-            playSound("tap");
+            playComicSound("pop");
             state.currentRoom = 1;
             state.unlockedRooms = new Set();
-            state.seals = [];
-            state.room1ObservedHeat = false;
-            state.room1SelectedAnswer = null;
+            state.badges = [];
+            state.room1HeatReached = false;
+            state.room1Answer = null;
             state.room2Steps = [
                 { id: "s2", correctOrder: 2, emoji: "☁️", text: "In alto l'aria fredda trasforma il vapore in nuvole." },
                 { id: "s3", correctOrder: 3, emoji: "💨", text: "Il vento spinge le nuvole verso le montagne." },
                 { id: "s1", correctOrder: 1, emoji: "⬆️", text: "Il vapore caldo sale dal mare verso il cielo." }
             ];
-            state.room3Choice1 = null;
-            state.room3Choice2 = null;
+            state.room3Q1 = null;
+            state.room3Q2 = null;
             state.room4Matches = { d1: "", d2: "", d3: "", d4: "" };
             state.quiz = { index: 0, answers: {}, score: 0, finished: false, showSummary: false };
 
@@ -1833,7 +2073,7 @@
         // TEST FINALE BILANCIATO (5 DOMANDE)
         // =========================================================================
         window.openQuizModal = function() {
-            playSound("tap");
+            playComicSound("pop");
             renderQuiz();
             document.getElementById("quizModal").classList.remove("hidden");
         };
@@ -1847,9 +2087,9 @@
             state.quiz.answers[qId] = optIdx;
             const qObj = QUIZ_QUESTIONS.find(q => q.id === qId);
             if (qObj && qObj.correct === optIdx) {
-                playSound("win");
+                playComicSound("fanfare");
             } else {
-                playSound("error");
+                playComicSound("boing");
             }
             let score = 0;
             QUIZ_QUESTIONS.forEach(q => {
@@ -1864,7 +2104,7 @@
 
         window.nextQuizQuestion = function() {
             if (state.quiz.index < QUIZ_QUESTIONS.length - 1) {
-                playSound("tap");
+                playComicSound("pop");
                 state.quiz.index++;
                 renderQuiz();
             }
@@ -1872,7 +2112,7 @@
 
         window.prevQuizQuestion = function() {
             if (state.quiz.index > 0) {
-                playSound("tap");
+                playComicSound("pop");
                 state.quiz.index--;
                 renderQuiz();
             }
@@ -1880,7 +2120,7 @@
 
         window.finishQuiz = function() {
             state.quiz.showSummary = true;
-            playSound("win");
+            playComicSound("fanfare");
             launchConfetti(2800);
             renderQuiz();
         };
@@ -1893,14 +2133,14 @@
                 body.innerHTML = `
                     <div class="text-center py-4">
                         <div class="text-5xl mb-3">🏆</div>
-                        <h3 class="title-font text-3xl font-bold text-[#1B546D] mb-2">
-                            Hai totalizzato ${state.quiz.score} punti su ${total}!
+                        <h3 class="comic-title text-4xl text-[#2563EB] mb-2" style="text-shadow: 2px 2px 0px #111827;">
+                            HAI FATTO ${state.quiz.score} SU ${total} PUNTI!
                         </h3>
-                        <p class="text-base text-[#231F1C] font-semibold mb-6">
-                            Bravissimo! Ora puoi aprire e stampare il tuo Attestato di Guardiano dell'Acqua.
+                        <p class="text-base text-[#111827] font-extrabold mb-6">
+                            Bravissimo! Ora puoi aprire e stampare la tua Copertina Diploma di Capitan Goccia!
                         </p>
-                        <button type="button" onclick="window.closeQuizModal(); window.openCertificateModal();" class="btn-green px-7 py-4 rounded-2xl font-extrabold text-base sm:text-lg cursor-pointer">
-                            🎓 Apri l'Attestato da Stampare
+                        <button type="button" onclick="window.closeQuizModal(); window.openCertificateModal();" class="btn-comic px-7 py-4 rounded-2xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-base sm:text-lg cursor-pointer">
+                            🎓 APRI ATTESTATO DA STAMPARE
                         </button>
                     </div>
                 `;
@@ -1913,37 +2153,37 @@
             const letters = ["A", "B", "C", "D"];
 
             body.innerHTML = `
-                <div class="flex items-center justify-between text-xs font-extrabold text-[#2B7A9B] mb-2">
-                    <span>Domanda ${state.quiz.index + 1} di ${total}</span>
-                    <span>Punteggio: ${state.quiz.score} ⭐</span>
+                <div class="flex items-center justify-between text-xs font-black text-[#111827] mb-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#FACC15] border-2 border-[#111827]">DOMANDA ${state.quiz.index + 1} DI ${total}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#E0F2FE] border-2 border-[#111827]">PUNTI: ${state.quiz.score} ⭐</span>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-white border-2 border-[#6E4F35]/50 mb-4">
-                    <h3 class="title-font text-lg sm:text-xl font-bold text-[#231F1C]">
+                <div class="p-4 rounded-2xl bg-white border-3 border-[#111827] shadow-[3px_3px_0px_#111827] mb-4">
+                    <h3 class="comic-sub text-lg sm:text-xl font-bold text-[#111827]">
                         ${q.question}
                     </h3>
                 </div>
 
                 <div class="space-y-2.5">
                     ${q.options.map((opt, idx) => {
-                        let cls = "w-full p-3.5 rounded-2xl border-2 text-left font-bold text-sm sm:text-base transition flex items-center justify-between gap-3 ";
+                        let cls = "btn-comic w-full p-3.5 rounded-2xl text-left font-extrabold text-sm sm:text-base flex items-center justify-between gap-3 ";
                         let mark = "";
                         if (!answered) {
-                            cls += "bg-white hover:bg-[#FDE68A]/70 border-[#6E4F35] text-[#231F1C] cursor-pointer";
+                            cls += "bg-white hover:bg-[#FEF9C3] text-[#111827] cursor-pointer";
                         } else if (idx === q.correct) {
-                            cls += "bg-emerald-100 border-emerald-600 text-emerald-950";
+                            cls += "bg-[#10B981] text-[#111827]";
                             mark = "✅";
                         } else if (idx === chosen) {
-                            cls += "bg-rose-100 border-rose-500 text-rose-950";
+                            cls += "bg-[#EF4444] text-white";
                             mark = "❌";
                         } else {
-                            cls += "bg-[#EAE0C8]/50 border-[#6E4F35]/30 text-[#6E4F35] opacity-65";
+                            cls += "bg-[#F1F5F9] text-[#64748B] opacity-65";
                         }
 
                         return `
                             <button type="button" onclick="window.answerQuiz(${q.id}, ${idx})" ${answered ? "disabled" : ""} class="${cls}">
                                 <div class="flex items-center gap-3">
-                                    <span class="w-8 h-8 rounded-xl bg-[#2B7A9B] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                                    <span class="w-8 h-8 rounded-xl bg-[#111827] text-[#FACC15] font-black text-sm flex items-center justify-center shrink-0">
                                         ${letters[idx]}
                                     </span>
                                     <span>${opt}</span>
@@ -1955,23 +2195,23 @@
                 </div>
 
                 ${answered ? `
-                    <div class="mt-4 p-3.5 rounded-2xl ${chosen === q.correct ? 'bg-emerald-50 border-2 border-emerald-500 text-emerald-950' : 'bg-amber-50 border-2 border-amber-500 text-amber-950'} text-sm font-bold">
+                    <div class="mt-4 p-3.5 rounded-2xl ${chosen === q.correct ? 'bg-[#D1FAE5]' : 'bg-[#FEF9C3]'} border-3 border-[#111827] text-[#111827] text-sm font-extrabold">
                         ${q.feedback}
                     </div>
                 ` : ""}
 
-                <div class="mt-5 pt-4 border-t border-[#6E4F35]/30 flex items-center justify-between">
-                    <button type="button" onclick="window.prevQuizQuestion()" ${state.quiz.index === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl border-2 border-[#6E4F35] font-bold text-xs sm:text-sm ${state.quiz.index === 0 ? 'opacity-40 cursor-not-allowed' : 'bg-white hover:bg-[#EAE0C8] cursor-pointer'}">
-                        ← Indietro
+                <div class="mt-5 pt-4 border-t-2 border-[#111827] flex items-center justify-between">
+                    <button type="button" onclick="window.prevQuizQuestion()" ${state.quiz.index === 0 ? "disabled" : ""} class="btn-comic px-4 py-2 rounded-xl font-black text-xs sm:text-sm ${state.quiz.index === 0 ? 'opacity-40 cursor-not-allowed bg-[#F1F5F9]' : 'bg-white hover:bg-[#FEF9C3] cursor-pointer'}">
+                        ← INDIETRO
                     </button>
 
                     ${state.quiz.finished ? `
-                        <button type="button" onclick="window.finishQuiz()" class="btn-green px-5 py-2.5 rounded-xl font-extrabold text-sm cursor-pointer">
-                            🏆 Vedi Punteggio e Attestato →
+                        <button type="button" onclick="window.finishQuiz()" class="btn-comic px-5 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#111827] font-black text-sm cursor-pointer">
+                            🏆 VEDI PUNTEGGIO E ATTESTATO →
                         </button>
                     ` : `
-                        <button type="button" onclick="window.nextQuizQuestion()" ${state.quiz.index === total - 1 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-[#2B7A9B] text-white font-bold text-xs sm:text-sm ${state.quiz.index === total - 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#1B546D] cursor-pointer'}">
-                            Avanti →
+                        <button type="button" onclick="window.nextQuizQuestion()" ${state.quiz.index === total - 1 ? "disabled" : ""} class="btn-comic px-4 py-2 rounded-xl bg-[#2563EB] text-white font-black text-xs sm:text-sm ${state.quiz.index === total - 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#3B82F6] cursor-pointer'}">
+                            AVANTI →
                         </button>
                     `}
                 </div>
@@ -1979,14 +2219,15 @@
         }
 
         // =========================================================================
-        // ATTESTATO COLORATO FINALE STAMPABILE
+        // ATTESTATO FINALE COPERTINA DI FUMETTO STAMPABILE
         // =========================================================================
         window.openCertificateModal = function() {
-            playSound("win");
+            playComicSound("fanfare");
             const quizDone = Object.keys(state.quiz.answers).length > 0;
             document.getElementById("certQuizScoreText").textContent = quizDone
                 ? `${state.quiz.score} / ${QUIZ_QUESTIONS.length} ⭐`
-                : "Ciclo Riattivato!";
+                : "4/4 COMPLETATI!";
+            document.getElementById("certHeroSvg").innerHTML = getCapitanGocciaSVG("excited");
 
             const today = new Date().toLocaleDateString("it-IT", {
                 day: "numeric",
@@ -2015,13 +2256,13 @@
         };
 
         // =========================================================================
-        // INIZIALIZZAZIONE AL CARICAMENTO DELLA PAGINA
+        // AVVIO APPLICAZIONE
         // =========================================================================
         window.onload = function() {
-            initSimulationParticles();
-            updateWeatherIndicators();
+            initCartoonParticles();
+            updateCartoonHUD();
             renderRoom(false);
-            drawWaterCycleFrame();
+            drawCartoonCanvas();
         };
     </script>
 </body>
